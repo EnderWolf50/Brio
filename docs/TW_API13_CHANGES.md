@@ -1,0 +1,58 @@
+# Brio Taiwan API 13 maintenance
+
+## Lineage
+
+- Upstream: <https://github.com/Etheirys/Brio> (remote `upstream`, default branch `main`). Fork: <https://github.com/EnderWolf50/Brio> (remote `origin`, default branch `api13`).
+- Base: `6192b1691e25d851653859cf3fba50aa5e2dee01` ("Create ImBrio.Checkbox.cs", 2025-12-15). No tag; `git describe --tags --long` gives `v0.6.1.1-13-g6192b16`. At this commit `Brio/Brio.csproj` uses `Dalamud.NET.SDK/13.1.0`, `DalamudPackager` `13.1.0`, `net9.0-windows`, `Version` `0.0.0.1`, lockfile restore (`Brio/packages.lock.json`), and `Brio/Brio.json` declares `DalamudApiLevel` `13`.
+- Evidence: the next upstream commit moving off API 13 is `2ff29bb2bb1744f14cf781d2254c9b12463ec720` ("API 14 (#201)", 2025-12-18, tag `v0.6.1.2`), whose first parent is the base. It moves `Dalamud.NET.SDK` from `13.1.0` to `14.0.0`, `TargetFramework` from `net9.0-windows` to `net10.0-windows`, `DalamudApiLevel` from `13` to `14`, and introduces the `Libs/Brio API` submodule.
+- Submodules: none at the base revision.
+- Other remotes compared: `reference` (`https://github.com/cycleapple/Brio`, branch `api13-tw`, tip `6d4e3bdb8ba37e6a159047c5bea0b804df42ddb2`, merged from upstream at `060b4990504e73838e47d20bbcdcdb21f9b6dd45`). Its four commits since `060b49905` cover version/metadata bumps (`da2d9bc`), Traditional Chinese UI localization (`db05243`), an entity hierarchy redraw fix (`7fafdc1`, where `ActorRedrawService.cs` `RedrawStage.Before` is already fixed in the base and `EntityHierarchyView.cs` `.ToList()` snapshotting is a non-regional UI bugfix), and Penumbra/Glamourer spawned-actor IPC behaviour changes (`6d4e3bd`, calling `SetCutsceneParentIndex` and checking `GlamourerApiEc.Success`, which are non-regional behaviour changes; the base already fixed the `PenumbraService.SetCollectionForObject` null reference in `30cb547`). None are required specifically for Taiwan client compatibility, so none were ported.
+- Local commits on `api13`: documentation record only (`AGENTS.md` and `docs/TW_API13_CHANGES.md`).
+
+## Changes
+
+None. The branch is the upstream base unchanged. It carries no localization or behavior changes.
+
+## Build and package
+
+`$DALAMUD_HOME` (machine-local environment variable) points at the Taiwan Dalamud API 13 injector directory. Pass it explicitly as `DalamudLibPath`, and pass `-p:PackagerTargetFile=__none__` to bypass `Brio/DalamudPackager.targets` (`MakeZip="false"`) so `DalamudPackager` generates `latest.zip`.
+
+Build command, run from the repository root:
+
+```bash
+dotnet restore Brio/Brio.csproj --locked-mode "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
+dotnet build Brio/Brio.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" "-p:PackagerTargetFile=__none__" --nologo
+```
+
+Last verified build: 2026-11-27, commit `6192b1691e25d851653859cf3fba50aa5e2dee01` (source is identical to HEAD; only `AGENTS.md` and `docs/TW_API13_CHANGES.md` sit on top of it):
+
+- `DalamudApiLevel`: 13.
+- `AssemblyVersion`: 0.0.0.1.
+- Package: `Brio/bin/Release/Brio/latest.zip`.
+- `latest.zip` SHA-256: `0dcc1eaeb59a31df18dc82d560c06685d34bae71ee477ad2cdd2c4338fc3446c`.
+
+Offline mechanical checks verified against the Taiwan 7.3 client installation:
+
+- Signature scan: 35 / 35 distinct byte-pattern literals in `Brio` matched the Taiwan `ffxiv_dx11.exe` `.text` section (0 missing).
+- Struct offset comparison against Taiwan `$DALAMUD_HOME/FFXIVClientStructs.dll`: overlapping fields in `BrioCharacterBase`, `Attach`, `BrioHuman` (including `ConstantBuffer` `+0x28`), `BrioCamera`, `ActorLookAtService.LookAtTarget`, `LightingService.GameLight`, `BrioEnvManager` (`+0x058`), `ActorCustomize`, and `ActorEquipment` match.
+- Custom Lumina sheet probe against Taiwan `sqpack` (`Language.TraditionalChinese` = 8): `BrioActionTimeline` (20,001 rows), `BrioCharaMakeType` (32 rows), `BrioHairMakeType` (32 rows), and `chara/xls/charamake/human.cmp` (178,560 bytes) all load and decode cleanly.
+
+## Runtime verification
+
+Confirmed in game: none.
+
+Pending in the Taiwan client:
+
+- Load and reload Brio and open its main window in and outside GPose.
+- Verify plugin-defined non-ClientStructs offsets introduced or updated between `060b49905` and `6192b1691`:
+  - `Brio/Game/World/LightingService.cs`: `EventGPoseControllerEX` (`+0x0E0 Lights[3]`) and `LightRenderObject` (`Size = 0xA0`) when spawning, toggling, and editing GPose and custom lights.
+  - `Brio/Game/Actor/ActorLookAtService.cs`: `LookAtType` (`+0x30`) when targeting eyes, head, and body look-at in GPose.
+  - `Brio/Game/GPose/GPoseService.cs`: `TargetNameDetour` (`args + 488`) with `HideNameOnGPoseSettingsWindow` enabled.
+  - `Brio/Game/Camera/BrioCamera.cs`: non-ClientStructs fields (`+0x060 Position`, `+0x13C Zoom`, `+0x160 Pan`, `+0x170 Roll`, `+0x180 Mode`, `+0x218 Collide`) in free-camera and GPose camera controls.
+  - `Brio/Game/World/BrioEnvManager.cs`: inner `EnvState` struct fields (`Lighting`, `Stars`, `Fog`, `Clouds`, `Rain`, `Dust`, `Wind`, only referenced via `DebugWidget` -> `DynamisService`).
+- Verify carried-over non-ClientStructs offsets and hooks: `BrioCharacterBase` (`ScaleFactor1`/`ScaleFactor2` at `+0x2A0`/`+0x2A4`), `AttachmentEntry` (`Size = 0x68`, indexed at `[0]`), `CharacterBase` vtable slots `+0x08` (`ObjectMonitorService`) and `+0xC0` (`ActorAppearanceService`), `EnvScene +0x2C` (`WeatherService`), `IKService` CCD/TwoJoint solvers, and `PhysicsService` freeze toggle.
+- Verify GPose actor spawning, posing, animation timelines, appearance/customize/hair/facepaint editors, weather/time/festival overrides, MCDF import/export, and Penumbra/Glamourer/Customize+ IPC integration.
+
+## Rebase policy
+
+Do not fast-forward `api13` across the API 14 transition `2ff29bb2bb1744f14cf781d2254c9b12463ec720`; the base is its first parent, so no newer upstream revision stays on API 13. Review and cherry-pick later upstream fixes individually only after verifying API 13 compatibility and Taiwan binary signature/offset compatibility. Keep the base above when rebuilding or distributing this branch.
