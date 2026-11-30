@@ -6,7 +6,7 @@ id	file	line	state	priority	en	terms	zh	note
 82c6df448e	Brio/Brio.cs	82	log	-	Triggering initial GPose state...			
 d9accc9686	Brio/Brio.cs	85	log	-	Started {0} in {1}ms			
 16e00b1b43	Brio/Brio.cs	89	log	-	Failed to start {0} in {1}ms			
-c46c9d6061	Brio/Brio.json	6	hardcoded	P0	Brio is suite of tools that gives you advanced control to edit and pose actors during GPose.\n- Advanced actor posing \n\t- While animating\n\t- While animating\n\t- Overlay and graphical posing modes\n- Creation of up to 239 G-Pose actors\n- Creation of custom lights\n- Supports integration with Penumbra & Glamourer\n- Offline import and export of MCDF files onto G-Pose actors\n- Play XAT .xcp camera files\n- Play/Blend animations of GPose actors\n- Control Time/Weather in both the Overworld and GPose\n- Change the active festivals and apply up to 4 at once\n- Add/Remove Status Effects of GPose actors	overlay=覆蓋層#glossary;!Pose=動作#Addon:14690:0;Offline=離線#Addon:9836:0;!Control=加工精度#Addon:275:0;Weather=天氣#Addon:8555:0;Effects=效果#Addon:991:0;Effects=畫面特效#Addon:4078:0	Brio 是一套工具，讓你在集體動作中進階控制角色的編輯與擺姿勢。\n- 進階角色擺姿勢 \n\t- 動畫播放時\n\t- 動畫播放時\n\t- 覆蓋層與圖形化擺姿勢模式\n- 建立最多 239 個集體動作角色\n- 建立自訂光源\n- 支援與 Penumbra 和 Glamourer 整合\n- 離線將 MCDF 檔案匯入集體動作角色或從中匯出\n- 播放 XAT .xcp 鏡頭檔案\n- 播放／混合集體動作角色的動畫\n- 在一般區域與集體動作中控制時間／天氣\n- 變更生效中的節日，最多同時套用 4 個\n- 新增／移除集體動作角色的狀態效果	
+c46c9d6061	Brio/Brio.json	6	hardcoded	P0	Brio is suite of tools that gives you advanced control to edit and pose actors during GPose.\n- Advanced actor posing \n\t- While animating\n\t- While animating\n\t- Overlay and graphical posing modes\n- Creation of up to 239 G-Pose actors\n- Creation of custom lights\n- Supports integration with Penumbra & Glamourer\n- Offline import and export of MCDF files onto G-Pose actors\n- Play XAT .xcp camera files\n- Play/Blend animations of GPose actors\n- Control Time/Weather in both the Overworld and GPose\n- Change the active festivals and apply up to 4 at once\n- Add/Remove Status Effects of GPose actors	overlay=覆蓋層#glossary;!Pose=動作#Addon:14690:0;Offline=離線#Addon:9836:0;!Control=加工精度#Addon:275:0;Weather=天氣#Addon:8555:0;Effects=效果#Addon:991:0;Effects=畫面特效#Addon:4078:0	Brio 是一套工具，提供在集體動作中編輯角色與調整姿勢的進階功能。\n- 進階角色姿勢調整 \n\t- 動畫播放時\n\t- 動畫播放時\n\t- 覆蓋層與圖形化姿勢調整模式\n- 建立最多 239 個集體動作角色\n- 建立自訂光源\n- 支援與 Penumbra 和 Glamourer 整合\n- 離線將 MCDF 檔案匯入集體動作角色或從中匯出\n- 播放 XAT .xcp 鏡頭檔案\n- 播放／混合集體動作角色的動畫\n- 在一般區域與集體動作中控制時間／天氣\n- 變更生效中的節日，最多同時套用 4 個\n- 新增／移除集體動作角色的狀態效果	
 4f7483ef56	Brio/Brio.json	21	hardcoded	P0	Enhanced GPosing! A utility for improving the G-Pose experience in FFXIV.	!Pose=動作#Addon:14690:0	強化集體動作！改善 FFXIV 集體動作體驗的工具。	
 80b450a048	Brio/Capabilities/Actor/ActionTimelineCapability.cs	112	log	-	StopSpeedAndResetTimeline {0} {1}			
 54b947deba	Brio/Capabilities/Actor/ActionTimelineCapability.cs	118	log	-	SetOverallSpeedOverride {0} {1}			
@@ -119,7 +119,7 @@ ebe79e28da	Brio/Entities/Camera/CameraEntity.cs	28	preserve	-
 837ac09b3f	Brio/Entities/Camera/CameraEntity.cs	40	translate	P1	Camera {0}	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	鏡頭 {0}	
 249888c270	Brio/Entities/Camera/CameraEntity.cs	43	preserve	-	{0} ({1})			
 7ea646a431	Brio/Entities/Camera/CameraEntity.cs	99	preserve	-	XXX			
-78b2c063d6	Brio/Entities/Camera/CameraEntity.cs	103	translate	P1	Toggle as Camera Movement	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0;Movement=移動#Addon:1302:0;Movement=移動動作#Addon:5990:0;Movement=移動方式#Addon:8313:0;Movement=行動方式#Addon:15323:0	切換為鏡頭移動	
+78b2c063d6	Brio/Entities/Camera/CameraEntity.cs	103	translate	P1	Toggle as Camera Movement	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0;Movement=移動#Addon:1302:0;Movement=移動動作#Addon:5990:0;Movement=移動方式#Addon:8313:0;Movement=行動方式#Addon:15323:0	切換鏡頭移動功能	
 e9580e5140	Brio/Entities/Camera/CameraEntity.cs	105	internal-id	-	###{0}_camera_movement			
 91d780ac51	Brio/Entities/Camera/CameraEntity.cs	113	translate	P1	Set as Active Camera	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	設為使用中的鏡頭	
 81571107d4	Brio/Entities/Camera/CameraEntity.cs	117	internal-id	-	###{0}_camera_contextButton			
@@ -633,7 +633,7 @@ b2d620c048	Brio/Game/Core/AutoSaveService.cs	118	internal-id	-	{0}.pose
 d21165bd89	Brio/Game/Core/AutoSaveService.cs	122	preserve	-	{0}-Companion.pose	!Companion=搭檔#Addon:3511:0		
 8de2023086	Brio/Game/Core/AutoSaveService.cs	127	log	-	AutoSaved!			
 229c537a78	Brio/Game/Core/AutoSaveService.cs	133	log	-	Exception AutoSaving!			
-780464bf05	Brio/Game/Core/AutoSaveService.cs	142	translate	P0	Load AutoSave		載入自動儲存	
+780464bf05	Brio/Game/Core/AutoSaveService.cs	142	translate	P0	Load AutoSave		載入自動存檔	
 609a9207d3	Brio/Game/Core/AutoSaveService.cs	143	preserve	-	.brioautosave			
 ca48c7da71	Brio/Game/Core/AutoSaveService.cs	158	translate	P0	Brio AutoSave save was corrupted!		Brio 自動儲存的存檔已損毀！	
 a6623b7cc0	Brio/Game/Core/AutoSaveService.cs	159	log	-	Exception while loading an AutoSave!			
@@ -1179,9 +1179,9 @@ fe9d6aa4ed	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	32	preserve	-	XXXXXX
 f16da8bc0c	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	114	translate	P1	Scrub		進度拖曳	
 09d7e3e670	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	121	translate	P1	Slots		槽位	
 9c69204289	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	128	translate	P1	Cutscene Control	cutscene=過場動畫#glossary;!Control=加工精度#Addon:275:0	過場動畫控制	
-7904315977	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	139	translate	P1	Freeze Physics		凍結物理	
-9af5d1e710	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	139	translate	P1	Un-Freeze Physics		解除凍結物理	
-dd38629791	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	139	translate	P1	Freeze Physics		凍結物理	
+7904315977	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	139	translate	P1	Freeze Physics		凍結物理模擬	
+9af5d1e710	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	139	translate	P1	Un-Freeze Physics		解除物理模擬凍結	
+dd38629791	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	139	translate	P1	Freeze Physics		凍結物理模擬	
 2b23f63d36	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	149	translate	P1	Actors  ▼		角色  ▼	
 b595591f7c	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	151	internal-id	-	animation_control			
 f0d35c31ec	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	157	internal-id	-	reset			
@@ -1435,7 +1435,7 @@ fc4fadfc0f	Brio/UI/Controls/Editors/CustomizeEditor.cs	248	translate	P1	Unknown	
 f9af700724	Brio/UI/Controls/Editors/CustomizeEditor.cs	325	internal-id	-	hair_style_popup			
 faa1a8c212	Brio/UI/Controls/Editors/CustomizeEditor.cs	337	internal-id	-				
 89397d9d07	Brio/UI/Controls/Editors/CustomizeEditor.cs	343	translate	P1	Hair Color	Hair Color=髮色#Lobby:236:3	髮色	
-fd6cec7874	Brio/UI/Controls/Editors/CustomizeEditor.cs	349	translate	P1	Highlight Color		挑染顏色	
+fd6cec7874	Brio/UI/Controls/Editors/CustomizeEditor.cs	349	translate	P1	Highlight Color	!highlight=標示#glossary	挑染顏色	
 a4687ce202	Brio/UI/Controls/Editors/CustomizeEditor.cs	354	internal-id	-				
 bf3d1f900c	Brio/UI/Controls/Editors/CustomizeEditor.cs	360	translate	P1	Enable Hair Highlights		啟用挑染	
 ac1abed2b3	Brio/UI/Controls/Editors/CustomizeEditor.cs	371	preserve	-	hair_style_popup			
@@ -1486,10 +1486,10 @@ e95e99e4de	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	50	preserve	-	%.
 d3bfac5fbf	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	57	translate	P1	Alpha		透明度	
 db649ef4b7	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	69	internal-id	-				
 de3240f5d1	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	69	preserve	-	%.2f			
-9321fef93c	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	76	translate	P1	Wet		濕潤	
+9321fef93c	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	76	translate	P1	Wet		濕衣效果	
 d9b637d9cc	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	80	internal-id	-				
 7e7f8e1b76	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	80	preserve	-	%.2f			
-3a733399fd	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	87	translate	P1	Wet Depth		濕潤深度	
+3a733399fd	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	87	translate	P1	Wet Depth		濕衣效果深度	
 a350868ac3	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	101	internal-id	-	character			
 f0e3ef28a2	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	101	translate	P1	Character	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	角色	
 9a4d40ccec	Brio/UI/Controls/Editors/ExtendedAppearanceEditor.cs	103	internal-id	-	mainhand			
@@ -1511,7 +1511,7 @@ be54c5e927	Brio/UI/Controls/Editors/GearEditor.cs	42	translate	P1	Remove all Equ
 b712554fe5	Brio/UI/Controls/Editors/GearEditor.cs	48	preserve	-	apply_smallclothes			
 09c994e263	Brio/UI/Controls/Editors/GearEditor.cs	48	translate	P1	Equip NPC Smallclothes	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0;NPC=NPC#glossary	裝備 NPC 內衣	
 52e387083c	Brio/UI/Controls/Editors/GearEditor.cs	54	preserve	-	apply_emperors			
-67646ff8b0	Brio/UI/Controls/Editors/GearEditor.cs	54	translate	P1	Equip Emperor's Set	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備皇帝套裝	
+67646ff8b0	Brio/UI/Controls/Editors/GearEditor.cs	54	translate	P1	Equip Emperor's Set	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備皇帝的新裝備套裝	
 59e55e54bb	Brio/UI/Controls/Editors/GearEditor.cs	60	preserve	-	apply_invisibleclothes			
 448cdb7db2	Brio/UI/Controls/Editors/GearEditor.cs	60	translate	P1	Equip Invisible Clothes	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備隱形服裝	
 0fc7008921	Brio/UI/Controls/Editors/GearEditor.cs	69	internal-id	-	leftGearGroup			
@@ -1553,7 +1553,7 @@ bcd9e4c241	Brio/UI/Controls/Editors/GearEditor.cs	252	preserve	-	gear_dye_0_popu
 d176139077	Brio/UI/Controls/Editors/GearEditor.cs	296	preserve	-	apply_smallclothes_popup			
 31dbb7bd8c	Brio/UI/Controls/Editors/GearEditor.cs	296	translate	P1	Equip NPC Smallclothes	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0;NPC=NPC#glossary	裝備 NPC 內衣	
 c469acc44e	Brio/UI/Controls/Editors/GearEditor.cs	304	preserve	-	apply_emperors_popup			
-49f9647249	Brio/UI/Controls/Editors/GearEditor.cs	304	translate	P1	Equip Emperor's Set	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備皇帝套裝	
+49f9647249	Brio/UI/Controls/Editors/GearEditor.cs	304	translate	P1	Equip Emperor's Set	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備皇帝的新裝備套裝	
 de9a93dc00	Brio/UI/Controls/Editors/GearEditor.cs	347	translate	P1	None		無	
 0403a61e6b	Brio/UI/Controls/Editors/GearEditor.cs	352	translate	P1	None		無	
 b85c1bf12e	Brio/UI/Controls/Editors/GearEditor.cs	359	preserve	-	{0}: {1}			
@@ -1721,7 +1721,7 @@ f0b8edd052	Brio/UI/Controls/Editors/ModelShaderEditor.cs	108	translate	P1	Right 
 9182aebcda	Brio/UI/Controls/Editors/ModelShaderEditor.cs	134	preserve	-	hairColor			
 d8e8d30307	Brio/UI/Controls/Editors/ModelShaderEditor.cs	134	translate	P1	Hair Color	Hair Color=髮色#Lobby:236:3	髮色	
 25d4abba5d	Brio/UI/Controls/Editors/ModelShaderEditor.cs	141	preserve	-	hairHighlight			
-ef050c8f75	Brio/UI/Controls/Editors/ModelShaderEditor.cs	141	translate	P1	Hair Highlight		挑染	
+ef050c8f75	Brio/UI/Controls/Editors/ModelShaderEditor.cs	141	translate	P1	Hair Highlight	!highlight=標示#glossary	挑染	
 3c757dfb2e	Brio/UI/Controls/Editors/ModelShaderEditor.cs	148	preserve	-	hairGloss			
 b7acb481cd	Brio/UI/Controls/Editors/ModelShaderEditor.cs	148	translate	P1	Hair Gloss		頭髮光澤	
 246fc96900	Brio/UI/Controls/Editors/ModelShaderEditor.cs	157	translate	P1	Hair		頭髮	
@@ -1749,9 +1749,9 @@ f77e08bbac	Brio/UI/Controls/Editors/PosingEditorCommon.cs	214	translate	P1	Link:
 48ab581bde	Brio/UI/Controls/Editors/PosingEditorCommon.cs	240	preserve	-	transform_ik_popup			
 9b204e0e30	Brio/UI/Controls/Editors/PosingEditorCommon.cs	251	translate	P1	IK		IK	
 13e0189ff6	Brio/UI/Controls/Editors/PosingEditorCommon.cs	252	internal-id	-	transform_ik_popup			
-72c15d6564	Brio/UI/Controls/Editors/PosingEditorCommon.cs	254	translate	P1	Inverse Kinematics		反向動力學	
+72c15d6564	Brio/UI/Controls/Editors/PosingEditorCommon.cs	254	translate	P1	Inverse Kinematics		逆向運動學	
 a5744638dd	Brio/UI/Controls/Editors/PosingEditorCommon.cs	260	translate	P1	IK		IK	
-3edc433f80	Brio/UI/Controls/Editors/PosingEditorCommon.cs	262	translate	P1	Inverse Kinematics		反向動力學	
+3edc433f80	Brio/UI/Controls/Editors/PosingEditorCommon.cs	262	translate	P1	Inverse Kinematics		逆向運動學	
 58148675cf	Brio/UI/Controls/Editors/PosingTransformEditor.cs	52	preserve	-	transformOffset			
 eb7a9044e4	Brio/UI/Controls/Editors/PosingTransformEditor.cs	52	translate	P1	Transform Movement Speed	Movement=移動#Addon:1302:0;Movement=移動動作#Addon:5990:0;Movement=移動方式#Addon:8313:0;Movement=行動方式#Addon:15323:0	變換移動速度	
 0d8b0535a9	Brio/UI/Controls/Editors/PosingTransformEditor.cs	54	internal-id	-	transformOffset			
@@ -1864,19 +1864,19 @@ b71642ba12	Brio/UI/Controls/Selectors/GearSelector.cs	91	preserve	-	{0}, {1}
 9e7f6e5764	Brio/UI/Controls/Selectors/NpcSelector.cs	32	preserve	-	B:{0:D7}			
 3ce4633a1b	Brio/UI/Controls/Selectors/NpcSelector.cs	39	preserve	-	E:{0:D7}			
 03ac325b67	Brio/UI/Controls/Selectors/NpcSelector.cs	52	translate	P1	Mount {0}	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0	坐騎 {0}	
-9540e96a72	Brio/UI/Controls/Selectors/NpcSelector.cs	57	translate	P1	Companion {0}	!Companion=搭檔#Addon:3511:0	同伴 {0}	
+9540e96a72	Brio/UI/Controls/Selectors/NpcSelector.cs	57	translate	P1	Companion {0}	!Companion=搭檔#Addon:3511:0	寵物 {0}	
 05b1ff9312	Brio/UI/Controls/Selectors/NpcSelector.cs	62	translate	P1	Ornament {0}		時尚配件 {0}	
 2383140958	Brio/UI/Controls/Selectors/NpcSelector.cs	68	preserve	-	Data.NpcNames.json			
 a2f64af6e9	Brio/UI/Controls/Selectors/NpcSelector.cs	73	parser	-	N:			
 4633ca9b53	Brio/UI/Controls/Selectors/NpcSelector.cs	86	translate	P1	Battle NPCs	Battle=戰鬥#Addon:663:0;NPCs=NPC#glossary	戰鬥 NPC	
 95536110bd	Brio/UI/Controls/Selectors/NpcSelector.cs	91	translate	P1	Event NPCs	!Event=劇情#Addon:665:0;NPCs=NPC#glossary	事件 NPC	
 3d9a0c740d	Brio/UI/Controls/Selectors/NpcSelector.cs	96	translate	P1	Mounts	Mounts=坐騎指令#Addon:4901:0;Mounts=坐騎#Addon:13971:0	坐騎	
-8a369a0d82	Brio/UI/Controls/Selectors/NpcSelector.cs	99	translate	P1	Companions	!Companions=搭檔指令#Addon:4903:0;!Companions=自己的搭檔#Addon:7701:0;!Companions=搭檔#ContentType:12:0	同伴	
+8a369a0d82	Brio/UI/Controls/Selectors/NpcSelector.cs	99	translate	P1	Companions	!Companions=搭檔指令#Addon:4903:0;!Companions=自己的搭檔#Addon:7701:0;!Companions=搭檔#ContentType:12:0	寵物	
 ba03fb265d	Brio/UI/Controls/Selectors/NpcSelector.cs	104	translate	P1	Ornaments		時尚配件	
 8b92c77be7	Brio/UI/Controls/Selectors/NpcSelector.cs	111	translate	P1	Battle NPC: {0}\nModel: {1}	Battle=戰鬥#Addon:663:0;NPC=NPC#glossary;model=模型#glossary	戰鬥 NPC：{0}\n模型：{1}	
 fca0cb8166	Brio/UI/Controls/Selectors/NpcSelector.cs	112	translate	P1	Event NPC: {0}\nModel: {1}	!Event=劇情#Addon:665:0;NPC=NPC#glossary;model=模型#glossary	事件 NPC：{0}\n模型：{1}	
 300a96421d	Brio/UI/Controls/Selectors/NpcSelector.cs	113	translate	P1	Mount: {0}\nModel: {1}	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0;model=模型#glossary	坐騎：{0}\n模型：{1}	
-42b689406c	Brio/UI/Controls/Selectors/NpcSelector.cs	114	translate	P1	Companion: {0}\nModel: {1}	!Companion=搭檔#Addon:3511:0;model=模型#glossary	同伴：{0}\n模型：{1}	
+42b689406c	Brio/UI/Controls/Selectors/NpcSelector.cs	114	translate	P1	Companion: {0}\nModel: {1}	!Companion=搭檔#Addon:3511:0;model=模型#glossary	寵物：{0}\n模型：{1}	
 4f26c288f5	Brio/UI/Controls/Selectors/NpcSelector.cs	115	translate	P1	Ornament: {0}\nModel: {1}	model=模型#glossary	時尚配件：{0}\n模型：{1}	
 190b2a5905	Brio/UI/Controls/Selectors/NpcSelector.cs	116	preserve	-				
 dd3a07a782	Brio/UI/Controls/Selectors/NpcSelector.cs	119	internal-id	-	icon			
@@ -2190,7 +2190,7 @@ dd4dff6632	Brio/UI/Widgets/Actor/ActorDynamicPoseWidget.cs	35	translate	P1	Enabl
 39d6525434	Brio/UI/Widgets/Actor/ActorDynamicPoseWidget.cs	56	translate	P1	Position		位置	
 82f3c70666	Brio/UI/Widgets/Actor/ActorDynamicPoseWidget.cs	56	translate	P1	Actor		角色	
 8ed8152cd1	Brio/UI/Widgets/Actor/ActorDynamicPoseWidget.cs	87	translate	P1	Feature currently unavailable.		此功能目前無法使用。	
-046ceee00d	Brio/UI/Widgets/Actor/ActorDynamicPoseWidget.cs	88	translate	P1	Check back in a future update!		請期待未來的更新！	
+046ceee00d	Brio/UI/Widgets/Actor/ActorDynamicPoseWidget.cs	88	translate	P1	Check back in a future update!		請在未來更新後再回來看看！	
 bb323d84ef	Brio/UI/Widgets/Actor/ActorDynamicPoseWidget.cs	111	internal-id	-	###dynamicFaceControlSelector_drag3			
 2ef274f130	Brio/UI/Widgets/Actor/ActorDynamicPoseWidget.cs	114	translate	P1	Eyes		雙眼	
 16c3a105ba	Brio/UI/Widgets/Actor/ActorDynamicPoseWidget.cs	116	translate	P1	Body	Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0	身體	
@@ -2256,7 +2256,7 @@ bc9c768767	Brio/UI/Widgets/Actor/StatusEffectsWidget.cs	101	preserve	-	status_ef
 91e6547a8f	Brio/UI/Widgets/Camera/BrioCameraWidget.cs	12	translate	P1	Camera Editor	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	鏡頭編輯器	
 0a33683a68	Brio/UI/Widgets/Camera/BrioCameraWidget.cs	20	preserve	-	camera_widget_editor			
 3b8dac27e3	Brio/UI/Widgets/Camera/BrioCameraWidget.cs	24	translate	P1	Open Camera Window	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	開啟鏡頭視窗	
-42a2059f00	Brio/UI/Widgets/Camera/BrioCameraWidget.cs	28	translate	P1	Open the Camera Window to edit play a Cutscene 	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0;cutscene=過場動畫#glossary	開啟鏡頭視窗以編輯播放過場動畫 	
+42a2059f00	Brio/UI/Widgets/Camera/BrioCameraWidget.cs	28	translate	P1	Open the Camera Window to edit play a Cutscene 	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0;cutscene=過場動畫#glossary	開啟鏡頭視窗以編輯或播放過場動畫 	
 8f1b0d22a7	Brio/UI/Widgets/Camera/BrioCameraWidget.cs	33	preserve	-	camera_widget_editor			
 dc9d2e8013	Brio/UI/Widgets/Camera/CameraContainerWidget.cs	16	translate	P1	Cameras		鏡頭	
 06d60e9b68	Brio/UI/Widgets/Camera/CameraContainerWidget.cs	28	preserve	-	CameraContainerWidget_New_Camera			
@@ -2406,7 +2406,7 @@ dc278d4d3f	Brio/UI/Widgets/World/TimeWeatherWidget.cs	52	internal-id	-
 f500bf4a6c	Brio/UI/Widgets/World/TimeWeatherWidget.cs	59	preserve	-	%.0f			
 c1db63e1ac	Brio/UI/Widgets/World/TimeWeatherWidget.cs	60	translate	P1	Time of Day (In Minutes)		時刻（分鐘）	
 0782377f18	Brio/UI/Widgets/World/TimeWeatherWidget.cs	64	internal-id	-				
-02f73c2d12	Brio/UI/Widgets/World/TimeWeatherWidget.cs	65	translate	P1	Day of Month		月中日期	
+02f73c2d12	Brio/UI/Widgets/World/TimeWeatherWidget.cs	65	translate	P1	Day of Month		日期（幾號）	
 d10752d975	Brio/UI/Widgets/World/TimeWeatherWidget.cs	85	preserve	-	current_weather			
 f7392f3422	Brio/UI/Widgets/World/TimeWeatherWidget.cs	89	internal-id	-	weather_selector			
 577c6350d3	Brio/UI/Widgets/World/TimeWeatherWidget.cs	110	internal-id	-				
@@ -2510,7 +2510,7 @@ fd84e4df2f	Brio/UI/Windows/ProjectWindow.cs	158	internal-id	-
 dd47807681	Brio/UI/Windows/ProjectWindow.cs	177	translate	P1	Delete		刪除	
 1dab7d3b27	Brio/UI/Windows/ProjectWindow.cs	177	translate	P1	Delete Project		刪除專案	
 698047eafa	Brio/UI/Windows/ProjectWindow.cs	193	internal-id	-				
-81909436d4	Brio/UI/Windows/ProjectWindow.cs	199	translate	P1	No Name Source		無名稱來源	
+81909436d4	Brio/UI/Windows/ProjectWindow.cs	199	translate	P1	No Name Source		未命名來源	
 2d278a3537	Brio/UI/Windows/ProjectWindow.cs	202	translate	P1	Created: {0:g}		建立時間：{0:g}	
 5a60b1cd02	Brio/UI/Windows/ProjectWindow.cs	204	translate	P1	No Description		無說明	
 bc019e5927	Brio/UI/Windows/SettingsWindow.cs	34	translate	P0	{0} SETTINGS		{0} 設定	
@@ -2573,7 +2573,7 @@ bec149b71e	Brio/UI/Windows/SettingsWindow.cs	387	translate	P1	Active		啟用中
 a2f23e7a40	Brio/UI/Windows/SettingsWindow.cs	393	translate	P1	Appearance	Appearance=投影物品#Addon:3704:0;Appearance=外觀#Addon:4996:0;Appearance=道具名#Addon:5735:0	外觀	
 c917847609	Brio/UI/Windows/SettingsWindow.cs	396	translate	P1	Allow NPC Appearance on Players	NPC=NPC#glossary;Appearance=投影物品#Addon:3704:0;Appearance=外觀#Addon:4996:0;Appearance=道具名#Addon:5735:0	允許在玩家身上套用 NPC 外觀	
 9c17ecb810	Brio/UI/Windows/SettingsWindow.cs	404	preserve	-	{0}			
-ba4342c3de	Brio/UI/Windows/SettingsWindow.cs	414	translate	P1	Enable Tinting		啟用染色調	
+ba4342c3de	Brio/UI/Windows/SettingsWindow.cs	414	translate	P1	Enable Tinting		啟用色調調整	
 6196908754	Brio/UI/Windows/SettingsWindow.cs	431	translate	P1	GPose		集體動作	
 ddd4db05e2	Brio/UI/Windows/SettingsWindow.cs	434	translate	P1	Disable GPose Mouse Select	Mouse=滑鼠#Addon:4013:0	停用集體動作滑鼠選取	
 47d586410d	Brio/UI/Windows/SettingsWindow.cs	441	translate	P1	Brio Target Changes with GPose Target		Brio 目標隨集體動作目標變更	
@@ -2593,11 +2593,11 @@ a83ec9bf5a	Brio/UI/Windows/SettingsWindow.cs	537	translate	P1	Circle Size		圓�
 1b3f99e5d3	Brio/UI/Windows/SettingsWindow.cs	544	translate	P1	Overlay Colors	overlay=覆蓋層#glossary	覆蓋層顏色	
 4f769ca948	Brio/UI/Windows/SettingsWindow.cs	547	translate	P1	Light Normal Color		光源一般顏色	
 a45862c23d	Brio/UI/Windows/SettingsWindow.cs	552	log	-	{0}			
-a5be83438a	Brio/UI/Windows/SettingsWindow.cs	556	translate	P1	Light Hovered Color		光源懸停顏色	
+a5be83438a	Brio/UI/Windows/SettingsWindow.cs	556	translate	P1	Light Hovered Color		滑鼠指向光源時的顏色	
 0554d00aaa	Brio/UI/Windows/SettingsWindow.cs	563	translate	P1	Light Selected Color	Selected Color=所選顏色#Addon:7009:0	光源所選顏色	
 89f62b9b4c	Brio/UI/Windows/SettingsWindow.cs	570	translate	P1	Bone Circle Normal Color	bone=骨骼#glossary	骨骼圓圈一般顏色	
 9c5a97a43a	Brio/UI/Windows/SettingsWindow.cs	577	translate	P1	Bone Circle Inactive Color	bone=骨骼#glossary	骨骼圓圈未啟用顏色	
-7b836f896f	Brio/UI/Windows/SettingsWindow.cs	584	translate	P1	Bone Circle Hovered Color	bone=骨骼#glossary	骨骼圓圈懸停顏色	
+7b836f896f	Brio/UI/Windows/SettingsWindow.cs	584	translate	P1	Bone Circle Hovered Color	bone=骨骼#glossary	滑鼠指向骨骼圓圈時的顏色	
 81e8ebc05e	Brio/UI/Windows/SettingsWindow.cs	591	translate	P1	Bone Circle Selected Color	bone=骨骼#glossary;Selected Color=所選顏色#Addon:7009:0	骨骼圓圈所選顏色	
 07852d8dd2	Brio/UI/Windows/SettingsWindow.cs	598	translate	P1	Skeleton Active Color	skeleton=骨架#glossary	骨架啟用顏色	
 9465c05625	Brio/UI/Windows/SettingsWindow.cs	605	translate	P1	Skeleton Inactive Color	skeleton=骨架#glossary	骨架未啟用顏色	
@@ -2715,9 +2715,9 @@ bee8bbb076	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	143	internal-id	
 3db9156512	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	166	internal-id	-				
 a28989ba4f	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	181	translate	P1	Body Page	Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0	身體頁	
 6070400fb4	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	181	translate	P1	Face Page		臉部頁	
-7f8cefcb01	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	186	translate	P1	Freeze Physics		凍結物理	
-ce42cc58ac	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	186	translate	P1	Un-Freeze Physics		解除凍結物理	
-48f8dc8788	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	186	translate	P1	Freeze Physics		凍結物理	
+7f8cefcb01	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	186	translate	P1	Freeze Physics		凍結物理模擬	
+ce42cc58ac	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	186	translate	P1	Un-Freeze Physics		解除物理模擬凍結	
+48f8dc8788	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	186	translate	P1	Freeze Physics		凍結物理模擬	
 a51d45067f	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	195	translate	P1	Freeze Character	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	凍結角色	
 27c09b899c	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	195	translate	P1	Un-Freeze Character	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	解除凍結角色	
 32709e2d96	Brio/UI/Windows/Specialized/PosingGraphicalWindow.cs	195	translate	P1	Freeze Character	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	凍結角色	
@@ -2826,7 +2826,7 @@ cbd95add84	Brio/UI/Windows/Specialized/PosingOverlayToolbarWindow.cs	449	preserv
 3c37e600b4	Brio/UI/Windows/Specialized/PosingOverlayToolbarWindow.cs	455	translate	P1	Universal		通用	
 4fa1353026	Brio/UI/Windows/Specialized/PosingOverlayToolbarWindow.cs	487	translate	P1	IK		IK	
 e4deedaaa1	Brio/UI/Windows/Specialized/PosingOverlayToolbarWindow.cs	488	internal-id	-	overlay_bone_ik			
-ac967db5e3	Brio/UI/Windows/Specialized/PosingOverlayToolbarWindow.cs	491	translate	P1	Inverse Kinematics		反向動力學	
+ac967db5e3	Brio/UI/Windows/Specialized/PosingOverlayToolbarWindow.cs	491	translate	P1	Inverse Kinematics		逆向運動學	
 f801b3f379	Brio/UI/Windows/Specialized/PosingOverlayToolbarWindow.cs	499	preserve	-	{0}			
 853267ef46	Brio/UI/Windows/Specialized/PosingOverlayToolbarWindow.cs	502	translate	P1	Bone Filter	bone=骨骼#glossary	骨骼篩選	
 48f0549ed1	Brio/UI/Windows/Specialized/PosingOverlayToolbarWindow.cs	514	preserve	-	{0}			
