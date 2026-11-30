@@ -375,7 +375,7 @@ public class SettingsWindow : Window
                 _configurationService.Configuration.IPC.EnableBrioIPC = enableBrioIpc;
                 _configurationService.ApplyChange();
             }
-            ImGui.Text(Loc.F("Brio IPC Status: {0}", (_brioIPCService.IsIPCEnabled ? "Active" : "Inactive")));
+            ImGui.Text(Loc.F("Brio IPC Status: {0}", (_brioIPCService.IsIPCEnabled ? Loc.T("Active") : Loc.T("Inactive"))));
 
             bool enableWebApi = _configurationService.Configuration.IPC.AllowWebAPI;
             if(ImGui.Checkbox(Loc.T("Enable Brio API"), ref enableWebApi))
@@ -384,7 +384,7 @@ public class SettingsWindow : Window
                 _configurationService.ApplyChange();
             }
 
-            ImGui.Text(Loc.F("Brio API Status: {0}", (_webService.IsRunning ? "Active" : "Inactive")));
+            ImGui.Text(Loc.F("Brio API Status: {0}", (_webService.IsRunning ? Loc.T("Active") : Loc.T("Inactive"))));
         }
     }
 

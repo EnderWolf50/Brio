@@ -536,7 +536,7 @@ public class PosingOverlayToolbarWindow : Window
                 using(ImRaii.PushFont(UiBuilder.IconFont))
                     if(ImGui.Button($"{FontAwesomeIcon.Lock.ToIconString()}###clear_ik", new Vector2(button4XSize)))
                         posing?.SkeletonPosing.ResetIK();
-                ImBrio.AttachToolTip(Loc.F("Set IK Changes{0}", (!posing?.SkeletonPosing.PoseInfo.HasIKStacks ?? false ? ". Enable IK & make a change with IK to 'Lock in' IK changes using this button." : "")));
+                ImBrio.AttachToolTip(Loc.F("Set IK Changes{0}", (!posing?.SkeletonPosing.PoseInfo.HasIKStacks ?? false ? Loc.T(". Enable IK & make a change with IK to 'Lock in' IK changes using this button.") : "")));
 
                 var center = ImGui.GetItemRectMin() + (ImGui.GetItemRectSize() / 2);
                 var radius = MathF.Ceiling(ImGui.GetTextLineHeight() * 0.9f);
