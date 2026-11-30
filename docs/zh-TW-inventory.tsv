@@ -3016,7 +3016,7 @@ f1e635128d	BrioTester/BrioTester.cs	17	preserve	-	/btw
 9f3ed346de	BrioTester/UI/BrioTesterWindow.cs	23	preserve	-	 {0}			
 fb19e4eca9	BrioTester/UI/BrioTesterWindow.cs	36	preserve	-				
 92057055d7	BrioTester/UI/BrioTesterWindow.cs	56	translate	P2	brio v.			
-507ea3533f	BrioTester/UI/BrioTesterWindow.cs	72	translate	P2	spawn 	spawn=生成#glossary		
+507ea3533f	BrioTester/UI/BrioTesterWindow.cs	72	translate	P2	spawn 			
 01498d3acb	BrioTester/UI/BrioTesterWindow.cs	83	translate	P2	despawn 			
 792da8d015	BrioTester/UI/BrioTesterWindow.cs	87	preserve	-	Despawned Actor \n			
 1e336c1c88	BrioTester/UI/BrioTesterWindow.cs	95	translate	P2	move 			
