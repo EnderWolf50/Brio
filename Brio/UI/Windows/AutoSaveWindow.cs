@@ -11,7 +11,7 @@ public class AutoSaveWindow : Window, IDisposable
     private readonly GPoseService _gPoseService;
 
 
-    public AutoSaveWindow(ConfigurationService configurationService, GPoseService gPoseService) : base($"{Brio.Name} AUTO-SAVE###brio_autosaves_window", ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse)
+    public AutoSaveWindow(ConfigurationService configurationService, GPoseService gPoseService) : base(Loc.F("{0} AUTO-SAVE###brio_autosaves_window", Brio.Name), ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse)
     {
         Namespace = "brio_autosaves_window";
 

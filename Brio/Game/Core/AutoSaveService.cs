@@ -139,7 +139,7 @@ public class AutoSaveService : IDisposable
     {
         UIManager.Instance.FileDialogManager.CustomSideBarItems.Clear();
         UIManager.Instance.FileDialogManager.OpenFileDialog(
-            "Load AutoSave",
+            Loc.T("Load AutoSave"),
             ".brioautosave",
             (success, paths) =>
             {
@@ -155,7 +155,7 @@ public class AutoSaveService : IDisposable
                         }
                         catch(Exception ex)
                         {
-                            Brio.NotifyError("Brio AutoSave save was corrupted!");
+                            Brio.NotifyError(Loc.T("Brio AutoSave save was corrupted!"));
                             Brio.Log.Error(ex, "Exception while loading an AutoSave!");
                         }
                     }

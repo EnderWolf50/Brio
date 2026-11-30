@@ -10,8 +10,8 @@ public class GameDataOrnamentSource : GameDataAppearanceSourceBase
     {
     }
 
-    public override string Name => "Fashion Accessory";
-    public override string Description => "Fashion Accessories from FFXIV";
+    public override string Name => Loc.T("Fashion Accessory");
+    public override string Description => Loc.T("Fashion Accessories from FFXIV");
 
     public override void Scan()
     {

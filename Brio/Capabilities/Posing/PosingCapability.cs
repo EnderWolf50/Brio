@@ -135,7 +135,7 @@ public class PosingCapability : ActorCharacterCapability
         }
         catch
         {
-            Brio.NotifyError("Invalid pose file.");
+            Brio.NotifyError(Loc.T("Invalid pose file."));
         }
     }
 
@@ -172,7 +172,7 @@ public class PosingCapability : ActorCharacterCapability
 
         if(poseFile.Bones.Count == 0 && poseFile.MainHand.Count == 0 && poseFile.OffHand.Count == 0)
         {
-            Brio.NotifyError("Invalid pose file.");
+            Brio.NotifyError(Loc.T("Invalid pose file."));
             Brio.Log.Info($"Invalid pose file. {reconcile} {reset} {generateSnapshot} {asExpression} {expressionPhase2} {asScene} {asIPCpose} {asBody}");
             return;
         }

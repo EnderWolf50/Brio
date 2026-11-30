@@ -36,7 +36,7 @@ public class WidgetHelpers
             if(widget.Flags.HasFlag(WidgetFlags.HasAdvanced))
             {
                 var startPos = ImGui.GetCursorPos();
-                string tool = $"Advanced {widget.HeaderName}";
+                string tool = Loc.F("Advanced {0}", widget.HeaderName);
 
                 if(ImBrio.FontIconButtonRight("advanced", FontAwesomeIcon.SquareArrowUpRight, 1, tool, bordered: false, size: new Vector2(23)))
                     widget.ToggleAdvancedWindow();

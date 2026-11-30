@@ -5,7 +5,7 @@ public class SearchQueryFilter : FilterBase
     public string[]? Query;
 
     public SearchQueryFilter()
-        : base("Search")
+        : base(Loc.T("Search"))
     {
     }
 

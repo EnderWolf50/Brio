@@ -11,7 +11,7 @@
 
 ## Changes
 
-None. The branch is the upstream base unchanged. It carries no localization or behavior changes.
+- Traditional Chinese (Taiwan) interface: `Brio/Loc.cs` (from `scripts/zh_tw/template/Loc.cs`) loads the embedded catalog `Brio/Localization/zh-TW.json` (`EmbeddedResource` in `Brio/Brio.csproj`) and translates only while Dalamud's `UiLanguage` is `tw`; `Brio/Brio.cs` calls `Loc.Init` first in the constructor and `Loc.Dispose` on dispose. 892 P0/P1 literals across 92 files are wrapped in `Loc.T`/`Loc.F` (main, settings, library, project, appearance, posing, camera and light windows, widgets, notifications, command help); `const` labels in `SettingsWindow`, `ActionTimelineEditor`, `CameraEditor`, `CustomizeEditor` became locals and `AppearanceEditorCommon`'s three label constants became `static readonly`; `u8` labels passed to ImGui became `Loc.T` strings; the `OpenPopup` IDs in `RenameActorModal` and `LibraryWindow` go through the same `Loc.T`/`Loc.F` as their `PopupModal` labels. Hardcoded: the manifest `Description` and `Punchline` in `Brio/Brio.json`. Left English: P2 debug UI and BrioTester, the bone, bone-category and keybind names in Brio's own `Resources/Embedded/Language/en.json` table (`Resources/Localize.cs` loads only that file), library tags and the `Poses`/`Characters`/`Scenes` filter names (compared in `LibraryWindow`), file-dialog filters, and Penumbra/Glamourer/Customize+ default names stored in state. Inventory: `docs/zh-TW-inventory.tsv`.
 
 ## Build and package
 
@@ -43,6 +43,7 @@ Confirmed in game: none.
 
 Pending in the Taiwan client:
 
+- Localization: with Dalamud language `tw`, the main, settings, library, project, appearance, posing, camera and light windows, the overlay toolbar, `/brio help` output and error notifications show Traditional Chinese, and the rename and library import popups still open; after switching Dalamud to English the interface returns to English.
 - Load and reload Brio and open its main window in and outside GPose.
 - Verify plugin-defined non-ClientStructs offsets introduced or updated between `060b49905` and `6192b1691`:
   - `Brio/Game/World/LightingService.cs`: `EventGPoseControllerEX` (`+0x0E0 Lights[3]`) and `LightRenderObject` (`Size = 0xA0`) when spawning, toggling, and editing GPose and custom lights.

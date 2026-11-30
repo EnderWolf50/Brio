@@ -147,7 +147,7 @@ public class DirectoryEntry : GroupEntryBase
             }
 
             if(ImGui.IsItemHovered())
-                ImGui.SetTooltip("Open folder");
+                ImGui.SetTooltip(Loc.T("Open folder"));
 
             ImGui.SameLine();
         }
@@ -305,7 +305,7 @@ public class FileEntry : ItemEntryBase
                 }
 
                 if(ImGui.IsItemHovered())
-                    ImGui.SetTooltip("Open containing folder");
+                    ImGui.SetTooltip(Loc.T("Open containing folder"));
 
                 ImGui.SameLine();
             }

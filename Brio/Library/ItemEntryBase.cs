@@ -84,15 +84,15 @@ public abstract class ItemEntryBase : EntryBase
         ImGui.Spacing();
 
         if(!string.IsNullOrEmpty(this.Author))
-            ImGui.Text($"Author: {this.Author}");
+            ImGui.Text(Loc.F("Author: {0}", this.Author));
 
         if(!string.IsNullOrEmpty(this.Version))
-            ImGui.Text($"Version: {this.Version}");
+            ImGui.Text(Loc.F("Version: {0}", this.Version));
 
         ImGui.Spacing();
         ImGui.Spacing();
 
-        ImGui.Text("Tags:");
+        ImGui.Text(Loc.T("Tags:"));
         ImGui.SameLine();
         Tag? selected = ImBrio.DrawTags(this.Tags);
         if(selected != null)
@@ -131,7 +131,7 @@ public abstract class ItemEntryBase : EntryBase
         ImGui.PopStyleColor();
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip(isFavorite ? "Remove from favorites" : "Add to favorites");
+            ImGui.SetTooltip(isFavorite ? Loc.T("Remove from favorites") : Loc.T("Add to favorites"));
 
         ImGui.SameLine();
     }

@@ -32,7 +32,7 @@ public static partial class ImBrio
                     ImGui.SameLine();
 
                     using(ImRaii.Disabled(!selected))
-                        if(FontIconButton($"###{label}_lockButton", locked ? FontAwesomeIcon.Lock : FontAwesomeIcon.Unlock, locked ? "Unlock" : "Lock", bordered: false))
+                        if(FontIconButton($"###{label}_lockButton", locked ? FontAwesomeIcon.Lock : FontAwesomeIcon.Unlock, locked ? Loc.T("Unlock") : Loc.T("Lock"), bordered: false))
                         {
                             lockClick = true;
                             locked = !locked;
@@ -91,7 +91,7 @@ public static partial class ImBrio
                           
                             if(toolTip is not null)
                             {
-                                var tooltip = selected[i] ? "Disable" : "Enable";
+                                var tooltip = selected[i] ? Loc.T("Disable") : Loc.T("Enable");
                                 AttachToolTip($"{tooltip} {options[i]} {toolTip}");
                             }
                         }

@@ -12,9 +12,9 @@ public unsafe class CompanionWidget(CompanionCapability capability) : Widget<Com
 {
     public override string HeaderName => Capability.Mode switch
     {
-        CompanionCapability.ModeType.Owner => "Companion",
-        CompanionCapability.ModeType.Companion => "Type",
-        _ => "Companion"
+        CompanionCapability.ModeType.Owner => Loc.T("Companion"),
+        CompanionCapability.ModeType.Companion => Loc.T("Type"),
+        _ => Loc.T("Companion")
     };
 
     private static readonly CompanionSelector _selector = new("global_companion_selector");
@@ -35,7 +35,7 @@ public unsafe class CompanionWidget(CompanionCapability capability) : Widget<Com
     public override void DrawPopup()
     {
         if(Capability.Character.HasSpawnedCompanion())
-            if(ImGui.MenuItem("Destroy Companion###companionowner_popup_destroy"))
+            if(ImGui.MenuItem(Loc.T("Destroy Companion###companionowner_popup_destroy")))
                 Capability.DestroyCompanion();
     }
 

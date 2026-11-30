@@ -49,17 +49,17 @@ public class NpcSelector(string id) : Selector<NpcSelectorEntry>(id)
 
         foreach(var (_, mount) in GameDataProvider.Instance.Mounts)
         {
-            AddItem(new NpcSelectorEntry(mount.Singular.ToString() ?? $"Mount {mount.RowId}", mount.Icon, mount));
+            AddItem(new NpcSelectorEntry(mount.Singular.ToString() ?? Loc.F("Mount {0}", mount.RowId), mount.Icon, mount));
         }
 
         foreach(var (_, companion) in GameDataProvider.Instance.Companions)
         {
-            AddItem(new NpcSelectorEntry(companion.Singular.ToString() ?? $"Companion {companion.RowId}", companion.Icon, companion));
+            AddItem(new NpcSelectorEntry(companion.Singular.ToString() ?? Loc.F("Companion {0}", companion.RowId), companion.Icon, companion));
         }
 
         foreach(var (_, ornament) in GameDataProvider.Instance.Ornaments)
         {
-            AddItem(new NpcSelectorEntry(ornament.Singular.ToString() ?? $"Ornament {ornament.RowId}", ornament.Icon, ornament));
+            AddItem(new NpcSelectorEntry(ornament.Singular.ToString() ?? Loc.F("Ornament {0}", ornament.RowId), ornament.Icon, ornament));
         }
     }
 
@@ -83,36 +83,36 @@ public class NpcSelector(string id) : Selector<NpcSelectorEntry>(id)
 
     protected override void DrawOptions()
     {
-        if(ImGui.Checkbox("Battle NPCs", ref showBNpcs))
+        if(ImGui.Checkbox(Loc.T("Battle NPCs"), ref showBNpcs))
             UpdateList();
 
         ImGui.SameLine();
 
-        if(ImGui.Checkbox("Event NPCs", ref showENpcs))
+        if(ImGui.Checkbox(Loc.T("Event NPCs"), ref showENpcs))
             UpdateList();
 
         ImGui.SameLine();
 
-        if(ImGui.Checkbox("Mounts", ref showMounts))
+        if(ImGui.Checkbox(Loc.T("Mounts"), ref showMounts))
             UpdateList();
 
-        if(ImGui.Checkbox("Companions", ref showCompanions))
+        if(ImGui.Checkbox(Loc.T("Companions"), ref showCompanions))
             UpdateList();
 
         ImGui.SameLine();
 
-        if(ImGui.Checkbox("Ornaments", ref showOrnaments))
+        if(ImGui.Checkbox(Loc.T("Ornaments"), ref showOrnaments))
             UpdateList();
     }
 
     protected override void DrawItem(NpcSelectorEntry item, bool isHovered)
     {
         var details = item.Appearance.Match(
-            bnpc => $"Battle NPC: {bnpc.RowId}\nModel: {bnpc.ModelChara.RowId}",
-            enpc => $"Event NPC: {enpc.RowId}\nModel: {enpc.ModelChara.RowId}",
-            mount => $"Mount: {mount.RowId}\nModel: {mount.ModelChara.RowId}",
-            companion => $"Companion: {companion.RowId}\nModel: {companion.Model.RowId}",
-            ornament => $"Ornament: {ornament.RowId}\nModel: {ornament.Model}",
+            bnpc => Loc.F("Battle NPC: {0}\nModel: {1}", bnpc.RowId, bnpc.ModelChara.RowId),
+            enpc => Loc.F("Event NPC: {0}\nModel: {1}", enpc.RowId, enpc.ModelChara.RowId),
+            mount => Loc.F("Mount: {0}\nModel: {1}", mount.RowId, mount.ModelChara.RowId),
+            companion => Loc.F("Companion: {0}\nModel: {1}", companion.RowId, companion.Model.RowId),
+            ornament => Loc.F("Ornament: {0}\nModel: {1}", ornament.RowId, ornament.Model),
             none => ""
         );
 

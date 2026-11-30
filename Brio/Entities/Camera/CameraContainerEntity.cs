@@ -18,7 +18,7 @@ public class CameraContainerEntity(IServiceProvider provider) : Entity("cameras"
     private readonly VirtualCameraManager _virtualCameraManager = provider.GetRequiredService<VirtualCameraManager>();
     private readonly GameInputService _gameInputService = provider.GetRequiredService<GameInputService>();
 
-    public override string FriendlyName => "Cameras";
+    public override string FriendlyName => Loc.T("Cameras");
 
     public override FontAwesomeIcon Icon => FontAwesomeIcon.Camera;
 
@@ -30,7 +30,7 @@ public class CameraContainerEntity(IServiceProvider provider) : Entity("cameras"
     {
         using(ImRaii.PushColor(ImGuiCol.Button, ThemeManager.CurrentTheme.Accent.AccentColor))
         {
-            string toolTip = $"New Camera";
+            string toolTip = Loc.T("New Camera");
             if(ImBrio.FontIconButtonRight($"###{Id}_cameras_contextButton", FontAwesomeIcon.Plus, 1f, toolTip, bordered: false))
             {
                 ImGui.OpenPopup("DrawSpawnMenuPopup");

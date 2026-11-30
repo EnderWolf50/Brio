@@ -12,7 +12,7 @@ namespace Brio.UI.Widgets.Actor;
 
 public class ActorContainerWidget(ActorContainerCapability capability) : Widget<ActorContainerCapability>(capability)
 {
-    public override string HeaderName => "Actors";
+    public override string HeaderName => Loc.T("Actors");
     public override WidgetFlags Flags
     {
         get
@@ -34,49 +34,49 @@ public class ActorContainerWidget(ActorContainerCapability capability) : Widget<
         {
             bool hasSelection = _selectedActor != null;
 
-            if(ImBrio.FontIconButton("containerwidget_spawnbasic", FontAwesomeIcon.Plus, "Spawn"))
+            if(ImBrio.FontIconButton("containerwidget_spawnbasic", FontAwesomeIcon.Plus, Loc.T("Spawn")))
             {
                 Capability.CreateCharacter(false, true, forceSpawnActorWithoutCompanion: true);
             }
 
             ImGui.SameLine();
 
-            if(ImBrio.FontIconButton("containerwidget_spawnattachments", FontAwesomeIcon.PlusSquare, "Spawn with Companion slot"))
+            if(ImBrio.FontIconButton("containerwidget_spawnattachments", FontAwesomeIcon.PlusSquare, Loc.T("Spawn with Companion slot")))
             {
                 Capability.CreateCharacter(true, true);
             }
 
             ImGui.SameLine();
 
-            if(ImBrio.FontIconButton("containerwidget_clone", FontAwesomeIcon.Clone, "Clone", hasSelection))
+            if(ImBrio.FontIconButton("containerwidget_clone", FontAwesomeIcon.Clone, Loc.T("Clone"), hasSelection))
             {
                 Capability.CloneActor(_selectedActor!, false);
             }
 
             ImGui.SameLine();
 
-            if(ImBrio.FontIconButton("containerwidget_destroy", FontAwesomeIcon.Trash, "Destroy", hasSelection))
+            if(ImBrio.FontIconButton("containerwidget_destroy", FontAwesomeIcon.Trash, Loc.T("Destroy"), hasSelection))
             {
                 Capability.DestroyCharacter(_selectedActor!);
             }
 
             ImGui.SameLine();
 
-            if(ImBrio.FontIconButton("containerwidget_target", FontAwesomeIcon.Bullseye, "Target", hasSelection))
+            if(ImBrio.FontIconButton("containerwidget_target", FontAwesomeIcon.Bullseye, Loc.T("Target"), hasSelection))
             {
                 Capability.Target(_selectedActor!);
             }
 
             ImGui.SameLine();
 
-            if(ImBrio.FontIconButton("containerwidget_selectinhierarchy", FontAwesomeIcon.FolderTree, "Select in Hierarchy", hasSelection))
+            if(ImBrio.FontIconButton("containerwidget_selectinhierarchy", FontAwesomeIcon.FolderTree, Loc.T("Select in Hierarchy"), hasSelection))
             {
                 Capability.SelectInHierarchy(_selectedActor!);
             }
 
             ImGui.SameLine();
 
-            if(ImBrio.FontIconButton("containerwidget_destroyall", FontAwesomeIcon.Bomb, "Destroy All"))
+            if(ImBrio.FontIconButton("containerwidget_destroyall", FontAwesomeIcon.Bomb, Loc.T("Destroy All")))
             {
                 Capability.DestroyAll();
             }
@@ -107,15 +107,15 @@ public class ActorContainerWidget(ActorContainerCapability capability) : Widget<
     {
         if(ImGui.BeginMenu("New...###containerwidgetpopup_new"))
         {
-            if(ImGui.MenuItem("Spawn###containerwidgetpopup_spawnbasic"))
+            if(ImGui.MenuItem(Loc.T("Spawn###containerwidgetpopup_spawnbasic")))
             {
                 Capability.CreateCharacter(false, true, forceSpawnActorWithoutCompanion: true);
             }
-            if(ImGui.MenuItem("Spawn with Companion###containerwidgetpopup_spawncompanion"))
+            if(ImGui.MenuItem(Loc.T("Spawn with Companion###containerwidgetpopup_spawncompanion")))
             {
                 Capability.CreateCharacter(true, true);
             }
-            if(ImGui.MenuItem("Spawn Prop###containerwidgetpopup_spawnprop"))
+            if(ImGui.MenuItem(Loc.T("Spawn Prop###containerwidgetpopup_spawnprop")))
             {
                 Capability.CreateProp(true);
             }
@@ -123,9 +123,9 @@ public class ActorContainerWidget(ActorContainerCapability capability) : Widget<
             ImGui.EndMenu();
         }
 
-        if(ImGui.BeginMenu("Destroy All Actors###containerwidgetpopup_destroy"))
+        if(ImGui.BeginMenu(Loc.T("Destroy All Actors###containerwidgetpopup_destroy")))
         {
-            if(ImGui.MenuItem("Confirm Destruction##containerwidgetpopup_destroyall"))
+            if(ImGui.MenuItem(Loc.T("Confirm Destruction##containerwidgetpopup_destroyall")))
             {
                 Capability.DestroyAll();
             }

@@ -51,7 +51,7 @@ public class PosingGraphicalWindow : Window, IDisposable
     int _selectedPane = 0;
     private bool _hideControlPane = false;
 
-    public PosingGraphicalWindow(EntityManager entityManager, HistoryService groupedUndoService, CameraService cameraService, PhysicsService physicsService, ConfigurationService configurationService, PosingService posingService, GPoseService gPoseService) : base($"{Brio.Name} - POSING###brio_posing_graphical_window")
+    public PosingGraphicalWindow(EntityManager entityManager, HistoryService groupedUndoService, CameraService cameraService, PhysicsService physicsService, ConfigurationService configurationService, PosingService posingService, GPoseService gPoseService) : base(Loc.F("{0} - POSING###brio_posing_graphical_window", Brio.Name))
     {
         Namespace = "brio_posing_graphical_namespace";
 
@@ -128,7 +128,7 @@ public class PosingGraphicalWindow : Window, IDisposable
         posing.Hover = new None();
         _closestHover = float.MaxValue;
 
-        WindowName = $"{Brio.Name} - POSING - {posing.Entity.FriendlyName}###brio_posing_graphical_window";
+        WindowName = Loc.F("{0} - POSING - {1}###brio_posing_graphical_window", Brio.Name, posing.Entity.FriendlyName);
 
         DrawGlobalButtons(posing);
 
@@ -178,12 +178,12 @@ public class PosingGraphicalWindow : Window, IDisposable
         posing.LastHover = posing.Hover;
     }
 
-    private readonly string[] _bonePages = ["Body Page", "Face Page"];
+    private readonly string[] _bonePages = [Loc.T("Body Page"), Loc.T("Face Page")];
     private void DrawGlobalButtons(PosingCapability posing)
     {
         const float buttonWidth = 28;
 
-        if(ImBrio.ToggelButton("Freeze Physics", new Vector2(95, 0), _physicsService.IsFreezeEnabled, hoverText: _physicsService.IsFreezeEnabled ? "Un-Freeze Physics" : "Freeze Physics"))
+        if(ImBrio.ToggelButton(Loc.T("Freeze Physics"), new Vector2(95, 0), _physicsService.IsFreezeEnabled, hoverText: _physicsService.IsFreezeEnabled ? Loc.T("Un-Freeze Physics") : Loc.T("Freeze Physics")))
         {
             _physicsService.FreezeToggle();
         }
@@ -192,7 +192,7 @@ public class PosingGraphicalWindow : Window, IDisposable
 
         if(_entityManager.TryGetCapabilityFromSelectedEntity<ActionTimelineCapability>(out var capability, considerParents: true))
         {
-            if(ImBrio.ToggelButton("Freeze Character", new Vector2(110, 0), capability.SpeedMultiplier == 0, hoverText: capability.SpeedMultiplierOverride == 0 ? "Un-Freeze Character" : "Freeze Character") || InputManagerService.ActionKeysPressedLastFrame(InputAction.Posing_Freeze))
+            if(ImBrio.ToggelButton(Loc.T("Freeze Character"), new Vector2(110, 0), capability.SpeedMultiplier == 0, hoverText: capability.SpeedMultiplierOverride == 0 ? Loc.T("Un-Freeze Character") : Loc.T("Freeze Character")) || InputManagerService.ActionKeysPressedLastFrame(InputAction.Posing_Freeze))
             {
                 if(capability.SpeedMultiplierOverride == 0)
                     capability.ResetOverallSpeedOverride();
@@ -213,7 +213,7 @@ public class PosingGraphicalWindow : Window, IDisposable
             posing.OverlayOpen = !posing.OverlayOpen;
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip(posing.OverlayOpen ? "Close Overlay" : "Show Overlay");
+            ImGui.SetTooltip(posing.OverlayOpen ? Loc.T("Close Overlay") : Loc.T("Show Overlay"));
 
         ImGui.SameLine();
 
@@ -224,7 +224,7 @@ public class PosingGraphicalWindow : Window, IDisposable
         }
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip(posing.TransformWindowOpen ? "Close Transform Window" : "Show Transform Window");
+            ImGui.SetTooltip(posing.TransformWindowOpen ? Loc.T("Close Transform Window") : Loc.T("Show Transform Window"));
 
         ImGui.SameLine();
 
@@ -232,7 +232,7 @@ public class PosingGraphicalWindow : Window, IDisposable
             ImGui.OpenPopup("graphic_bone_search_popup");
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Bone Search");
+            ImGui.SetTooltip(Loc.T("Bone Search"));
 
         using(var popup = ImRaii.Popup("graphic_bone_search_popup"))
         {
@@ -254,7 +254,7 @@ public class PosingGraphicalWindow : Window, IDisposable
         }
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Undo");
+            ImGui.SetTooltip(Loc.T("Undo"));
 
         ImGui.SameLine();
 
@@ -265,7 +265,7 @@ public class PosingGraphicalWindow : Window, IDisposable
         }
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Redo");
+            ImGui.SetTooltip(Loc.T("Redo"));
 
         ImGui.SameLine();
 
@@ -277,7 +277,7 @@ public class PosingGraphicalWindow : Window, IDisposable
         }
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Reset Pose");
+            ImGui.SetTooltip(Loc.T("Reset Pose"));
 
         ImGui.SameLine();
 
@@ -288,7 +288,7 @@ public class PosingGraphicalWindow : Window, IDisposable
         }
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip(_hideControlPane ? "Show Control Pane" : "Hide Control Pane");
+            ImGui.SetTooltip(_hideControlPane ? Loc.T("Show Control Pane") : Loc.T("Hide Control Pane"));
     }
 
     private void DrawSelection(PosingCapability posing)
@@ -324,32 +324,32 @@ public class PosingGraphicalWindow : Window, IDisposable
         }
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Select Parent");
+            ImGui.SetTooltip(Loc.T("Select Parent"));
 
         // Clear Selection
         ImGui.SameLine();
         using(ImRaii.Disabled(posing.Selected.Value is None))
         {
-            if(ImGui.Button($"Clear###clear_selected", new Vector2(buttonWidth, 0)))
+            if(ImGui.Button(Loc.T("Clear###clear_selected"), new Vector2(buttonWidth, 0)))
                 posing.ClearSelection();
         }
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Clear Selection");
+            ImGui.SetTooltip(Loc.T("Clear Selection"));
     }
 
     private void DrawImportButtons(PosingCapability posing)
     {
         var buttonSize = new Vector2((ImGui.GetContentRegionAvail().X / 2.0f) - (ImGui.GetStyle().FramePadding.X * 2), 0);
 
-        if(ImBrio.Button("Import##import_pose", FontAwesomeIcon.FileDownload, buttonSize))
+        if(ImBrio.Button(Loc.T("Import##import_pose"), FontAwesomeIcon.FileDownload, buttonSize))
             ImGui.OpenPopup("DrawImportPoseMenuPopup");
 
         FileUIHelpers.DrawImportPoseMenuPopup("posingGraphicalWindow", posing, true);
 
         ImGui.SameLine();
 
-        if(ImBrio.Button("Export##export_pose", FontAwesomeIcon.Save, buttonSize))
+        if(ImBrio.Button(Loc.T("Export##export_pose"), FontAwesomeIcon.Save, buttonSize))
             FileUIHelpers.ShowExportPoseModal(posing);
     }
 
@@ -413,7 +413,7 @@ public class PosingGraphicalWindow : Window, IDisposable
             _posingService.CoordinateMode = _posingService.CoordinateMode == PosingCoordinateMode.Local ? PosingCoordinateMode.World : PosingCoordinateMode.Local;
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip(_posingService.CoordinateMode == PosingCoordinateMode.World ? "Switch to Local" : "Switch to World");
+            ImGui.SetTooltip(_posingService.CoordinateMode == PosingCoordinateMode.World ? Loc.T("Switch to Local") : Loc.T("Switch to World"));
 
 
         Vector2 gizmoSize = new(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().X);
@@ -530,8 +530,8 @@ public class PosingGraphicalWindow : Window, IDisposable
 
         if(appearance.IsHuman is false)
         {
-            ImGui.Text("Graphical posing is only available for humanoid characters.");
-            if(ImGui.Button("Make Human"))
+            ImGui.Text(Loc.T("Graphical posing is only available for humanoid characters."));
+            if(ImGui.Button(Loc.T("Make Human")))
                 appearance.MakeHuman();
 
             return;
@@ -551,7 +551,7 @@ public class PosingGraphicalWindow : Window, IDisposable
                 if(posing.SkeletonPosing.CharacterIsIVCS)
                 {
                     bool showGenitalia = _configurationService.Configuration.Posing.ShowGenitaliaInAdvancedPoseWindow;
-                    if(ImGui.Checkbox("Show Genitalia", ref showGenitalia))
+                    if(ImGui.Checkbox(Loc.T("Show Genitalia"), ref showGenitalia))
                     {
                         _configurationService.Configuration.Posing.ShowGenitaliaInAdvancedPoseWindow = showGenitalia;
                     }
@@ -559,7 +559,7 @@ public class PosingGraphicalWindow : Window, IDisposable
                     headerYOffset += 10;
                 }
                 var swapped = _configurationService.Configuration.Posing.GraphicalSidesSwapped;
-                if(ImGui.Checkbox("Swap", ref swapped))
+                if(ImGui.Checkbox(Loc.T("Swap"), ref swapped))
                 {
                     _configurationService.Configuration.Posing.GraphicalSidesSwapped = swapped;
                 }

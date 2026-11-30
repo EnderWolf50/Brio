@@ -331,7 +331,7 @@ public class ActorSpawnService : IDisposable
             if(idCheck == 0xffffffff)
             {
                 Brio.Log.Warning("Failed to create character, invalid ID was returned.");
-                EventBus.Instance.NotifyError("Failed to create character.");
+                EventBus.Instance.NotifyError(Loc.T("Failed to create character."));
                 return false;
             }
             ushort newId = (ushort)idCheck;

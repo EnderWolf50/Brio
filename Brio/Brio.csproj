@@ -18,6 +18,7 @@
 
 	<ItemGroup>
 	  <EmbeddedResource Include="Resources\Embedded\**\*.*" />
+	  <EmbeddedResource Include="Localization\zh-TW.json" />
 	</ItemGroup>
 
 	<ItemGroup>

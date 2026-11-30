@@ -170,7 +170,7 @@ public unsafe class FestivalService : IDisposable
                     if(playerPosition.IsPointInPolygon(polygon))
                     {
                         if(showError)
-                            _toastGui.ShowError($"Unable to apply festival here.\nReason: {festival.AreaExclusion.Reason}");
+                            _toastGui.ShowError(Loc.F("Unable to apply festival here.\nReason: {0}", festival.AreaExclusion.Reason));
 
                         return false;
                     }
@@ -271,14 +271,14 @@ public unsafe class FestivalService : IDisposable
     public class FestivalEntry
     {
         public uint Id { get; set; }
-        public string Name { get; set; } = "Unknown";
+        public string Name { get; set; } = Loc.T("Unknown");
         public bool Unknown { get; set; }
         public bool Unsafe { get; set; }
         public FestivalAreaExclusion? AreaExclusion { get; set; }
 
         public override string ToString()
         {
-            return $"{(Unsafe ? "(UNSAFE) " : string.Empty)}{Name} ({Id})";
+            return $"{(Unsafe ? Loc.T("(UNSAFE) ") : string.Empty)}{Name} ({Id})";
         }
     }
 }

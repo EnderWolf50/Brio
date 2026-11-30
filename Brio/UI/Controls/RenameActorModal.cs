@@ -43,26 +43,26 @@ public class RenameActorModal
         if(IsOpen == false)
             return;
 
-        ImGui.OpenPopup($"Rename##brio_renamemodal_popup");
+        ImGui.OpenPopup(Loc.T("Rename##brio_renamemodal_popup"));
 
         ImGui.SetNextWindowSizeConstraints(MinimumSize, MinimumSize);
         ImGui.SetNextWindowPos(new Vector2((ImGui.GetIO().DisplaySize.X / 2) - (MinimumSize.X / 2), (ImGui.GetIO().DisplaySize.Y / 2) - (MinimumSize.Y / 2)));
 
-        using(var popup = ImRaii.PopupModal($"Rename##brio_renamemodal_popup", ref IsOpen, ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoDecoration))
+        using(var popup = ImRaii.PopupModal(Loc.T("Rename##brio_renamemodal_popup"), ref IsOpen, ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoDecoration))
         {
             if(popup.Success)
             {
                 if(currentActorEntity is not null && currentActorEntity.IsAttached == true)
                 {
-                    ImGui.Text($"Renaming:  [ {currentActorEntity.FriendlyName} ]");
+                    ImGui.Text(Loc.F("Renaming:  [ {0} ]", currentActorEntity.FriendlyName));
 
-                    ImGui.InputText("Actor Name###brio_renamemodal_popup_name", ref currentActorName, 20);
+                    ImGui.InputText(Loc.T("Actor Name###brio_renamemodal_popup_name"), ref currentActorName, 20);
 
                     float buttonW = (MinimumSize.X / 3) - 7;
 
                     using(ImRaii.Disabled(string.IsNullOrEmpty(currentActorName)))
                     {
-                        if(ImGui.Button("Save", new(buttonW, 0)))
+                        if(ImGui.Button(Loc.T("Save"), new(buttonW, 0)))
                         {
                             if(currentActorEntity.IsAttached)
                             {
@@ -76,7 +76,7 @@ public class RenameActorModal
 
                     ImGui.SameLine();
 
-                    if(ImGui.Button("Reset Name", new(buttonW, 0)))
+                    if(ImGui.Button(Loc.T("Reset Name"), new(buttonW, 0)))
                     {
                         if(currentActorEntity.IsAttached)
                         {
@@ -87,7 +87,7 @@ public class RenameActorModal
 
                     ImGui.SameLine();
 
-                    if(ImGui.Button("Cancel", new(buttonW, 0)))
+                    if(ImGui.Button(Loc.T("Cancel"), new(buttonW, 0)))
                     {
                         Close();
                     }

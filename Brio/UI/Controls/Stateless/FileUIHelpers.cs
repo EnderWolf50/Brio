@@ -37,29 +37,29 @@ public class FileUIHelpers
         {
             using(ImRaii.PushColor(ImGuiCol.Button, UIConstants.Transparent))
             {
-                if(ImGui.Button("Save/Load Project"))
+                if(ImGui.Button(Loc.T("Save/Load Project")))
                 {
                     projectWindow.IsOpen = true;
                 }
                 if(ImGui.IsItemHovered())
-                    ImGui.SetTooltip("Save or Load this Scene");
+                    ImGui.SetTooltip(Loc.T("Save or Load this Scene"));
 
-                if(ImGui.Button("View Auto-Saves"))
+                if(ImGui.Button(Loc.T("View Auto-Saves")))
                 {
                     autoSaveService.ShowAutoSaves();
                 }
                 if(ImGui.IsItemHovered())
-                    ImGui.SetTooltip("View Scene Auto-Saves");
+                    ImGui.SetTooltip(Loc.T("View Scene Auto-Saves"));
 
                 ImGui.Separator();
 
                 using(ImRaii.Disabled(true))
                 {
-                    if(ImGui.Button("Export Scene"))
+                    if(ImGui.Button(Loc.T("Export Scene")))
                     {
                         ShowExportSceneModal(entityManager, sceneService);
                     }
-                    if(ImGui.Button("Import Scene"))
+                    if(ImGui.Button(Loc.T("Import Scene")))
                     {
                         ShowImportSceneModal(sceneService);
                     }
@@ -96,12 +96,12 @@ public class FileUIHelpers
 
                 var buttonSize = size / 8;
 
-                ImGui.Checkbox("Freeze Actor on Import", ref freezeOnLoad);
+                ImGui.Checkbox(Loc.T("Freeze Actor on Import"), ref freezeOnLoad);
 
                 ImGui.Separator();
 
                 using(ImRaii.Disabled(true))
-                    ImGui.Checkbox("Smart Import", ref smartDefaults);
+                    ImGui.Checkbox(Loc.T("Smart Import"), ref smartDefaults);
 
                 transformComponents ??= capability.PosingService.DefaultImporterOptions.TransformComponents;
 
@@ -109,7 +109,7 @@ public class FileUIHelpers
                 {
                     using(ImRaii.Disabled(doExpression))
                     {
-                        if(ImBrio.ToggelFontIconButton("ImportPosition", FontAwesomeIcon.ArrowsUpDownLeftRight, buttonSize, transformComponents.Value.HasFlag(TransformComponents.Position), hoverText: "Import Position"))
+                        if(ImBrio.ToggelFontIconButton("ImportPosition", FontAwesomeIcon.ArrowsUpDownLeftRight, buttonSize, transformComponents.Value.HasFlag(TransformComponents.Position), hoverText: Loc.T("Import Position")))
                         {
                             if(transformComponents.Value.HasFlag(TransformComponents.Position))
                                 transformComponents &= ~TransformComponents.Position;
@@ -117,7 +117,7 @@ public class FileUIHelpers
                                 transformComponents |= TransformComponents.Position;
                         }
                         ImGui.SameLine();
-                        if(ImBrio.ToggelFontIconButton("ImportRotation", FontAwesomeIcon.ArrowsSpin, buttonSize, transformComponents.Value.HasFlag(TransformComponents.Rotation), hoverText: "Import Rotation"))
+                        if(ImBrio.ToggelFontIconButton("ImportRotation", FontAwesomeIcon.ArrowsSpin, buttonSize, transformComponents.Value.HasFlag(TransformComponents.Rotation), hoverText: Loc.T("Import Rotation")))
                         {
                             if(transformComponents.Value.HasFlag(TransformComponents.Rotation))
                                 transformComponents &= ~TransformComponents.Rotation;
@@ -125,7 +125,7 @@ public class FileUIHelpers
                                 transformComponents |= TransformComponents.Rotation;
                         }
                         ImGui.SameLine();
-                        if(ImBrio.ToggelFontIconButton("ImportScale", FontAwesomeIcon.ExpandAlt, buttonSize, transformComponents.Value.HasFlag(TransformComponents.Scale), hoverText: "Import Scale"))
+                        if(ImBrio.ToggelFontIconButton("ImportScale", FontAwesomeIcon.ExpandAlt, buttonSize, transformComponents.Value.HasFlag(TransformComponents.Scale), hoverText: Loc.T("Import Scale")))
                         {
                             if(transformComponents.Value.HasFlag(TransformComponents.Scale))
                                 transformComponents &= ~TransformComponents.Scale;
@@ -135,7 +135,7 @@ public class FileUIHelpers
                     }
 
                     ImGui.SameLine();
-                    if(ImBrio.ToggelFontIconButton("ImportTransform", FontAwesomeIcon.ArrowsToCircle, buttonSize, doTransform, hoverText: "Import Model Transform"))
+                    if(ImBrio.ToggelFontIconButton("ImportTransform", FontAwesomeIcon.ArrowsToCircle, buttonSize, doTransform, hoverText: Loc.T("Import Model Transform")))
                     {
                         doTransform = !doTransform;
                     }
@@ -148,38 +148,38 @@ public class FileUIHelpers
 
                 ImGui.Separator();
 
-                if(ImBrio.ToggelButton("Import Body", new(size.X, 35), doBody))
+                if(ImBrio.ToggelButton(Loc.T("Import Body"), new(size.X, 35), doBody))
                 {
                     doBody = !doBody;
                 }
 
-                if(ImBrio.ToggelButton("Import Expression", new(size.X, 35), doExpression))
+                if(ImBrio.ToggelButton(Loc.T("Import Expression"), new(size.X, 35), doExpression))
                 {
                     doExpression = !doExpression;
                 }
 
                 using(ImRaii.Disabled(doExpression || doBody))
                 {
-                    if(ImBrio.Button("Import Options", FontAwesomeIcon.Cog, new(size.X, 25), centerTest: true, tooltip: "Import Options"))
+                    if(ImBrio.Button(Loc.T("Import Options"), FontAwesomeIcon.Cog, new(size.X, 25), centerTest: true, tooltip: Loc.T("Import Options")))
                         ImGui.OpenPopup($"import_{tag}_optionsImportPoseMenuPopup");
                 }
 
                 ImGui.Separator();
 
-                if(ImGui.Button("Import", new(size.X, 25)))
+                if(ImGui.Button(Loc.T("Import"), new(size.X, 25)))
                 {
                     ShowImportPoseModal(capability, freezeOnLoad: freezeOnLoad, transformComponents: transformComponents, applyModelTransformOverride: doTransform);
                 }
 
                 ImGui.Separator();
 
-                if(ImGui.Button("Import A-Pose", new(size.X, 25)))
+                if(ImGui.Button(Loc.T("Import A-Pose"), new(size.X, 25)))
                 {
                     capability.LoadResourcesPose("Data.BrioAPose.pose", freezeOnLoad: freezeOnLoad, asBody: true);
                     ImGui.CloseCurrentPopup();
                 }
 
-                if(ImGui.Button("Import T-Pose", new(size.X, 25)))
+                if(ImGui.Button(Loc.T("Import T-Pose"), new(size.X, 25)))
                 {
                     capability.LoadResourcesPose("Data.BrioTPose.pose", freezeOnLoad: freezeOnLoad, asBody: true);
                     ImGui.CloseCurrentPopup();
@@ -263,7 +263,7 @@ public class FileUIHelpers
 
     public static void ShowExportPoseModal(PosingCapability? capability)
     {
-        UIManager.Instance.FileDialogManager.SaveFileDialog("Export Pose###export_pose", "Pose File (*.pose){.pose}", "brio", ".pose",
+        UIManager.Instance.FileDialogManager.SaveFileDialog(Loc.T("Export Pose###export_pose"), "Pose File (*.pose){.pose}", "brio", ".pose",
                 (success, path) =>
                 {
                     if(success)
@@ -343,7 +343,7 @@ public class FileUIHelpers
 
     public static void ShowExportCharacterModal(ActorAppearanceCapability capability)
     {
-        UIManager.Instance.FileDialogManager.SaveFileDialog("Export Character File###export_character_window", "Character File (*.chara){.chara}", "brio", "{.chara}",
+        UIManager.Instance.FileDialogManager.SaveFileDialog(Loc.T("Export Character File###export_character_window"), "Character File (*.chara){.chara}", "brio", "{.chara}",
                 (success, path) =>
                 {
                     if(success)
@@ -366,7 +366,7 @@ public class FileUIHelpers
 
     public static void ShowImportMCDFModal(ActorAppearanceCapability capability)
     {
-        UIManager.Instance.FileDialogManager.OpenFileDialog("Import MCDF File###import_mcdf_window", "Mare Character Data File (*.mcdf){.mcdf}",
+        UIManager.Instance.FileDialogManager.OpenFileDialog(Loc.T("Import MCDF File###import_mcdf_window"), "Mare Character Data File (*.mcdf){.mcdf}",
                  (success, paths) =>
                  {
                      if(success && paths.Count == 1)
@@ -385,7 +385,7 @@ public class FileUIHelpers
 
     public static void ShowExportMCDFModal(ActorAppearanceCapability capability)
     {
-        UIManager.Instance.FileDialogManager.SaveFileDialog("Export MCDF File###export_mcdf_window", "Mare Character Data File (*.mcdf){.mcdf}", "mcdf", "{.mcdf}",
+        UIManager.Instance.FileDialogManager.SaveFileDialog(Loc.T("Export MCDF File###export_mcdf_window"), "Mare Character Data File (*.mcdf){.mcdf}", "mcdf", "{.mcdf}",
                  (success, path) =>
                  {
                      if(success && !path.IsNullOrEmpty())
@@ -408,7 +408,7 @@ public class FileUIHelpers
 
     public static void ShowExportSceneModal(EntityManager entityManager, SceneService sceneService)
     {
-        UIManager.Instance.FileDialogManager.SaveFileDialog("Export Scene File###export_scene_window", "Brio Scene File (*.brioscn){.brioscn}", "brioscn", "{.brioscn}",
+        UIManager.Instance.FileDialogManager.SaveFileDialog(Loc.T("Export Scene File###export_scene_window"), "Brio Scene File (*.brioscn){.brioscn}", "brioscn", "{.brioscn}",
             (success, path) =>
             {
                 if(success)

@@ -10,8 +10,8 @@ public class GameDataMountSource : GameDataAppearanceSourceBase
     {
     }
 
-    public override string Name => "Mounts";
-    public override string Description => "Mounts from FFXIV";
+    public override string Name => Loc.T("Mounts");
+    public override string Description => Loc.T("Mounts from FFXIV");
 
     public override void Scan()
     {

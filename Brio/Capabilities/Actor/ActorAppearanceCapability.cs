@@ -109,11 +109,11 @@ public class ActorAppearanceCapability : ActorCharacterCapability
         {
             if(_mCDFService.IsApplyingMCDF)
             {
-                Brio.NotifyError("Another MCDF is loading, Please wait for it to finish.");
+                Brio.NotifyError(Loc.T("Another MCDF is loading, Please wait for it to finish."));
                 return;
             }
 
-            Entity.LoadingDescription = "Loading MCDF...";
+            Entity.LoadingDescription = Loc.T("Loading MCDF...");
             Entity.IsLoading = true;
 
             await _mCDFService.LoadMCDFHeader(path);
@@ -124,7 +124,7 @@ public class ActorAppearanceCapability : ActorCharacterCapability
         catch(Exception ex)
         {
             Brio.Log.Warning(ex, "Exception while Loading MCDF");
-            Brio.NotifyError("MCDF Loading failed! Try again!");
+            Brio.NotifyError(Loc.T("MCDF Loading failed! Try again!"));
         }
         finally
         {
@@ -136,14 +136,14 @@ public class ActorAppearanceCapability : ActorCharacterCapability
     {
         try
         {
-            Entity.LoadingDescription = "Saving MCDF...";
+            Entity.LoadingDescription = Loc.T("Saving MCDF...");
             Entity.IsLoading = true;
             await _mCDFService.SaveMCDF(path, dis, GameObject);
         }
         catch(Exception ex)
         {
             Brio.Log.Warning(ex, "Exception while Loading MCDF");
-            Brio.NotifyError("MCDF Export failed! Try again!");
+            Brio.NotifyError(Loc.T("MCDF Export failed! Try again!"));
         }
         finally 
         {
@@ -289,7 +289,7 @@ public class ActorAppearanceCapability : ActorCharacterCapability
         var doc = ResourceProvider.Instance.GetFileDocument<AnamnesisCharaFile>(file);
         if(doc.Race == 0 && doc.ModelType == 0)
         {
-            EventBus.Instance.NotifyError("Invalid character appearance file.");
+            EventBus.Instance.NotifyError(Loc.T("Invalid character appearance file."));
             return;
         }
 

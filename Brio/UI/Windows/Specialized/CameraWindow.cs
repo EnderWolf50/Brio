@@ -25,7 +25,7 @@ public class CameraWindow : Window, IDisposable
     private readonly CutsceneManager _cutsceneManager;
     private readonly ConfigurationService _configService;
 
-    public CameraWindow(EntityManager entityManager, GPoseService gPoseService, CutsceneManager cutsceneManager, ConfigurationService configService, VirtualCameraManager virtualCameraService) : base($"{Brio.Name} - CAMERA###brio_camera_window")
+    public CameraWindow(EntityManager entityManager, GPoseService gPoseService, CutsceneManager cutsceneManager, ConfigurationService configService, VirtualCameraManager virtualCameraService) : base(Loc.F("{0} - CAMERA###brio_camera_window", Brio.Name))
     {
         Namespace = "brio_camera_namespace";
 
@@ -49,7 +49,7 @@ public class CameraWindow : Window, IDisposable
     {
         ImBrio.VerticalPadding(2);
 
-        ImGui.Text("Select Camera to Edit:");
+        ImGui.Text(Loc.T("Select Camera to Edit:"));
         ImBrio.CenterNextElementWithPadding(15);
         using(ImRaii.Disabled(_virtualCameraService.CamerasCount == 0))
             if(ImGui.BeginCombo("###setCamera"u8, $"{_virtualCameraService.SelectedCameraEntity?.FriendlyName}"))
@@ -58,7 +58,7 @@ public class CameraWindow : Window, IDisposable
                 list.Add(_virtualCameraService.GetDefaultCamera()!);
                 foreach(var value in list)
                 {
-                    if(ImGui.Selectable($"Camera: [ {value.FriendlyName} ] [ {value.CameraType.ToString().ToUpper()} ]"))
+                    if(ImGui.Selectable(Loc.F("Camera: [ {0} ] [ {1} ]", value.FriendlyName, value.CameraType.ToString().ToUpper())))
                     {
                         _virtualCameraService.SelectedCameraEntity = value;
                     }
@@ -66,7 +66,7 @@ public class CameraWindow : Window, IDisposable
                 ImGui.EndCombo();
             }
 
-        ImBrio.AttachToolTip("Current Camera");
+        ImBrio.AttachToolTip(Loc.T("Current Camera"));
 
         ImBrio.VerticalPadding(5);
 
@@ -98,16 +98,16 @@ public class CameraWindow : Window, IDisposable
         switch(camBrioCap.CameraEntity.CameraType)
         {
             case CameraType.Free:
-                WindowName = $"{Brio.Name} - CAMERA (FREE)###brio_camera_window";
+                WindowName = Loc.F("{0} - CAMERA (FREE)###brio_camera_window", Brio.Name);
                 CameraEditor.DrawFreeCam("camera_widget_editor", camBrioCap);
                 break;
             case CameraType.Cutscene:
-                WindowName = $"{Brio.Name} - CAMERA (CUTSCENE)###brio_camera_window";
+                WindowName = Loc.F("{0} - CAMERA (CUTSCENE)###brio_camera_window", Brio.Name);
                 CameraEditor.DrawBrioCutscene("camera_widget_editor", camBrioCap, _cutsceneManager, _configService);
                 break;
             case CameraType.Game:
             case CameraType.Default:
-                WindowName = $"{Brio.Name} - CAMERA (GAME)###brio_camera_window";
+                WindowName = Loc.F("{0} - CAMERA (GAME)###brio_camera_window", Brio.Name);
                 CameraEditor.DrawBrioCam("camera_widget_editor", camBrioCap);
                 break;
         }

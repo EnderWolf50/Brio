@@ -16,7 +16,7 @@ public class ActorContainerEntity(IServiceProvider provider) : Entity("actorCont
 {
     private readonly GPoseService _gPoseService = provider.GetRequiredService<GPoseService>();
 
-    public override string FriendlyName => "Actors";
+    public override string FriendlyName => Loc.T("Actors");
     public override FontAwesomeIcon Icon => FontAwesomeIcon.Users;
 
     public override EntityFlags Flags => EntityFlags.HasContextButton;
@@ -37,7 +37,7 @@ public class ActorContainerEntity(IServiceProvider provider) : Entity("actorCont
         {
             using(ImRaii.PushColor(ImGuiCol.Button, ThemeManager.CurrentTheme.Accent.AccentColor))
             {
-                string toolTip = $"New Actor";
+                string toolTip = Loc.T("New Actor");
                 if(ImBrio.FontIconButtonRight($"###{Id}_actors_contextButton", FontAwesomeIcon.Plus, 1f, toolTip, bordered: false))
                 {
                     ImGui.OpenPopup("ActorEditorDrawSpawnMenuPopup");

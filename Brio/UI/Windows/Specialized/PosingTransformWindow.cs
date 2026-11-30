@@ -23,7 +23,7 @@ public class PosingTransformWindow : Window
 
     private Matrix4x4? _trackingMatrix;
 
-    public PosingTransformWindow(EntityManager entityManager, CameraService cameraService, PosingService posingService) : base($"{Brio.Name} - TRANSFORM###brio_transform_window", ImGuiWindowFlags.AlwaysVerticalScrollbar)
+    public PosingTransformWindow(EntityManager entityManager, CameraService cameraService, PosingService posingService) : base(Loc.F("{0} - TRANSFORM###brio_transform_window", Brio.Name), ImGuiWindowFlags.AlwaysVerticalScrollbar)
     {
         Namespace = "brio_transform_namespace";
 
@@ -53,7 +53,7 @@ public class PosingTransformWindow : Window
             return;
         }
 
-        WindowName = $"TRANSFORM - {posing.Entity.FriendlyName}###brio_transform_window";
+        WindowName = Loc.F("TRANSFORM - {0}###brio_transform_window", posing.Entity.FriendlyName);
 
         PosingEditorCommon.DrawSelectionName(posing);
 
@@ -93,18 +93,18 @@ public class PosingTransformWindow : Window
         }
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Select Parent");
+            ImGui.SetTooltip(Loc.T("Select Parent"));
 
         // Clear Selection
         ImGui.SameLine();
         using(ImRaii.Disabled(posing.Selected.Value is None))
         {
-            if(ImGui.Button($"Clear###clear_selected", new Vector2(buttonWidth, 0)))
+            if(ImGui.Button(Loc.T("Clear###clear_selected"), new Vector2(buttonWidth, 0)))
                 posing.ClearSelection();
         }
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Clear Selection");
+            ImGui.SetTooltip(Loc.T("Clear Selection"));
     }
 
     private unsafe void DrawGizmo()
@@ -166,7 +166,7 @@ public class PosingTransformWindow : Window
             _posingService.CoordinateMode = _posingService.CoordinateMode == PosingCoordinateMode.Local ? PosingCoordinateMode.World : PosingCoordinateMode.Local;
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip(_posingService.CoordinateMode == PosingCoordinateMode.World ? "Switch to Local" : "Switch to World");
+            ImGui.SetTooltip(_posingService.CoordinateMode == PosingCoordinateMode.World ? Loc.T("Switch to Local") : Loc.T("Switch to World"));
 
 
         Vector2 gizmoSize = new(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().X);

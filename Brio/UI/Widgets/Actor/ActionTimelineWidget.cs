@@ -9,7 +9,7 @@ namespace Brio.UI.Widgets.Actor;
 
 public class ActionTimelineWidget(ActionTimelineCapability capability, EntityManager entityManager, PhysicsService physicsService, ConfigurationService configService) : Widget<ActionTimelineCapability>(capability)
 {
-    public override string HeaderName => "Animation Control";
+    public override string HeaderName => Loc.T("Animation Control");
 
     public override WidgetFlags Flags => Capability.Actor.IsProp ? WidgetFlags.None : WidgetFlags.DrawBody | WidgetFlags.HasAdvanced;
 

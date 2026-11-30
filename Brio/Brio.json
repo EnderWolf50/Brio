@@ -3,7 +3,7 @@
   "Name": "Brio",
   "InternalName": "Brio",
   "AssemblyVersion": "0.0.0.1",
-  "Description": "Brio is suite of tools that gives you advanced control to edit and pose actors during GPose.\n- Advanced actor posing \n\t- While animating\n\t- While animating\n\t- Overlay and graphical posing modes\n- Creation of up to 239 G-Pose actors\n- Creation of custom lights\n- Supports integration with Penumbra & Glamourer\n- Offline import and export of MCDF files onto G-Pose actors\n- Play XAT .xcp camera files\n- Play/Blend animations of GPose actors\n- Control Time/Weather in both the Overworld and GPose\n- Change the active festivals and apply up to 4 at once\n- Add/Remove Status Effects of GPose actors",
+  "Description": "Brio 是一套工具，讓你在集體動作中進階控制角色的編輯與擺姿勢。\n- 進階角色擺姿勢 \n\t- 動畫播放時\n\t- 動畫播放時\n\t- 覆蓋層與圖形化擺姿勢模式\n- 建立最多 239 個集體動作角色\n- 建立自訂光源\n- 支援與 Penumbra 和 Glamourer 整合\n- 離線將 MCDF 檔案匯入集體動作角色或從中匯出\n- 播放 XAT .xcp 鏡頭檔案\n- 播放／混合集體動作角色的動畫\n- 在一般區域與集體動作中控制時間／天氣\n- 變更生效中的節日，最多同時套用 4 個\n- 新增／移除集體動作角色的狀態效果",
   "ApplicableVersion": "any",
   "Tags": [
     "gpose",
@@ -18,7 +18,7 @@
   "CanUnloadAsync": false,
   "LoadPriority": 0,
   "IconUrl": "https://raw.githubusercontent.com/Etheirys/Brio/main/Resources/Images/BrioIcon.png",
-  "Punchline": "Enhanced GPosing! A utility for improving the G-Pose experience in FFXIV.",
+  "Punchline": "強化集體動作！改善 FFXIV 集體動作體驗的工具。",
   "Changelog": "", 
   "AcceptsFeedback": true
 }

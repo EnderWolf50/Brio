@@ -27,14 +27,14 @@ public partial class ImBrio
         }
         else
         {
-            if(ImGui.Button($"Apply To {selectedActor.FriendlyName}"))
+            if(ImGui.Button(Loc.F("Apply To {0}", selectedActor.FriendlyName)))
             {
                 callback?.Invoke(selectedActor);
             }
 
 
             if(ImGui.IsItemHovered())
-                ImGui.SetTooltip("Hold Ctrl to spawn as a new actor");
+                ImGui.SetTooltip(Loc.T("Hold Ctrl to spawn as a new actor"));
         }
 
     }
@@ -44,11 +44,11 @@ public partial class ImBrio
         if(!Brio.TryGetService(out ActorSpawnService spawnService))
         {
             using var _ = ImRaii.Disabled(true);
-            ImGui.Button("Unable to Spawn");
+            ImGui.Button(Loc.T("Unable to Spawn"));
         }
 
 
-        if(ImGui.Button("Spawn As New Actor"))
+        if(ImGui.Button(Loc.T("Spawn As New Actor")))
         {
             if(!spawnService.CreateCharacter(out var character, disableSpawnCompanion: true))
             {

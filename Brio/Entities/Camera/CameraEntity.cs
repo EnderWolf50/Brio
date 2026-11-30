@@ -34,10 +34,10 @@ public class CameraEntity(IServiceProvider provider, int cameraID, CameraType ca
             {
                 if(CameraID == 0)
                 {
-                    return $"Default Camera";
+                    return Loc.T("Default Camera");
                 }
 
-                return $"Camera {CameraID.ToName()}";
+                return Loc.F("Camera {0}", CameraID.ToName());
             }
 
             return $"{RawName} ({CameraID})";
@@ -100,7 +100,7 @@ public class CameraEntity(IServiceProvider provider, int cameraID, CameraType ca
 
                 ImGui.SetCursorPosX(pixelPos);
 
-                string toolTip1 = $"Toggle as Camera Movement";
+                string toolTip1 = Loc.T("Toggle as Camera Movement");
                 using(ImRaii.PushColor(ImGuiCol.Button, 0))
                     if(ImBrio.ToggelFontIconButton($"###{Id}_camera_movement", FontAwesomeIcon.Walking, new System.Numerics.Vector2(0), VirtualCamera.FreeCamValues.IsMovementEnabled, hoverText: toolTip1))
                     {
@@ -110,7 +110,7 @@ public class CameraEntity(IServiceProvider provider, int cameraID, CameraType ca
 
             ImGui.SameLine();
 
-            string toolTip = $"Set as Active Camera";
+            string toolTip = Loc.T("Set as Active Camera");
 
             using(ImRaii.PushColor(ImGuiCol.Text, ThemeManager.CurrentTheme.Accent.AccentColor, VirtualCamera.IsActiveCamera))
             {

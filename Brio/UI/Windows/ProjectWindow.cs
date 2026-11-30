@@ -23,7 +23,7 @@ public class ProjectWindow : Window, IDisposable
     static Project? selectedItem;
     private const float InfoPaneWidth = 200;
 
-    public ProjectWindow(ProjectSystem projectSystem, MCDFService mCDFService, GPoseService gPoseService) : base($"{Brio.Name} PROJECT BETA###brio_project_window", ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse)
+    public ProjectWindow(ProjectSystem projectSystem, MCDFService mCDFService, GPoseService gPoseService) : base(Loc.F("{0} PROJECT BETA###brio_project_window", Brio.Name), ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse)
     {
         Namespace = "brio_project_namespace";
 
@@ -46,14 +46,14 @@ public class ProjectWindow : Window, IDisposable
     public override void Draw()
     {
         using(ImRaii.PushColor(ImGuiCol.Text, UIConstants.GizmoMagenta))
-            ImGui.Text("Project System is in Beta.");
+            ImGui.Text(Loc.T("Project System is in Beta."));
      
         using(ImRaii.PushColor(ImGuiCol.Text, UIConstants.GizmoMagenta))
-            ImGui.Text("ATTENTION: Projects made in this version will be incompatible with the next version of Brio!");
+            ImGui.Text(Loc.T("ATTENTION: Projects made in this version will be incompatible with the next version of Brio!"));
 
         using(ImRaii.Disabled(_mCDFService.IsApplyingMCDF || _mCDFService.IsSavingMCDF))
         {
-            ImBrio.ButtonSelectorStrip("library_filters_selector", new Vector2(ImBrio.GetRemainingWidth(), ImBrio.GetLineHeight()), ref selected, ["Load", "Save"]);
+            ImBrio.ButtonSelectorStrip("library_filters_selector", new Vector2(ImBrio.GetRemainingWidth(), ImBrio.GetLineHeight()), ref selected, [Loc.T("Load"), Loc.T("Save")]);
 
             if(selected == 0 || _projectSystem.IsLoading)
             {
@@ -68,14 +68,14 @@ public class ProjectWindow : Window, IDisposable
 
                 if(child.Success)
                 {
-                    ImGui.Text($"Save New Project");
+                    ImGui.Text(Loc.T("Save New Project"));
 
-                    ImGui.InputText("Project Name###brio_popup_name", ref currentActorName, 35);
-                    ImGui.InputText("Project Description###brio_popup_dis", ref currentActorDis, 35);
+                    ImGui.InputText(Loc.T("Project Name###brio_popup_name"), ref currentActorName, 35);
+                    ImGui.InputText(Loc.T("Project Description###brio_popup_dis"), ref currentActorDis, 35);
 
                     using(ImRaii.Disabled(string.IsNullOrEmpty(currentActorName)))
                     {
-                        if(ImBrio.Button("Save Project", FontAwesomeIcon.Save, new(135, 0), centerTest: true, tooltip: "Save Project"))
+                        if(ImBrio.Button(Loc.T("Save Project"), FontAwesomeIcon.Save, new(135, 0), centerTest: true, tooltip: Loc.T("Save Project")))
                         {
                             _projectSystem.NewProject(currentActorName, currentActorDis);
 
@@ -132,14 +132,14 @@ public class ProjectWindow : Window, IDisposable
 
             using(ImRaii.Disabled(selectedItem is null))
             {
-                if(ImBrio.Button("Load", FontAwesomeIcon.FileImport, new(120, 0), centerTest: true, tooltip: "Load Project"))
+                if(ImBrio.Button(Loc.T("Load"), FontAwesomeIcon.FileImport, new(120, 0), centerTest: true, tooltip: Loc.T("Load Project")))
                 {
                     _projectSystem.LoadProject(selectedItem!, destroyAll);
                 }
 
                 ImGui.SameLine();
 
-                if(ImGui.Checkbox("Override Current Scene", ref destroyAll))
+                if(ImGui.Checkbox(Loc.T("Override Current Scene"), ref destroyAll))
                 {
 
                 }
@@ -174,7 +174,7 @@ public class ProjectWindow : Window, IDisposable
                 ImGui.Checkbox("###doDelete", ref doDelete);
                 ImGui.SameLine();
                 using(ImRaii.Disabled(doDelete == false))
-                    if(ImBrio.Button("Delete", FontAwesomeIcon.Trash, new(120, 0), centerTest: true, tooltip: "Delete Project"))
+                    if(ImBrio.Button(Loc.T("Delete"), FontAwesomeIcon.Trash, new(120, 0), centerTest: true, tooltip: Loc.T("Delete Project")))
                     {
                         _projectSystem.DeleteProject(selectedItem!);
                         selectedItem = null;
@@ -196,12 +196,12 @@ public class ProjectWindow : Window, IDisposable
 
         ImGui.SetCursorPosY(itemTop + ImGui.GetStyle().FramePadding.Y);
 
-        ImGui.Text(project.Name ?? "No Name Source");
+        ImGui.Text(project.Name ?? Loc.T("No Name Source"));
 
         if(project.Created.HasValue)
-            ImGui.Text($"Created: {project.Created.Value:g}");
+            ImGui.Text(Loc.F("Created: {0:g}", project.Created.Value));
 
-        ImGui.Text(project.Description ?? "No Description");
+        ImGui.Text(project.Description ?? Loc.T("No Description"));
 
         ImGui.SetCursorPosY(itemTop + itemHeight + ImGui.GetStyle().ItemSpacing.Y);
 

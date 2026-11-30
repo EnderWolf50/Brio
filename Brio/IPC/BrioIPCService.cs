@@ -434,7 +434,7 @@ public class BrioIPCService : IDisposable
                 }
                 catch
                 {
-                    Brio.NotifyError("Invalid pose file loaded from IPC.");
+                    Brio.NotifyError(Loc.T("Invalid pose file loaded from IPC."));
                 }
             }
         }

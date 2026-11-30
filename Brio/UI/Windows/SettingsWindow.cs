@@ -31,7 +31,7 @@ public class SettingsWindow : Window
         GlamourerService glamourerService,
         WebService webService,
         CustomizePlusService customizePlusService,
-        BrioIPCService brioIPCService) : base($"{Brio.Name} SETTINGS###brio_settings_window", ImGuiWindowFlags.NoResize)
+        BrioIPCService brioIPCService) : base(Loc.F("{0} SETTINGS###brio_settings_window", Brio.Name), ImGuiWindowFlags.NoResize)
     {
         Namespace = "brio_settings_namespace";
 
@@ -83,14 +83,14 @@ public class SettingsWindow : Window
             {
                 DrawLibrarySection();
 
-                if(ImBrio.Button("Close", FontAwesomeIcon.Times, new Vector2(100, 0)))
+                if(ImBrio.Button(Loc.T("Close"), FontAwesomeIcon.Times, new Vector2(100, 0)))
                 {
                     IsOpen = false;
                 }
             }
             else
             {
-                ImBrio.ButtonSelectorStrip("settings_filters_selector", new Vector2(ImBrio.GetRemainingWidth(), ImBrio.GetLineHeight()), ref selected, ["General", "IPC", "Posing", "Library", "Auto-Save", "Input", "Advanced"]);
+                ImBrio.ButtonSelectorStrip("settings_filters_selector", new Vector2(ImBrio.GetRemainingWidth(), ImBrio.GetLineHeight()), ref selected, [Loc.T("General"), Loc.T("IPC"), Loc.T("Posing"), Loc.T("Library"), Loc.T("Auto-Save"), Loc.T("Input"), Loc.T("Advanced")]);
 
                 using(var child = ImRaii.Child("###settingsPane"))
                 {
@@ -128,10 +128,10 @@ public class SettingsWindow : Window
 
     private void DrawGeneralTab()
     {
-        if(ImGui.CollapsingHeader("Library", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("Library"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             bool useLibraryWhenImporting = _configurationService.Configuration.UseLibraryWhenImporting;
-            const string label1 = "Use the Library when importing a file";
+            string label1 = Loc.T("Use the Library when importing a file");
             ImGui.SetNextItemWidth(-ImGui.CalcTextSize(label1).X - 15);
             if(ImGui.Checkbox(label1, ref useLibraryWhenImporting))
             {
@@ -140,7 +140,7 @@ public class SettingsWindow : Window
             }
 
             bool returnToLastLocation = _configurationService.Configuration.Library.ReturnLibraryToLastLocation;
-            const string label2 = "Open Library to the last Location I was previously";
+            string label2 = Loc.T("Open Library to the last Location I was previously");
             ImGui.SetNextItemWidth(-ImGui.CalcTextSize(label2).X - 15);
             if(ImGui.Checkbox(label2, ref returnToLastLocation))
             {
@@ -149,7 +149,7 @@ public class SettingsWindow : Window
             }
 
             bool useFilenameAsActorName = _configurationService.Configuration.Library.UseFilenameAsActorName;
-            const string label3 = "Use the Character Filename as the Actor Name";
+            string label3 = Loc.T("Use the Character Filename as the Actor Name");
             ImGui.SetNextItemWidth(-ImGui.CalcTextSize(label3).X - 15);
             if(ImGui.Checkbox(label3, ref useFilenameAsActorName))
             {
@@ -158,12 +158,12 @@ public class SettingsWindow : Window
             }
         }
 
-        if(ImGui.CollapsingHeader("Display", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("Display"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             DrawDisplaySettings();
         }
 
-        if(ImGui.CollapsingHeader("Transform Slider Speed", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("Transform Slider Speed"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             DrawOffsetSection();
         }
@@ -172,7 +172,7 @@ public class SettingsWindow : Window
     private void DrawOpenBrioSetting()
     {
         var selectedBrioOpenBehavior = _configurationService.Configuration.Interface.OpenBrioBehavior;
-        const string label = "Open Brio";
+        string label = Loc.T("Open Brio");
         ImGui.SetNextItemWidth(-ImGui.CalcTextSize(label).X - 20);
         using(var combo = ImRaii.Combo(label, selectedBrioOpenBehavior.ToString()))
         {
@@ -193,21 +193,21 @@ public class SettingsWindow : Window
     private void DrawHideSettings()
     {
         bool showInGPose = _configurationService.Configuration.Interface.ShowInGPose;
-        if(ImGui.Checkbox("Show in GPose", ref showInGPose))
+        if(ImGui.Checkbox(Loc.T("Show in GPose"), ref showInGPose))
         {
             _configurationService.Configuration.Interface.ShowInGPose = showInGPose;
             _configurationService.ApplyChange();
         }
 
         bool showInCutscene = _configurationService.Configuration.Interface.ShowInCutscene;
-        if(ImGui.Checkbox("Show in Cutscenes", ref showInCutscene))
+        if(ImGui.Checkbox(Loc.T("Show in Cutscenes"), ref showInCutscene))
         {
             _configurationService.Configuration.Interface.ShowInCutscene = showInCutscene;
             _configurationService.ApplyChange();
         }
 
         bool showWhenUIHidden = _configurationService.Configuration.Interface.ShowWhenUIHidden;
-        if(ImGui.Checkbox("Show when UI Hidden", ref showWhenUIHidden))
+        if(ImGui.Checkbox(Loc.T("Show when UI Hidden"), ref showWhenUIHidden))
         {
             _configurationService.Configuration.Interface.ShowWhenUIHidden = showWhenUIHidden;
             _configurationService.ApplyChange();
@@ -217,28 +217,28 @@ public class SettingsWindow : Window
     private void DrawDisplaySettings()
     {
         bool censorActorNames = _configurationService.Configuration.Interface.CensorActorNames;
-        if(ImGui.Checkbox("Censor Actor Names Across Brio", ref censorActorNames))
+        if(ImGui.Checkbox(Loc.T("Censor Actor Names Across Brio"), ref censorActorNames))
         {
             _configurationService.Configuration.Interface.CensorActorNames = censorActorNames;
             _configurationService.ApplyChange();
         }
 
         bool hideNames = _configurationService.Configuration.Posing.HideNameOnGPoseSettingsWindow;
-        if(ImGui.Checkbox("Hide Name in 'Group Pose Settings' Window", ref hideNames))
+        if(ImGui.Checkbox(Loc.T("Hide Name in 'Group Pose Settings' Window"), ref hideNames))
         {
             _configurationService.Configuration.Posing.HideNameOnGPoseSettingsWindow = hideNames;
             _configurationService.ApplyChange();
         }
 
         bool enableBrioColor = _configurationService.Configuration.Appearance.EnableBrioColor;
-        if(ImGui.Checkbox("Enable Brio Color", ref enableBrioColor))
+        if(ImGui.Checkbox(Loc.T("Enable Brio Color"), ref enableBrioColor))
         {
             _configurationService.Configuration.Appearance.EnableBrioColor = enableBrioColor;
             _configurationService.ApplyChange();
         }
 
         bool enableBrioScale = _configurationService.Configuration.Appearance.EnableBrioScale;
-        if(ImGui.Checkbox("Enable Brio Scale", ref enableBrioScale))
+        if(ImGui.Checkbox(Loc.T("Enable Brio Scale"), ref enableBrioScale))
         {
             _configurationService.Configuration.Appearance.EnableBrioScale = enableBrioScale;
             _configurationService.ApplyChange();
@@ -258,7 +258,7 @@ public class SettingsWindow : Window
 
     private void DrawThirdPartyIPC()
     {
-        if(ImGui.CollapsingHeader("Third-Party", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("Third-Party"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             var penumbraStatus = _penumbraService.CheckStatus();
             var penumbraUnavailable = penumbraStatus is IPCStatus.None or IPCStatus.NotInstalled or IPCStatus.VersionMismatch or IPCStatus.Error;
@@ -266,29 +266,29 @@ public class SettingsWindow : Window
             if(penumbraUnavailable)
             {
                 using(ImRaii.PushColor(ImGuiCol.Text, UIConstants.GizmoRed))
-                    ImGui.Text("Please Install Penumbra");
+                    ImGui.Text(Loc.T("Please Install Penumbra"));
             }
 
             using(ImRaii.Disabled(penumbraUnavailable))
             {
                 bool enablePenumbra = _configurationService.Configuration.IPC.AllowPenumbraIntegration;
-                if(ImGui.Checkbox("Allow Penumbra Integration", ref enablePenumbra))
+                if(ImGui.Checkbox(Loc.T("Allow Penumbra Integration"), ref enablePenumbra))
                 {
                     _configurationService.Configuration.IPC.AllowPenumbraIntegration = enablePenumbra;
                     _configurationService.ApplyChange();
                     _penumbraService.CheckStatus(true);
                 }
 
-                ImGui.Text($"Penumbra Status: {penumbraStatus}");
+                ImGui.Text(Loc.F("Penumbra Status: {0}", penumbraStatus));
                 ImGui.SameLine();
-                if(ImBrio.FontIconButton("refresh_penumbra", FontAwesomeIcon.Sync, "Refresh Penumbra Status"))
+                if(ImBrio.FontIconButton("refresh_penumbra", FontAwesomeIcon.Sync, Loc.T("Refresh Penumbra Status")))
                 {
                     _penumbraService.CheckStatus(true);
                 }
             }
 
             bool enableGlamourer = _configurationService.Configuration.IPC.AllowGlamourerIntegration;
-            if(ImGui.Checkbox("Allow Glamourer Integration", ref enableGlamourer))
+            if(ImGui.Checkbox(Loc.T("Allow Glamourer Integration"), ref enableGlamourer))
             {
                 _configurationService.Configuration.IPC.AllowGlamourerIntegration = enableGlamourer;
                 _configurationService.ApplyChange();
@@ -298,16 +298,16 @@ public class SettingsWindow : Window
             var glamourerStatus = _glamourerService.CheckStatus();
             using(ImRaii.Disabled(!enableGlamourer))
             {
-                ImGui.Text($"Glamourer Status: {glamourerStatus}");
+                ImGui.Text(Loc.F("Glamourer Status: {0}", glamourerStatus));
                 ImGui.SameLine();
-                if(ImBrio.FontIconButton("refresh_glamourer", FontAwesomeIcon.Sync, "Refresh Glamourer Status"))
+                if(ImBrio.FontIconButton("refresh_glamourer", FontAwesomeIcon.Sync, Loc.T("Refresh Glamourer Status")))
                 {
                     _glamourerService.CheckStatus(true);
                 }
             }
 
             bool enableCustomizePlus = _configurationService.Configuration.IPC.AllowCustomizePlusIntegration;
-            if(ImGui.Checkbox("Allow Customize+ Integration", ref enableCustomizePlus))
+            if(ImGui.Checkbox(Loc.T("Allow Customize+ Integration"), ref enableCustomizePlus))
             {
                 _configurationService.Configuration.IPC.AllowCustomizePlusIntegration = enableCustomizePlus;
                 _configurationService.ApplyChange();
@@ -317,9 +317,9 @@ public class SettingsWindow : Window
             var customizePlusStatus = _customizePlusService.CheckStatus();
             using(ImRaii.Disabled(!enableCustomizePlus))
             {
-                ImGui.Text($"Customize+ Status: {customizePlusStatus}");
+                ImGui.Text(Loc.F("Customize+ Status: {0}", customizePlusStatus));
                 ImGui.SameLine();
-                if(ImBrio.FontIconButton("refresh_Customize", FontAwesomeIcon.Sync, "Refresh Customize+ Status"))
+                if(ImBrio.FontIconButton("refresh_Customize", FontAwesomeIcon.Sync, Loc.T("Refresh Customize+ Status")))
                 {
                     _customizePlusService.CheckStatus(true);
                 }
@@ -329,10 +329,10 @@ public class SettingsWindow : Window
 
     private void DrawImportScene()
     {
-        if(ImGui.CollapsingHeader("General", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("General"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             var enabled = _configurationService.Configuration.AutoSave.AutoSaveSystemEnabled;
-            if(ImGui.Checkbox("Auto-Save Enabled", ref enabled))
+            if(ImGui.Checkbox(Loc.T("Auto-Save Enabled"), ref enabled))
             {
                 _configurationService.Configuration.AutoSave.AutoSaveSystemEnabled = enabled;
                 _configurationService.ApplyChange();
@@ -342,21 +342,21 @@ public class SettingsWindow : Window
             {
 
                 var individual = _configurationService.Configuration.AutoSave.AutoSaveIndividualPoses;
-                if(ImGui.Checkbox("Save Individual Poses", ref individual))
+                if(ImGui.Checkbox(Loc.T("Save Individual Poses"), ref individual))
                 {
                     _configurationService.Configuration.AutoSave.AutoSaveIndividualPoses = individual;
                     _configurationService.ApplyChange();
                 }
 
                 var saveInterval = _configurationService.Configuration.AutoSave.AutoSaveInterval;
-                if(ImGui.SliderInt("Auto-Save Interval", ref saveInterval, 15, 500, "%d seconds"))
+                if(ImGui.SliderInt(Loc.T("Auto-Save Interval"), ref saveInterval, 15, 500, Loc.T("%d seconds")))
                 {
                     _configurationService.Configuration.AutoSave.AutoSaveInterval = saveInterval;
                     _configurationService.ApplyChange();
                 }
 
                 var maxSaves = _configurationService.Configuration.AutoSave.MaxAutoSaves;
-                if(ImGui.SliderInt("Max Auto-Saves", ref maxSaves, 3, 30))
+                if(ImGui.SliderInt(Loc.T("Max Auto-Saves"), ref maxSaves, 3, 30))
                 {
                     _configurationService.Configuration.AutoSave.MaxAutoSaves = maxSaves;
                     _configurationService.ApplyChange();
@@ -370,30 +370,30 @@ public class SettingsWindow : Window
         if(ImGui.CollapsingHeader("Brio", ImGuiTreeNodeFlags.DefaultOpen))
         {
             bool enableBrioIpc = _configurationService.Configuration.IPC.EnableBrioIPC;
-            if(ImGui.Checkbox("Enable Brio IPC", ref enableBrioIpc))
+            if(ImGui.Checkbox(Loc.T("Enable Brio IPC"), ref enableBrioIpc))
             {
                 _configurationService.Configuration.IPC.EnableBrioIPC = enableBrioIpc;
                 _configurationService.ApplyChange();
             }
-            ImGui.Text($"Brio IPC Status: {(_brioIPCService.IsIPCEnabled ? "Active" : "Inactive")}");
+            ImGui.Text(Loc.F("Brio IPC Status: {0}", (_brioIPCService.IsIPCEnabled ? "Active" : "Inactive")));
 
             bool enableWebApi = _configurationService.Configuration.IPC.AllowWebAPI;
-            if(ImGui.Checkbox("Enable Brio API", ref enableWebApi))
+            if(ImGui.Checkbox(Loc.T("Enable Brio API"), ref enableWebApi))
             {
                 _configurationService.Configuration.IPC.AllowWebAPI = enableWebApi;
                 _configurationService.ApplyChange();
             }
 
-            ImGui.Text($"Brio API Status: {(_webService.IsRunning ? "Active" : "Inactive")}");
+            ImGui.Text(Loc.F("Brio API Status: {0}", (_webService.IsRunning ? "Active" : "Inactive")));
         }
     }
 
     private void DrawNPCAppearanceHack()
     {
-        if(ImGui.CollapsingHeader("Appearance", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("Appearance"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             var allowNPCHackBehavior = _configurationService.Configuration.Appearance.ApplyNPCHack;
-            const string label = "Allow NPC Appearance on Players";
+            string label = Loc.T("Allow NPC Appearance on Players");
             ImGui.SetNextItemWidth(-ImGui.CalcTextSize(label).X - 15);
             using(var combo = ImRaii.Combo(label, allowNPCHackBehavior.ToString()))
             {
@@ -411,7 +411,7 @@ public class SettingsWindow : Window
             }
 
             bool enableTinting = _configurationService.Configuration.Appearance.EnableTinting;
-            if(ImGui.Checkbox("Enable Tinting", ref enableTinting))
+            if(ImGui.Checkbox(Loc.T("Enable Tinting"), ref enableTinting))
             {
                 _configurationService.Configuration.Appearance.EnableTinting = enableTinting;
                 _configurationService.ApplyChange();
@@ -428,24 +428,24 @@ public class SettingsWindow : Window
 
     private void DrawGPoseSection()
     {
-        if(ImGui.CollapsingHeader("GPose", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("GPose"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             bool enableMouseHook = _configurationService.Configuration.Posing.DisableGPoseMouseSelect;
-            if(ImGui.Checkbox("Disable GPose Mouse Select", ref enableMouseHook))
+            if(ImGui.Checkbox(Loc.T("Disable GPose Mouse Select"), ref enableMouseHook))
             {
                 _configurationService.Configuration.Posing.DisableGPoseMouseSelect = enableMouseHook;
                 _configurationService.ApplyChange();
             }
 
             bool enableBrioTargetChange = _configurationService.Configuration.Posing.BrioTargetChangesWithGPose;
-            if(ImGui.Checkbox("Brio Target Changes with GPose Target", ref enableBrioTargetChange))
+            if(ImGui.Checkbox(Loc.T("Brio Target Changes with GPose Target"), ref enableBrioTargetChange))
             {
                 _configurationService.Configuration.Posing.BrioTargetChangesWithGPose = enableBrioTargetChange;
                 _configurationService.ApplyChange();
             }
 
             bool enableGPoseTargetChange = _configurationService.Configuration.Posing.GPoseTargetChangesWithBrio;
-            if(ImGui.Checkbox("GPose Target Changes with Brio Target", ref enableGPoseTargetChange))
+            if(ImGui.Checkbox(Loc.T("GPose Target Changes with Brio Target"), ref enableGPoseTargetChange))
             {
                 _configurationService.Configuration.Posing.GPoseTargetChangesWithBrio = enableGPoseTargetChange;
                 _configurationService.ApplyChange();
@@ -455,17 +455,17 @@ public class SettingsWindow : Window
 
     private void DrawOverlaySection()
     {
-        if(ImGui.CollapsingHeader("Overlay", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("Overlay"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             bool defaultsOn = _configurationService.Configuration.Posing.OverlayDefaultsOn;
-            if(ImGui.Checkbox("Overlay Defaults On", ref defaultsOn))
+            if(ImGui.Checkbox(Loc.T("Overlay Defaults On"), ref defaultsOn))
             {
                 _configurationService.Configuration.Posing.OverlayDefaultsOn = defaultsOn;
                 _configurationService.ApplyChange();
             }
 
             bool standout = _configurationService.Configuration.Posing.ModelTransformStandout;
-            if(ImGui.Checkbox("Make the [Model Transform] Bone Standout", ref standout))
+            if(ImGui.Checkbox(Loc.T("Make the [Model Transform] Bone Standout"), ref standout))
             {
                 _configurationService.Configuration.Posing.ModelTransformStandout = standout;
                 _configurationService.ApplyChange();
@@ -475,7 +475,7 @@ public class SettingsWindow : Window
                 ImGui.BeginDisabled();
 
             Vector4 modelTransformCircleStandOut = ImGui.ColorConvertU32ToFloat4(_configurationService.Configuration.Posing.ModelTransformCircleStandOutColor);
-            if(ImGui.ColorEdit4("[Model Transform] Bone Standout Color", ref modelTransformCircleStandOut, ImGuiColorEditFlags.NoInputs))
+            if(ImGui.ColorEdit4(Loc.T("[Model Transform] Bone Standout Color"), ref modelTransformCircleStandOut, ImGuiColorEditFlags.NoInputs))
             {
                 _configurationService.Configuration.Posing.ModelTransformCircleStandOutColor = ImGui.ColorConvertFloat4ToU32(modelTransformCircleStandOut);
                 _configurationService.ApplyChange();
@@ -485,66 +485,66 @@ public class SettingsWindow : Window
                 ImGui.EndDisabled();
 
             bool allowGizmoAxisFlip = _configurationService.Configuration.Posing.AllowGizmoAxisFlip;
-            if(ImGui.Checkbox("Allow Gizmo Axis Flip", ref allowGizmoAxisFlip))
+            if(ImGui.Checkbox(Loc.T("Allow Gizmo Axis Flip"), ref allowGizmoAxisFlip))
             {
                 _configurationService.Configuration.Posing.AllowGizmoAxisFlip = allowGizmoAxisFlip;
                 _configurationService.ApplyChange();
             }
 
             bool hideGizmoWhenAdvancedPosingOpen = _configurationService.Configuration.Posing.HideGizmoWhenAdvancedPosingOpen;
-            if(ImGui.Checkbox("Hide Gizmo while Advanced Posing", ref hideGizmoWhenAdvancedPosingOpen))
+            if(ImGui.Checkbox(Loc.T("Hide Gizmo while Advanced Posing"), ref hideGizmoWhenAdvancedPosingOpen))
             {
                 _configurationService.Configuration.Posing.HideGizmoWhenAdvancedPosingOpen = hideGizmoWhenAdvancedPosingOpen;
                 _configurationService.ApplyChange();
             }
 
             bool hideToolbarWhenAdvancedPosingOpen = _configurationService.Configuration.Posing.HideToolbarWhenAdvandedPosingOpen;
-            if(ImGui.Checkbox("Hide Toolbar while Advanced Posing", ref hideToolbarWhenAdvancedPosingOpen))
+            if(ImGui.Checkbox(Loc.T("Hide Toolbar while Advanced Posing"), ref hideToolbarWhenAdvancedPosingOpen))
             {
                 _configurationService.Configuration.Posing.HideToolbarWhenAdvandedPosingOpen = hideToolbarWhenAdvancedPosingOpen;
                 _configurationService.ApplyChange();
             }
 
             bool showSkeletonLines = _configurationService.Configuration.Posing.ShowSkeletonLines;
-            if(ImGui.Checkbox("Show Skeleton Lines", ref showSkeletonLines))
+            if(ImGui.Checkbox(Loc.T("Show Skeleton Lines"), ref showSkeletonLines))
             {
                 _configurationService.Configuration.Posing.ShowSkeletonLines = showSkeletonLines;
                 _configurationService.ApplyChange();
             }
 
             bool skeletonLineToCircle = _configurationService.Configuration.Posing.SkeletonLineToCircle;
-            if(ImGui.Checkbox("Draw skeleton line to edge of bone circle", ref skeletonLineToCircle))
+            if(ImGui.Checkbox(Loc.T("Draw skeleton line to edge of bone circle"), ref skeletonLineToCircle))
             {
                 _configurationService.Configuration.Posing.SkeletonLineToCircle = skeletonLineToCircle;
                 _configurationService.ApplyChange();
             }
 
             bool hideSkeletonWhenGizmoActive = _configurationService.Configuration.Posing.HideSkeletonWhenGizmoActive;
-            if(ImGui.Checkbox("Hide Skeleton when Gizmo Active", ref hideSkeletonWhenGizmoActive))
+            if(ImGui.Checkbox(Loc.T("Hide Skeleton when Gizmo Active"), ref hideSkeletonWhenGizmoActive))
             {
                 _configurationService.Configuration.Posing.HideSkeletonWhenGizmoActive = hideSkeletonWhenGizmoActive;
                 _configurationService.ApplyChange();
             }
 
             float lineThickness = _configurationService.Configuration.Posing.SkeletonLineThickness;
-            if(ImGui.DragFloat("Line Thickness", ref lineThickness, 0.01f, 0.01f, 20f))
+            if(ImGui.DragFloat(Loc.T("Line Thickness"), ref lineThickness, 0.01f, 0.01f, 20f))
             {
                 _configurationService.Configuration.Posing.SkeletonLineThickness = lineThickness;
                 _configurationService.ApplyChange();
             }
 
             float circleSize = _configurationService.Configuration.Posing.BoneCircleSize;
-            if(ImGui.DragFloat("Circle Size", ref circleSize, 0.01f, 0.01f, 20f))
+            if(ImGui.DragFloat(Loc.T("Circle Size"), ref circleSize, 0.01f, 0.01f, 20f))
             {
                 _configurationService.Configuration.Posing.BoneCircleSize = circleSize;
                 _configurationService.ApplyChange();
             }
 
             ImGui.Separator();
-            ImGui.Text("Overlay Colors"u8);
+            ImGui.Text(Loc.T("Overlay Colors"));
 
             Vector4 lightCircleNormalColor = ImGui.ColorConvertU32ToFloat4(_configurationService.Configuration.Posing.LightCircleNormalColor);
-            if(ImGui.ColorEdit4("Light Normal Color", ref lightCircleNormalColor, ImGuiColorEditFlags.NoInputs))
+            if(ImGui.ColorEdit4(Loc.T("Light Normal Color"), ref lightCircleNormalColor, ImGuiColorEditFlags.NoInputs))
             {
                 _configurationService.Configuration.Posing.LightCircleNormalColor = ImGui.ColorConvertFloat4ToU32(lightCircleNormalColor);
                 _configurationService.ApplyChange();
@@ -553,56 +553,56 @@ public class SettingsWindow : Window
             }
 
             Vector4 lightCircleHoveredColor = ImGui.ColorConvertU32ToFloat4(_configurationService.Configuration.Posing.LightCircleHoveredColor);
-            if(ImGui.ColorEdit4("Light Hovered Color", ref lightCircleHoveredColor, ImGuiColorEditFlags.NoInputs))
+            if(ImGui.ColorEdit4(Loc.T("Light Hovered Color"), ref lightCircleHoveredColor, ImGuiColorEditFlags.NoInputs))
             {
                 _configurationService.Configuration.Posing.LightCircleHoveredColor = ImGui.ColorConvertFloat4ToU32(lightCircleHoveredColor);
                 _configurationService.ApplyChange();
             }
 
             Vector4 lightCircleSelectedColor = ImGui.ColorConvertU32ToFloat4(_configurationService.Configuration.Posing.LightCircleSelectedColor);
-            if(ImGui.ColorEdit4("Light Selected Color", ref lightCircleSelectedColor, ImGuiColorEditFlags.NoInputs))
+            if(ImGui.ColorEdit4(Loc.T("Light Selected Color"), ref lightCircleSelectedColor, ImGuiColorEditFlags.NoInputs))
             {
                 _configurationService.Configuration.Posing.LightCircleSelectedColor = ImGui.ColorConvertFloat4ToU32(lightCircleSelectedColor);
                 _configurationService.ApplyChange();
             }
 
             Vector4 boneCircleNormalColor = ImGui.ColorConvertU32ToFloat4(_configurationService.Configuration.Posing.BoneCircleNormalColor);
-            if(ImGui.ColorEdit4("Bone Circle Normal Color", ref boneCircleNormalColor, ImGuiColorEditFlags.NoInputs))
+            if(ImGui.ColorEdit4(Loc.T("Bone Circle Normal Color"), ref boneCircleNormalColor, ImGuiColorEditFlags.NoInputs))
             {
                 _configurationService.Configuration.Posing.BoneCircleNormalColor = ImGui.ColorConvertFloat4ToU32(boneCircleNormalColor);
                 _configurationService.ApplyChange();
             }
 
             Vector4 boneCircleInactiveColor = ImGui.ColorConvertU32ToFloat4(_configurationService.Configuration.Posing.BoneCircleInactiveColor);
-            if(ImGui.ColorEdit4("Bone Circle Inactive Color", ref boneCircleInactiveColor, ImGuiColorEditFlags.NoInputs))
+            if(ImGui.ColorEdit4(Loc.T("Bone Circle Inactive Color"), ref boneCircleInactiveColor, ImGuiColorEditFlags.NoInputs))
             {
                 _configurationService.Configuration.Posing.BoneCircleInactiveColor = ImGui.ColorConvertFloat4ToU32(boneCircleInactiveColor);
                 _configurationService.ApplyChange();
             }
 
             Vector4 boneCircleHoveredColor = ImGui.ColorConvertU32ToFloat4(_configurationService.Configuration.Posing.BoneCircleHoveredColor);
-            if(ImGui.ColorEdit4("Bone Circle Hovered Color", ref boneCircleHoveredColor, ImGuiColorEditFlags.NoInputs))
+            if(ImGui.ColorEdit4(Loc.T("Bone Circle Hovered Color"), ref boneCircleHoveredColor, ImGuiColorEditFlags.NoInputs))
             {
                 _configurationService.Configuration.Posing.BoneCircleHoveredColor = ImGui.ColorConvertFloat4ToU32(boneCircleHoveredColor);
                 _configurationService.ApplyChange();
             }
 
             Vector4 boneCircleSelectedColor = ImGui.ColorConvertU32ToFloat4(_configurationService.Configuration.Posing.BoneCircleSelectedColor);
-            if(ImGui.ColorEdit4("Bone Circle Selected Color", ref boneCircleSelectedColor, ImGuiColorEditFlags.NoInputs))
+            if(ImGui.ColorEdit4(Loc.T("Bone Circle Selected Color"), ref boneCircleSelectedColor, ImGuiColorEditFlags.NoInputs))
             {
                 _configurationService.Configuration.Posing.BoneCircleSelectedColor = ImGui.ColorConvertFloat4ToU32(boneCircleSelectedColor);
                 _configurationService.ApplyChange();
             }
 
             Vector4 skeletonLineActive = ImGui.ColorConvertU32ToFloat4(_configurationService.Configuration.Posing.SkeletonLineActiveColor);
-            if(ImGui.ColorEdit4("Skeleton Active Color", ref skeletonLineActive, ImGuiColorEditFlags.NoInputs))
+            if(ImGui.ColorEdit4(Loc.T("Skeleton Active Color"), ref skeletonLineActive, ImGuiColorEditFlags.NoInputs))
             {
                 _configurationService.Configuration.Posing.SkeletonLineActiveColor = ImGui.ColorConvertFloat4ToU32(skeletonLineActive);
                 _configurationService.ApplyChange();
             }
 
             Vector4 skeletonLineInactive = ImGui.ColorConvertU32ToFloat4(_configurationService.Configuration.Posing.SkeletonLineInactiveColor);
-            if(ImGui.ColorEdit4("Skeleton Inactive Color", ref skeletonLineInactive, ImGuiColorEditFlags.NoInputs))
+            if(ImGui.ColorEdit4(Loc.T("Skeleton Inactive Color"), ref skeletonLineInactive, ImGuiColorEditFlags.NoInputs))
             {
                 _configurationService.Configuration.Posing.SkeletonLineInactiveColor = ImGui.ColorConvertFloat4ToU32(skeletonLineInactive);
                 _configurationService.ApplyChange();
@@ -614,10 +614,10 @@ public class SettingsWindow : Window
 
     private void DrawPosingGeneralSection()
     {
-        if(ImGui.CollapsingHeader("General", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("General"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             var undoStackSize = _configurationService.Configuration.Posing.UndoStackSize;
-            if(ImGui.DragInt("Undo History", ref undoStackSize, 1, 0, 100))
+            if(ImGui.DragInt(Loc.T("Undo History"), ref undoStackSize, 1, 0, 100))
             {
                 _configurationService.Configuration.Posing.UndoStackSize = undoStackSize;
                 _configurationService.ApplyChange();
@@ -628,7 +628,7 @@ public class SettingsWindow : Window
     private void DrawOffsetSection()
     {
         var defaultTransformMovementSpeed = _configurationService.Configuration.Interface.DefaultTransformMovementSpeed;
-        const string label1 = "Transform Movement Speed";
+        string label1 = Loc.T("Transform Movement Speed");
         ImGui.SetNextItemWidth(-ImGui.CalcTextSize(label1).X - 15);
         if(ImGui.DragFloat(label1, ref defaultTransformMovementSpeed, 0.001f, 0.001f, 10f))
         {
@@ -637,7 +637,7 @@ public class SettingsWindow : Window
         }
 
         var defaultBoneTransformMovementSpeed = _configurationService.Configuration.Interface.DefaultBoneTransformMovementSpeed;
-        const string label2 = "Bone Transform Movement Speed";
+        string label2 = Loc.T("Bone Transform Movement Speed");
         ImGui.SetNextItemWidth(-ImGui.CalcTextSize(label2).X - 15);
         if(ImGui.DragFloat(label2, ref defaultBoneTransformMovementSpeed, 0.001f, 0.001f, 10f))
         {
@@ -646,7 +646,7 @@ public class SettingsWindow : Window
         }
 
         var defaultFreeCamMovementSpeed = _configurationService.Configuration.Interface.DefaultFreeCameraMovementSpeed;
-        const string label3 = "Free Camera Movement Speed";
+        string label3 = Loc.T("Free Camera Movement Speed");
         ImGui.SetNextItemWidth(-ImGui.CalcTextSize(label3).X - 15);
         if(ImGui.DragFloat(label3, ref defaultFreeCamMovementSpeed, 0.001f, 0.005f, 0.3f))
         {
@@ -655,7 +655,7 @@ public class SettingsWindow : Window
         }
 
         var defaultFreeCamMouseSensitivity = _configurationService.Configuration.Interface.DefaultFreeCameraMouseSensitivity;
-        const string label4 = "Free Camera Mouse Sensitivity";
+        string label4 = Loc.T("Free Camera Mouse Sensitivity");
         ImGui.SetNextItemWidth(-ImGui.CalcTextSize(label4).X - 15);
         if(ImGui.DragFloat(label4, ref defaultFreeCamMouseSensitivity, 0.001f, 0.001f, 0.2f))
         {
@@ -667,7 +667,7 @@ public class SettingsWindow : Window
     bool resetSettings = false;
     private void DrawAdvancedTab()
     {
-        if(ImGui.CollapsingHeader("Scene Manager", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("Scene Manager"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             DrawOpenBrioSetting();
             DrawHideSettings();
@@ -679,11 +679,11 @@ public class SettingsWindow : Window
 
         if(ImGui.CollapsingHeader("Brio", ImGuiTreeNodeFlags.DefaultOpen))
         {
-            ImGui.Checkbox("Enable [ Reset Settings to Default ] Button", ref resetSettings);
+            ImGui.Checkbox(Loc.T("Enable [ Reset Settings to Default ] Button"), ref resetSettings);
 
             using(ImRaii.Disabled(!resetSettings))
             {
-                if(ImGui.Button("Reset Settings to Default", new(170 * ImGuiHelpers.GlobalScale, 0)))
+                if(ImGui.Button(Loc.T("Reset Settings to Default"), new(170 * ImGuiHelpers.GlobalScale, 0)))
                 {
                     _configurationService.Reset();
                     resetSettings = false;
@@ -694,24 +694,24 @@ public class SettingsWindow : Window
 
     private void DrawEnvironmentSection()
     {
-        if(ImGui.CollapsingHeader("Environment", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("Environment"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             var resetTimeOnGPoseExit = _configurationService.Configuration.Environment.ResetTimeOnGPoseExit;
-            if(ImGui.Checkbox("Reset Time on GPose Exit", ref resetTimeOnGPoseExit))
+            if(ImGui.Checkbox(Loc.T("Reset Time on GPose Exit"), ref resetTimeOnGPoseExit))
             {
                 _configurationService.Configuration.Environment.ResetTimeOnGPoseExit = resetTimeOnGPoseExit;
                 _configurationService.ApplyChange();
             }
 
             var resetWeatherOnGPoseExit = _configurationService.Configuration.Environment.ResetWeatherOnGPoseExit;
-            if(ImGui.Checkbox("Reset Weather on GPose Exit", ref resetWeatherOnGPoseExit))
+            if(ImGui.Checkbox(Loc.T("Reset Weather on GPose Exit"), ref resetWeatherOnGPoseExit))
             {
                 _configurationService.Configuration.Environment.ResetWeatherOnGPoseExit = resetWeatherOnGPoseExit;
                 _configurationService.ApplyChange();
             }
 
             var resetWaterOnGPoseExit = _configurationService.Configuration.Environment.ResetWaterOnGPoseExit;
-            if(ImGui.Checkbox("Reset Water on GPose Exit", ref resetWaterOnGPoseExit))
+            if(ImGui.Checkbox(Loc.T("Reset Water on GPose Exit"), ref resetWaterOnGPoseExit))
             {
                 _configurationService.Configuration.Environment.ResetWaterOnGPoseExit = resetWaterOnGPoseExit;
                 _configurationService.ApplyChange();
@@ -732,41 +732,41 @@ public class SettingsWindow : Window
     private void DrawKeysTab()
     {
         bool enableKeybinds = _configurationService.Configuration.InputManager.Enable;
-        if(ImGui.Checkbox("Enable keyboard shortcuts", ref enableKeybinds))
+        if(ImGui.Checkbox(Loc.T("Enable keyboard shortcuts"), ref enableKeybinds))
         {
             _configurationService.Configuration.InputManager.Enable = enableKeybinds;
             _configurationService.ApplyChange();
         }
 
         bool enableKeyHandlingOnKeyMod = _configurationService.Configuration.InputManager.EnableKeyHandlingOnKeyMod;
-        if(ImGui.Checkbox("Consume [SPACE], [Shift], [Ctrl] & [Alt] when moving a FreeCam", ref enableKeyHandlingOnKeyMod))
+        if(ImGui.Checkbox(Loc.T("Consume [SPACE], [Shift], [Ctrl] & [Alt] when moving a FreeCam"), ref enableKeyHandlingOnKeyMod))
         {
             _configurationService.Configuration.InputManager.EnableKeyHandlingOnKeyMod = enableKeyHandlingOnKeyMod;
             _configurationService.ApplyChange();
         }
 
         bool handlingAllOnKeys = _configurationService.Configuration.InputManager.EnableConsumeAllInput;
-        if(ImGui.Checkbox("Consume all game input when in G-Pose", ref handlingAllOnKeys))
+        if(ImGui.Checkbox(Loc.T("Consume all game input when in G-Pose"), ref handlingAllOnKeys))
         {
             _configurationService.Configuration.InputManager.EnableConsumeAllInput = handlingAllOnKeys;
             _configurationService.ApplyChange();
         }
 
         bool showPrompts = _configurationService.Configuration.InputManager.ShowPromptsInGPose;
-        if(ImGui.Checkbox("Show prompts in GPose", ref showPrompts))
+        if(ImGui.Checkbox(Loc.T("Show prompts in GPose"), ref showPrompts))
         {
             _configurationService.Configuration.InputManager.ShowPromptsInGPose = showPrompts;
             _configurationService.ApplyChange();
         }
 
         bool flipKeybindsPastNinety = _configurationService.Configuration.InputManager.FlipKeyBindsPastNinety;
-        if(ImGui.Checkbox("Flip Free Camera Keybinds Past -90/90 Degrees", ref flipKeybindsPastNinety))
+        if(ImGui.Checkbox(Loc.T("Flip Free Camera Keybinds Past -90/90 Degrees"), ref flipKeybindsPastNinety))
         {
             _configurationService.Configuration.InputManager.FlipKeyBindsPastNinety = flipKeybindsPastNinety;
             _configurationService.ApplyChange();
         }
 
-        if(ImGui.CollapsingHeader("Free Camera", ImGuiTreeNodeFlags.DefaultOpen))
+        if(ImGui.CollapsingHeader(Loc.T("Free Camera"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             DrawKeyBind(InputAction.FreeCamera_Forward);
             DrawKeyBind(InputAction.FreeCamera_Backward);
@@ -782,7 +782,7 @@ public class SettingsWindow : Window
 
         using(ImRaii.Disabled(!enableKeybinds))
         {
-            if(ImGui.CollapsingHeader("Interface", ImGuiTreeNodeFlags.DefaultOpen))
+            if(ImGui.CollapsingHeader(Loc.T("Interface"), ImGuiTreeNodeFlags.DefaultOpen))
             {
                 DrawKeyBind(InputAction.Interface_ToggleBrioWindow);
                 DrawKeyBind(InputAction.Posing_Undo);
@@ -790,14 +790,14 @@ public class SettingsWindow : Window
                 DrawKeyBind(InputAction.Interface_IncrementSmallModifier);
             }
 
-            if(ImGui.CollapsingHeader("XAT Cutscene"))
+            if(ImGui.CollapsingHeader(Loc.T("XAT Cutscene")))
             {
                 DrawKeyBind(InputAction.Interface_StopCutscene);
                 DrawKeyBind(InputAction.Interface_StartAllActorsAnimations);
                 DrawKeyBind(InputAction.Interface_StopAllActorsAnimations);
             }
 
-            if(ImGui.CollapsingHeader("Posing", ImGuiTreeNodeFlags.DefaultOpen))
+            if(ImGui.CollapsingHeader(Loc.T("Posing"), ImGuiTreeNodeFlags.DefaultOpen))
             {
                 DrawKeyBind(InputAction.Posing_ToggleOverlay);
                 DrawKeyBind(InputAction.Posing_HideOverlay);

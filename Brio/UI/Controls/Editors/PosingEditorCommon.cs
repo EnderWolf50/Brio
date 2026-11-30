@@ -34,14 +34,14 @@ public static class PosingEditorCommon
                 Game.Posing.Skeletons.Bone? bone = posing.SkeletonPosing.GetBone(selectedIsBone.Value);
                 if(bone != null && bone.Skeleton.IsValid && bone.Freeze)
                 {
-                    ImGui.Text("This bone's transform values are frozen.");
+                    ImGui.Text(Loc.T("This bone's transform values are frozen."));
                 }
             }
             else
             {
                 if(posing.ModelPosing.Freeze)
                 {
-                    ImGui.Text("This actor's transform values are frozen.");
+                    ImGui.Text(Loc.T("This actor's transform values are frozen."));
                 }
             }
         }
@@ -56,7 +56,7 @@ public static class PosingEditorCommon
             ImGui.Separator();
 
             var selected = options.TransformComponents.HasFlag(TransformComponents.Position);
-            if(ImGui.Checkbox("Position", ref selected))
+            if(ImGui.Checkbox(Loc.T("Position"), ref selected))
             {
                 if(selected)
                     options.TransformComponents |= TransformComponents.Position;
@@ -65,7 +65,7 @@ public static class PosingEditorCommon
             }
 
             selected = options.TransformComponents.HasFlag(TransformComponents.Rotation);
-            if(ImGui.Checkbox("Rotation", ref selected))
+            if(ImGui.Checkbox(Loc.T("Rotation"), ref selected))
             {
                 if(selected)
                     options.TransformComponents |= TransformComponents.Rotation;
@@ -74,7 +74,7 @@ public static class PosingEditorCommon
             }
 
             selected = options.TransformComponents.HasFlag(TransformComponents.Scale);
-            if(ImGui.Checkbox("Scale", ref selected))
+            if(ImGui.Checkbox(Loc.T("Scale"), ref selected))
             {
                 if(selected)
                     options.TransformComponents |= TransformComponents.Scale;
@@ -85,7 +85,7 @@ public static class PosingEditorCommon
             ImGui.Separator();
 
             selected = options.ApplyModelTransform;
-            if(ImGui.Checkbox("Model Transform", ref selected))
+            if(ImGui.Checkbox(Loc.T("Model Transform"), ref selected))
             {
                 options.ApplyModelTransform = selected;
             }
@@ -94,14 +94,14 @@ public static class PosingEditorCommon
 
     public static void DrawBoneFilterEditor(BoneFilter filter, PosingService? posingService)
     {
-        if(ImBrio.FontIconButton("select_all", FontAwesomeIcon.Check, "Select All"))
+        if(ImBrio.FontIconButton("select_all", FontAwesomeIcon.Check, Loc.T("Select All")))
         {
             filter.EnableAll();
         }
 
         ImGui.SameLine();
 
-        if(ImBrio.FontIconButton("select_none", FontAwesomeIcon.Minus, "Select None"))
+        if(ImBrio.FontIconButton("select_none", FontAwesomeIcon.Minus, Loc.T("Select None")))
         {
             filter.DisableAll();
         }
@@ -111,7 +111,7 @@ public static class PosingEditorCommon
         {
             ImGui.SameLine();
 
-            if(ImBrio.ToggelFontIconButton("keep_gizmo", FontAwesomeIcon.LocationCrosshairs, new(0), posingService.GizmoStaysWhenAllBonesAreDisabled, hoverText: "Keep gizmo active even when all items in the filter are disabled"))
+            if(ImBrio.ToggelFontIconButton("keep_gizmo", FontAwesomeIcon.LocationCrosshairs, new(0), posingService.GizmoStaysWhenAllBonesAreDisabled, hoverText: Loc.T("Keep gizmo active even when all items in the filter are disabled")))
             {
                 posingService.GizmoStaysWhenAllBonesAreDisabled = !posingService.GizmoStaysWhenAllBonesAreDisabled;
             }
@@ -208,13 +208,13 @@ public static class PosingEditorCommon
                 switch(posing.SkeletonPosing.GetBonePose(poseInfo).MirrorMode)
                 {
                     case PoseMirrorMode.None:
-                        ImGui.SetTooltip("Link: None");
+                        ImGui.SetTooltip(Loc.T("Link: None"));
                         break;
                     case PoseMirrorMode.Copy:
-                        ImGui.SetTooltip("Link: Copy");
+                        ImGui.SetTooltip(Loc.T("Link: Copy"));
                         break;
                     case PoseMirrorMode.Mirror:
-                        ImGui.SetTooltip("Link: Mirror");
+                        ImGui.SetTooltip(Loc.T("Link: Mirror"));
                         break;
                 }
             }
@@ -248,18 +248,18 @@ public static class PosingEditorCommon
 
             using(ImRaii.PushColor(ImGuiCol.Button, ThemeManager.CurrentTheme.Accent.AccentColor, enabled))
             {
-                if(ImGui.Button("IK", buttonSize))
+                if(ImGui.Button(Loc.T("IK"), buttonSize))
                     ImGui.OpenPopup("transform_ik_popup");
 
-                ImBrio.AttachToolTip("Inverse Kinematics");
+                ImBrio.AttachToolTip(Loc.T("Inverse Kinematics"));
             }
         }
         else
         {
             ImGui.BeginDisabled();
-            ImGui.Button("IK", buttonSize);
+            ImGui.Button(Loc.T("IK"), buttonSize);
             ImGui.EndDisabled();
-            ImBrio.AttachToolTip("Inverse Kinematics");
+            ImBrio.AttachToolTip(Loc.T("Inverse Kinematics"));
         }
     }
 }

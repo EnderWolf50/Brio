@@ -192,7 +192,7 @@ public static partial class ImBrio
             changed = true;
         }
 
-        AttachToolTip($"Decrease {tooltip}");
+        AttachToolTip(Loc.F("Decrease {0}", tooltip));
 
         ImGui.SameLine();
 
@@ -229,7 +229,7 @@ public static partial class ImBrio
             changed = true;
         }
 
-        AttachToolTip($"Increase {tooltip}");
+        AttachToolTip(Loc.F("Increase {0}", tooltip));
 
         if(hasLabel)
         {
@@ -267,7 +267,7 @@ public static partial class ImBrio
             changed = true;
         }
 
-        AttachToolTip($"Decrease {tooltip}");
+        AttachToolTip(Loc.F("Decrease {0}", tooltip));
 
         ImGui.SameLine();
 
@@ -338,7 +338,7 @@ public static partial class ImBrio
             changed = true;
         }
      
-        AttachToolTip($"Increase {tooltip}");
+        AttachToolTip(Loc.F("Increase {0}", tooltip));
 
         if(hasLabel)
         {

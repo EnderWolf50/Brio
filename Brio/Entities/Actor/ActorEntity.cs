@@ -73,7 +73,7 @@ namespace Brio.Entities.Actor
 
             using(ImRaii.PushColor(ImGuiCol.Button, ThemeManager.CurrentTheme.Accent.AccentColor, aac.IsHidden))
             {
-                string toolTip = aac.IsHidden ? $"Show {aac.Actor.FriendlyName}" : $"Hide {aac.Actor.FriendlyName}";
+                string toolTip = aac.IsHidden ? Loc.F("Show {0}", aac.Actor.FriendlyName) : Loc.F("Hide {0}", aac.Actor.FriendlyName);
                 if(ImBrio.FontIconButtonRight($"###{Id}_hideActor", aac.IsHidden ? FontAwesomeIcon.EyeSlash : FontAwesomeIcon.Eye, 1f, toolTip, bordered: false))
                 {
                     aac.ToggleHide();

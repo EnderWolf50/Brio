@@ -23,17 +23,17 @@ public class CommandHandlerService : IDisposable
 
         _commandManager.AddHandler(BrioCommandName, new CommandInfo(OnCommand)
         {
-            HelpMessage = "Toggles the Brio window.",
+            HelpMessage = Loc.T("Toggles the Brio window."),
             ShowInHelp = true,
         });
         _commandManager.AddHandler(XATCommandName, new CommandInfo(OnCommand)
         {
-            HelpMessage = "Toggles the Brio window.",
+            HelpMessage = Loc.T("Toggles the Brio window."),
             ShowInHelp = false,
         });
         _commandManager.AddHandler(MCDFCommandName, new CommandInfo(OnCommand)
         {
-            HelpMessage = "Toggles Brio's MCDF window.",
+            HelpMessage = Loc.T("Toggles Brio's MCDF window."),
             ShowInHelp = false,
         });
     }
@@ -69,12 +69,12 @@ public class CommandHandlerService : IDisposable
 
     private void PrintHelp()
     {
-        _chatGui.Print("Valid Brio Commands Are:");
-        _chatGui.Print("<none> - Toggle main Brio window");
-        _chatGui.Print("window - Toggle main Brio window");
-        _chatGui.Print("settings - Toggle Brio settings window");
-        _chatGui.Print("about - Toggle Brio info window");
-        _chatGui.Print("help - Print this help prompt");
+        _chatGui.Print(Loc.T("Valid Brio Commands Are:"));
+        _chatGui.Print(Loc.T("<none> - Toggle main Brio window"));
+        _chatGui.Print(Loc.T("window - Toggle main Brio window"));
+        _chatGui.Print(Loc.T("settings - Toggle Brio settings window"));
+        _chatGui.Print(Loc.T("about - Toggle Brio info window"));
+        _chatGui.Print(Loc.T("help - Print this help prompt"));
     }
 
     public void Dispose()

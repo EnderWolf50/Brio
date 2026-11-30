@@ -43,6 +43,8 @@ public class Brio : IDalamudPlugin
 
     public Brio(IDalamudPluginInterface pluginInterface)
     {
+        Loc.Init(pluginInterface);
+
         // Setup dalamud services
         var dalamudServices = new DalamudServices(pluginInterface);
         Log = dalamudServices.Log;
@@ -235,6 +237,7 @@ public class Brio : IDalamudPlugin
     public void Dispose()
     {
         _services?.Dispose();
+        Loc.Dispose();
 
         GC.SuppressFinalize(this);
     }

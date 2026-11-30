@@ -30,7 +30,7 @@ public class ExtendedAppearanceEditor
 
         var resetTo = ImGui.GetCursorPos();
         bool extendedChanged = !currentAppearance.ExtendedAppearance.Equals(originalAppearance.ExtendedAppearance);
-        if(ImBrio.FontIconButtonRight("reset_extended", FontAwesomeIcon.Undo, 1, "Reset Extended", extendedChanged))
+        if(ImBrio.FontIconButtonRight("reset_extended", FontAwesomeIcon.Undo, 1, Loc.T("Reset Extended"), extendedChanged))
         {
             currentAppearance.ExtendedAppearance = originalAppearance.ExtendedAppearance;
             didChange |= true;
@@ -54,7 +54,7 @@ public class ExtendedAppearanceEditor
         }
         ImGui.SameLine();
         ImGui.SetCursorPosX(LabelStart);
-        ImGui.Text("Alpha");
+        ImGui.Text(Loc.T("Alpha"));
 
         return didChange;
     }
@@ -73,7 +73,7 @@ public class ExtendedAppearanceEditor
         }
         ImGui.SameLine();
         ImGui.SetCursorPosX(LabelStart);
-        ImGui.Text("Wet");
+        ImGui.Text(Loc.T("Wet"));
 
         wetness = appearance.ExtendedAppearance.WetnessDepth;
         ImGui.SetNextItemWidth(MaxItemWidth);
@@ -84,7 +84,7 @@ public class ExtendedAppearanceEditor
         }
         ImGui.SameLine();
         ImGui.SetCursorPosX(LabelStart);
-        ImGui.Text("Wet Depth");
+        ImGui.Text(Loc.T("Wet Depth"));
 
         return didChange;
     }
@@ -98,14 +98,14 @@ public class ExtendedAppearanceEditor
 
         using(ImRaii.Disabled(!canTint))
         {
-            didChange |= DrawTint(ref appearance.ExtendedAppearance.CharacterTint, "character", "Character");
+            didChange |= DrawTint(ref appearance.ExtendedAppearance.CharacterTint, "character", Loc.T("Character"));
             ImGui.SameLine();
-            didChange |= DrawTint(ref appearance.ExtendedAppearance.MainHandTint, "mainhand", "Main Hand");
+            didChange |= DrawTint(ref appearance.ExtendedAppearance.MainHandTint, "mainhand", Loc.T("Main Hand"));
             ImGui.SameLine();
-            didChange |= DrawTint(ref appearance.ExtendedAppearance.OffHandTint, "offhand", "Off Hand");
+            didChange |= DrawTint(ref appearance.ExtendedAppearance.OffHandTint, "offhand", Loc.T("Off Hand"));
             ImGui.SameLine();
             ImGui.SetCursorPosX(LabelStart);
-            ImGui.Text("Tints");
+            ImGui.Text(Loc.T("Tints"));
         }
 
         return didChange;

@@ -33,9 +33,9 @@ public static class GameObjectExtensions
         switch(go.ObjectKind)
         {
             case ObjectKind.Ornament:
-                return $"Ornament ({go.ObjectIndex})";
+                return Loc.F("Ornament ({0})", go.ObjectIndex);
             case ObjectKind.MountType:
-                return $"Mount ({go.ObjectIndex})";
+                return Loc.F("Mount ({0})", go.ObjectIndex);
             default:
                 return $"{go.Name} ({go.ObjectIndex})";
         }

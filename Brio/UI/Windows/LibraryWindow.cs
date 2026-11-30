@@ -101,7 +101,7 @@ public class LibraryWindow : Window
         PosingService posingService,
         IFramework frameworkService,
         SettingsWindow settingsWindow)
-        : base($"{Brio.Name} LIBRARY###brio_library_window")
+        : base(Loc.F("{0} LIBRARY###brio_library_window", Brio.Name))
     {
         this.Namespace = "brio_library_namespace";
 
@@ -304,11 +304,11 @@ public class LibraryWindow : Window
         if(!this.IsOpen || !this._isModal || _modalFilter == null)
             return;
 
-        ImGui.OpenPopup($"Import {_modalFilter.Name}##brio_library_popup");
+        ImGui.OpenPopup(Loc.F("Import {0}##brio_library_popup", _modalFilter.Name));
 
         ImGui.SetNextWindowSizeConstraints(MinimumSize, ImGui.GetIO().DisplaySize);
 
-        using(var popup = ImRaii.PopupModal($"Import {_modalFilter.Name}##brio_library_popup"))
+        using(var popup = ImRaii.PopupModal(Loc.F("Import {0}##brio_library_popup", _modalFilter.Name)))
         {
             if(popup.Success)
             {
@@ -341,11 +341,11 @@ public class LibraryWindow : Window
             {
                 ImGui.SameLine();
 
-                if(ImBrio.Button("Browse for File", FontAwesomeIcon.FolderOpen, new Vector2(155, 0)))
+                if(ImBrio.Button(Loc.T("Browse for File"), FontAwesomeIcon.FolderOpen, new Vector2(155, 0)))
                     DoBrowse();
 
                 if(ImGui.IsItemHovered())
-                    ImGui.SetTooltip("Browse for a file");
+                    ImGui.SetTooltip(Loc.T("Browse for a file"));
             }
 
             ImGui.SameLine();
@@ -449,7 +449,7 @@ public class LibraryWindow : Window
                             }
 
                             if(ImGui.IsItemHovered())
-                                ImGui.SetTooltip(isFavorite ? "Remove from favorites" : "Add to favorites");
+                                ImGui.SetTooltip(isFavorite ? Loc.T("Remove from favorites") : Loc.T("Add to favorites"));
 
                             ImGui.SameLine();
                         }
@@ -465,7 +465,7 @@ public class LibraryWindow : Window
 
                     if(isPoseModal)
                     {
-                        if(ImBrio.Button("##importPoseOptionButton", FontAwesomeIcon.Cog, new Vector2(25, 0), tooltip: "Import Options"))
+                        if(ImBrio.Button("##importPoseOptionButton", FontAwesomeIcon.Cog, new Vector2(25, 0), tooltip: Loc.T("Import Options")))
                         {
                             ImGui.OpenPopup("import_options_popup_lib");
                         }
@@ -485,7 +485,7 @@ public class LibraryWindow : Window
                     if(doDisable)
                         ImGui.BeginDisabled();
 
-                    if(ImBrio.Button("Import", FontAwesomeIcon.Check, new Vector2(100, 0)))
+                    if(ImBrio.Button(Loc.T("Import"), FontAwesomeIcon.Check, new Vector2(100, 0)))
                     {
                         if(_selected != null)
                         {
@@ -498,7 +498,7 @@ public class LibraryWindow : Window
 
                     ImGui.SameLine();
 
-                    if(ImBrio.Button("Cancel", FontAwesomeIcon.Times, new Vector2(100, 0)))
+                    if(ImBrio.Button(Loc.T("Cancel"), FontAwesomeIcon.Times, new Vector2(100, 0)))
                     {
                         Close();
                     }
@@ -689,7 +689,7 @@ public class LibraryWindow : Window
 
                         if(ImGui.IsItemHovered())
                         {
-                            ImGui.SetTooltip("Scan all library sources and refresh the view");
+                            ImGui.SetTooltip(Loc.T("Scan all library sources and refresh the view"));
                         }
                     }
                 }
@@ -912,7 +912,7 @@ public class LibraryWindow : Window
 
                         if(trimmedTags > 0)
                         {
-                            ImBrio.Text($"plus {trimmedTags} more tags...", 0x88FFFFFF);
+                            ImBrio.Text(Loc.F("plus {0} more tags...", trimmedTags), 0x88FFFFFF);
                         }
 
                         hasContent = true;
@@ -921,7 +921,7 @@ public class LibraryWindow : Window
                     // quick tag
                     if(availableTags.Count >= 1)
                     {
-                        ImBrio.Text($"Press TAB to filter by tag \"{availableTags[0].DisplayName}\"", 0x88FFFFFF);
+                        ImBrio.Text(Loc.F("Press TAB to filter by tag \"{0}\"", availableTags[0].DisplayName), 0x88FFFFFF);
                         hasContent = true;
 
                         if(ImGui.IsKeyPressed(ImGuiKey.Tab))
@@ -934,7 +934,7 @@ public class LibraryWindow : Window
 
                     if(!hasContent)
                     {
-                        ImBrio.Text($"Start typing to search...", 0x88FFFFFF);
+                        ImBrio.Text(Loc.T("Start typing to search..."), 0x88FFFFFF);
                     }
                 }
 
@@ -1056,7 +1056,7 @@ public class LibraryWindow : Window
 
     private void DrawFooter()
     {
-        if(ImBrio.Button("Add new source", FontAwesomeIcon.None, new Vector2(100, 0)))
+        if(ImBrio.Button(Loc.T("Add new source"), FontAwesomeIcon.None, new Vector2(100, 0)))
         {
             if(_isModal)
             {
@@ -1076,7 +1076,7 @@ public class LibraryWindow : Window
         }
 
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip($"Icon Size: {size}px");
+            ImGui.SetTooltip(Loc.F("Icon Size: {0}px", size));
 
         ImGui.SameLine();
 
@@ -1086,7 +1086,7 @@ public class LibraryWindow : Window
         }
         else
         {
-            ImGui.TextDisabled($"found {_currentEntries?.Count().ToString("N0")} items in {_lastRefreshTimeMs}ms");
+            ImGui.TextDisabled(Loc.F("found {0} items in {1}ms", _currentEntries?.Count().ToString("N0"), _lastRefreshTimeMs));
         }
     }
 

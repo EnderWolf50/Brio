@@ -32,12 +32,12 @@ public class FestivalSelector(string id, IEnumerable<FestivalEntry> entries) : S
 
     protected override void DrawOptions()
     {
-        if(ImGui.Checkbox("Show Unknown", ref _showUnknown))
+        if(ImGui.Checkbox(Loc.T("Show Unknown"), ref _showUnknown))
             UpdateList();
 
         ImGui.SameLine();
 
-        if(ImGui.Checkbox("Show Unsafe", ref _showUnsafe))
+        if(ImGui.Checkbox(Loc.T("Show Unsafe"), ref _showUnsafe))
             UpdateList();
     }
 

@@ -94,7 +94,7 @@ public class LibraryManager : IDisposable
     }
     private void ShowFilePicker(FilterBase filter, Action<object> callback, bool loadMessagePack)
     {
-        string title = $"Import {filter.Name}###import_browse";
+        string title = Loc.F("Import {0}###import_browse", filter.Name);
 
         // Build the filter string for Dalamud's file picker
         // "Pose File (*.pose | *.cmp){.pose,.cmp}"

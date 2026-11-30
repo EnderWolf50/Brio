@@ -41,7 +41,7 @@ public class PosingOverlayToolbarWindow : Window
 
     private const string _boneFilterPopupName = "bone_filter_popup";
 
-    public PosingOverlayToolbarWindow(PosingOverlayWindow overlayWindow, LightWindow lightWindow, LightingService lightingService, HistoryService groupedUndoService, GameInputService gameInputService, EntityManager entityManager, PosingTransformWindow overlayTransformWindow, PosingService posingService, ConfigurationService configurationService) : base($"{Brio.Name} OVERLAY###brio_posing_overlay_toolbar_window", ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse)
+    public PosingOverlayToolbarWindow(PosingOverlayWindow overlayWindow, LightWindow lightWindow, LightingService lightingService, HistoryService groupedUndoService, GameInputService gameInputService, EntityManager entityManager, PosingTransformWindow overlayTransformWindow, PosingService posingService, ConfigurationService configurationService) : base(Loc.F("{0} OVERLAY###brio_posing_overlay_toolbar_window", Brio.Name), ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse)
     {
         Namespace = "brio_posing_overlay_toolbar_namespace";
 
@@ -133,7 +133,7 @@ public class PosingOverlayToolbarWindow : Window
                         _overlayTransformWindow.IsOpen = !_overlayTransformWindow.IsOpen;
                 }
             }
-            ImBrio.AttachToolTip("Toggle Transform Window");
+            ImBrio.AttachToolTip(Loc.T("Toggle Transform Window"));
 
             ImGui.SameLine();
 
@@ -145,7 +145,7 @@ public class PosingOverlayToolbarWindow : Window
                         _lightWindow.IsOpen = !_lightWindow.IsOpen;
                 }
             }
-            ImBrio.AttachToolTip("Toggle Light Window");
+            ImBrio.AttachToolTip(Loc.T("Toggle Light Window"));
 
             ImGui.SameLine();
 
@@ -154,14 +154,14 @@ public class PosingOverlayToolbarWindow : Window
                 if(ImGui.Button($"{FontAwesomeIcon.WindowClose.ToIconString()}###close_overlay", button3XSizeVevtor2))
                     _overlayWindow.IsOpen = false;
             }
-            ImBrio.AttachToolTip("Close Overlay");
+            ImBrio.AttachToolTip(Loc.T("Close Overlay"));
          
             ImGui.PopStyleColor();
 
-            ImGui.TextColored(ImGuiColors.DalamudRed, "Attention! No valid,");
-            ImGui.TextColored(ImGuiColors.DalamudRed, "Actor or Light Selected!");
-            ImGui.TextColored(ImGuiColors.DalamudRed, "Please selected one,");
-            ImGui.TextColored(ImGuiColors.DalamudRed, "in the Scene Manager!");
+            ImGui.TextColored(ImGuiColors.DalamudRed, Loc.T("Attention! No valid,"));
+            ImGui.TextColored(ImGuiColors.DalamudRed, Loc.T("Actor or Light Selected!"));
+            ImGui.TextColored(ImGuiColors.DalamudRed, Loc.T("Please selected one,"));
+            ImGui.TextColored(ImGuiColors.DalamudRed, Loc.T("in the Scene Manager!"));
         }
     }
 
@@ -195,7 +195,7 @@ public class PosingOverlayToolbarWindow : Window
             if(ImGui.Button($"{(_lightingService.CoordinateMode == LightGizmoCoordinateMode.Local ? FontAwesomeIcon.Globe.ToIconString() : FontAwesomeIcon.Atom.ToIconString())}###select_mode", button3XSizeVevtor2) || InputManagerService.ActionKeysPressedLastFrame(InputAction.Posing_ToggleWorld))
                 _lightingService.CoordinateMode = _lightingService.CoordinateMode == LightGizmoCoordinateMode.Local ? LightGizmoCoordinateMode.World : LightGizmoCoordinateMode.Local;
         }
-        ImBrio.AttachToolTip(_lightingService.CoordinateMode == LightGizmoCoordinateMode.Local ? "Switch to World" : "Switch to Local");
+        ImBrio.AttachToolTip(_lightingService.CoordinateMode == LightGizmoCoordinateMode.Local ? Loc.T("Switch to World") : Loc.T("Switch to Local"));
 
         ImGui.SameLine();
 
@@ -207,7 +207,7 @@ public class PosingOverlayToolbarWindow : Window
                     _lightWindow.IsOpen = !_lightWindow.IsOpen;
             }
         }
-        ImBrio.AttachToolTip("Toggle Light Window");
+        ImBrio.AttachToolTip(Loc.T("Toggle Light Window"));
 
         ImGui.SameLine();
 
@@ -216,7 +216,7 @@ public class PosingOverlayToolbarWindow : Window
             if(ImGui.Button($"{FontAwesomeIcon.WindowClose.ToIconString()}###close_overlay", button3XSizeVevtor2))
                 _overlayWindow.IsOpen = false;
         }
-        ImBrio.AttachToolTip("Close Overlay");
+        ImBrio.AttachToolTip(Loc.T("Close Overlay"));
 
         //
         // -------------
@@ -234,7 +234,7 @@ public class PosingOverlayToolbarWindow : Window
                     _lightingService.Operation = LightGizmoOperation.Translate;
             }
         }
-        ImBrio.AttachToolTip("Position");
+        ImBrio.AttachToolTip(Loc.T("Position"));
 
         ImGui.SameLine();
 
@@ -247,7 +247,7 @@ public class PosingOverlayToolbarWindow : Window
                     _lightingService.Operation = LightGizmoOperation.Rotate;
             }
         }
-        ImBrio.AttachToolTip("Rotation");
+        ImBrio.AttachToolTip(Loc.T("Rotation"));
 
         ImGui.SameLine();
 
@@ -261,7 +261,7 @@ public class PosingOverlayToolbarWindow : Window
                 }
             }
         }
-        ImBrio.AttachToolTip("Universal");
+        ImBrio.AttachToolTip(Loc.T("Universal"));
         //
         // -------------
         //
@@ -282,7 +282,7 @@ public class PosingOverlayToolbarWindow : Window
                 }
             }
         }
-        ImBrio.AttachToolTip("Undo last Light Action");
+        ImBrio.AttachToolTip(Loc.T("Undo last Light Action"));
 
         ImGui.SameLine();
 
@@ -298,7 +298,7 @@ public class PosingOverlayToolbarWindow : Window
                 }
             }
         }
-        ImBrio.AttachToolTip("Redo last Light Action");
+        ImBrio.AttachToolTip(Loc.T("Redo last Light Action"));
 
         ImGui.SameLine();
 
@@ -312,7 +312,7 @@ public class PosingOverlayToolbarWindow : Window
                     lightTransformCapability?.Reset(false, false);
             }
         }
-        ImBrio.AttachToolTip("Reset Light Transform");
+        ImBrio.AttachToolTip(Loc.T("Reset Light Transform"));
 
         //
         // -------------
@@ -333,7 +333,7 @@ public class PosingOverlayToolbarWindow : Window
 
                 }
             }
-            ImBrio.AttachToolTip("Load Light from Clipboard");
+            ImBrio.AttachToolTip(Loc.T("Load Light from Clipboard"));
 
             ImGui.SameLine();
 
@@ -346,7 +346,7 @@ public class PosingOverlayToolbarWindow : Window
 
                 }
             }
-            ImBrio.AttachToolTip("Save Light to Clipboard");
+            ImBrio.AttachToolTip(Loc.T("Save Light to Clipboard"));
         }
 
         ImGui.PopStyleColor();
@@ -361,7 +361,7 @@ public class PosingOverlayToolbarWindow : Window
             if(ImGui.Button($"{(_posingService.CoordinateMode == PosingCoordinateMode.Local ? FontAwesomeIcon.Globe.ToIconString() : FontAwesomeIcon.Atom.ToIconString())}###select_mode", button4XSizeVevtor2) || InputManagerService.ActionKeysPressedLastFrame(InputAction.Posing_ToggleWorld))
                 _posingService.CoordinateMode = _posingService.CoordinateMode == PosingCoordinateMode.Local ? PosingCoordinateMode.World : PosingCoordinateMode.Local;
         }
-        ImBrio.AttachToolTip(_posingService.CoordinateMode == PosingCoordinateMode.Local ? "Switch to World" : "Switch to Local");
+        ImBrio.AttachToolTip(_posingService.CoordinateMode == PosingCoordinateMode.Local ? Loc.T("Switch to World") : Loc.T("Switch to Local"));
       
         ImGui.SameLine();
 
@@ -373,7 +373,7 @@ public class PosingOverlayToolbarWindow : Window
                     _overlayTransformWindow.IsOpen = !_overlayTransformWindow.IsOpen;
             }
         }
-        ImBrio.AttachToolTip("Toggle Transform Window");
+        ImBrio.AttachToolTip(Loc.T("Toggle Transform Window"));
     
         ImGui.SameLine();
 
@@ -385,7 +385,7 @@ public class PosingOverlayToolbarWindow : Window
                     _lightWindow.IsOpen = !_lightWindow.IsOpen;
             }
         }
-        ImBrio.AttachToolTip("Toggle Light Window");
+        ImBrio.AttachToolTip(Loc.T("Toggle Light Window"));
 
 
         ImGui.SameLine();
@@ -395,7 +395,7 @@ public class PosingOverlayToolbarWindow : Window
             if(ImGui.Button($"{FontAwesomeIcon.WindowClose.ToIconString()}###close_overlay", button4XSizeVevtor2))
                 _overlayWindow.IsOpen = false;
         }
-        ImBrio.AttachToolTip("Close Overlay");
+        ImBrio.AttachToolTip(Loc.T("Close Overlay"));
 
         //
         // -------------
@@ -413,7 +413,7 @@ public class PosingOverlayToolbarWindow : Window
                     _posingService.Operation = PosingOperation.Translate;
             }
         }
-        ImBrio.AttachToolTip("Position");
+        ImBrio.AttachToolTip(Loc.T("Position"));
 
         ImGui.SameLine();
 
@@ -426,7 +426,7 @@ public class PosingOverlayToolbarWindow : Window
                     _posingService.Operation = PosingOperation.Rotate;
             }
         }
-        ImBrio.AttachToolTip("Rotation");
+        ImBrio.AttachToolTip(Loc.T("Rotation"));
 
         ImGui.SameLine();
 
@@ -438,7 +438,7 @@ public class PosingOverlayToolbarWindow : Window
                     _posingService.Operation = PosingOperation.Scale;
             }
         }
-        ImBrio.AttachToolTip("Scale");
+        ImBrio.AttachToolTip(Loc.T("Scale"));
 
         ImGui.SameLine();
 
@@ -452,7 +452,7 @@ public class PosingOverlayToolbarWindow : Window
                 }
             }
         }
-        ImBrio.AttachToolTip("Universal");
+        ImBrio.AttachToolTip(Loc.T("Universal"));
 
         //
         // -------------
@@ -484,11 +484,11 @@ public class PosingOverlayToolbarWindow : Window
             {
                 using(ImRaii.PushColor(ImGuiCol.Button, ThemeManager.CurrentTheme.Accent.AccentColor, enabled))
                 {
-                    if(ImGui.Button($"IK###bone_ik", new Vector2(button4XSize)))
+                    if(ImGui.Button(Loc.T("IK###bone_ik"), new Vector2(button4XSize)))
                         ImGui.OpenPopup("overlay_bone_ik");
                 }
             }
-            ImBrio.AttachToolTip("Inverse Kinematics");
+            ImBrio.AttachToolTip(Loc.T("Inverse Kinematics"));
 
             ImGui.SameLine();
 
@@ -499,7 +499,7 @@ public class PosingOverlayToolbarWindow : Window
                 if(ImGui.Button($"{FontAwesomeIcon.Bone.ToIconString()}###toggle_filter_window", new Vector2(button4XSize)))
                     ImGui.OpenPopup(_boneFilterPopupName);
             }
-            ImBrio.AttachToolTip("Bone Filter");
+            ImBrio.AttachToolTip(Loc.T("Bone Filter"));
 
             ImGui.SameLine();
 
@@ -515,7 +515,7 @@ public class PosingOverlayToolbarWindow : Window
                         posing?.Selected = new BonePoseInfoId(parentBone!.Name, parentBone!.PartialId, PoseInfoSlot.Character);
                 }
             }
-            ImBrio.AttachToolTip("Select Parent");
+            ImBrio.AttachToolTip(Loc.T("Select Parent"));
 
             ImGui.SameLine();
 
@@ -536,7 +536,7 @@ public class PosingOverlayToolbarWindow : Window
                 using(ImRaii.PushFont(UiBuilder.IconFont))
                     if(ImGui.Button($"{FontAwesomeIcon.Lock.ToIconString()}###clear_ik", new Vector2(button4XSize)))
                         posing?.SkeletonPosing.ResetIK();
-                ImBrio.AttachToolTip($"Set IK Changes{(!posing?.SkeletonPosing.PoseInfo.HasIKStacks ?? false ? ". Enable IK & make a change with IK to 'Lock in' IK changes using this button." : "")}");
+                ImBrio.AttachToolTip(Loc.F("Set IK Changes{0}", (!posing?.SkeletonPosing.PoseInfo.HasIKStacks ?? false ? ". Enable IK & make a change with IK to 'Lock in' IK changes using this button." : "")));
 
                 var center = ImGui.GetItemRectMin() + (ImGui.GetItemRectSize() / 2);
                 var radius = MathF.Ceiling(ImGui.GetTextLineHeight() * 0.9f);
@@ -563,7 +563,7 @@ public class PosingOverlayToolbarWindow : Window
                 if(ImGui.Button($"{FontAwesomeIcon.Search.ToIconString()}###bone_search", new Vector2(button4XSize)))
                     ImGui.OpenPopup("overlay_bone_search_popup");
             }
-            ImBrio.AttachToolTip("Bone Search");
+            ImBrio.AttachToolTip(Loc.T("Bone Search"));
 
             ImGui.SameLine();
 

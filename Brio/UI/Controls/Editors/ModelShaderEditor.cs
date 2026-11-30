@@ -35,7 +35,7 @@ public class ModelShaderEditor()
     {
         var resetTo = ImGui.GetCursorPos();
         bool shaderChange = apply.HasOverride;
-        if(ImBrio.FontIconButtonRight("reset_shaders", FontAwesomeIcon.Undo, 1, "Reset Shaders", shaderChange))
+        if(ImBrio.FontIconButtonRight("reset_shaders", FontAwesomeIcon.Undo, 1, Loc.T("Reset Shaders"), shaderChange))
         {
             apply.Reset();
             _ = _capability.Redraw();
@@ -57,7 +57,7 @@ public class ModelShaderEditor()
         }
         ImGui.SameLine();
         ImGui.SetCursorPosX(LabelStart);
-        ImGui.Text("Muscle");
+        ImGui.Text(Loc.T("Muscle"));
 
         return didChange;
     }
@@ -66,13 +66,13 @@ public class ModelShaderEditor()
     {
         bool didChange = false;
 
-        if(AppearanceEditorCommon.DrawExtendedColor(ref original.SkinColor, "skinColor", "Skin Color"))
+        if(AppearanceEditorCommon.DrawExtendedColor(ref original.SkinColor, "skinColor", Loc.T("Skin Color")))
         {
             apply.SkinColor = original.SkinColor;
             didChange |= true;
         }
         ImGui.SameLine();
-        if(AppearanceEditorCommon.DrawExtendedColor(ref original.SkinGloss, "skinGloss", "Skin Gloss"))
+        if(AppearanceEditorCommon.DrawExtendedColor(ref original.SkinGloss, "skinGloss", Loc.T("Skin Gloss")))
         {
             apply.SkinGloss = original.SkinGloss;
             didChange |= true;
@@ -80,7 +80,7 @@ public class ModelShaderEditor()
         ImGui.SameLine();
 
         // This is still not working right (TODO FIX Ken)
-        if(AppearanceEditorCommon.DrawExtendedColor(ref original.MouthColor, "mouthColor", "Mouth Color"))
+        if(AppearanceEditorCommon.DrawExtendedColor(ref original.MouthColor, "mouthColor", Loc.T("Mouth Color")))
         {
             apply.MouthColor = original.MouthColor;
             didChange |= true;
@@ -89,7 +89,7 @@ public class ModelShaderEditor()
 
         ImGui.SameLine();
         ImGui.SetCursorPosX(LabelStart);
-        ImGui.Text("Body");
+        ImGui.Text(Loc.T("Body"));
 
         return didChange;
     }
@@ -98,14 +98,14 @@ public class ModelShaderEditor()
     {
         bool didChange = false;
 
-        if(AppearanceEditorCommon.DrawExtendedColor(ref original.LeftEyeColor, "leftEyeColor", "Left Eye Color"))
+        if(AppearanceEditorCommon.DrawExtendedColor(ref original.LeftEyeColor, "leftEyeColor", Loc.T("Left Eye Color")))
         {
             apply.LeftEyeColor = original.LeftEyeColor;
             didChange |= true;
         }
         ImGui.SameLine();
 
-        if(AppearanceEditorCommon.DrawExtendedColor(ref original.RightEyeColor, "rightEyeColor", "Right Eye Color"))
+        if(AppearanceEditorCommon.DrawExtendedColor(ref original.RightEyeColor, "rightEyeColor", Loc.T("Right Eye Color")))
         {
             apply.RightEyeColor = original.RightEyeColor;
             didChange |= true;
@@ -113,7 +113,7 @@ public class ModelShaderEditor()
 
         ImGui.SameLine();
 
-        if(AppearanceEditorCommon.DrawExtendedColor(ref original.FeatureColor, "featureColor", "Feature Color"))
+        if(AppearanceEditorCommon.DrawExtendedColor(ref original.FeatureColor, "featureColor", Loc.T("Feature Color")))
         {
             apply.FeatureColor = original.FeatureColor;
             didChange |= true;
@@ -121,7 +121,7 @@ public class ModelShaderEditor()
 
         ImGui.SameLine();
         ImGui.SetCursorPosX(LabelStart);
-        ImGui.Text("Other");
+        ImGui.Text(Loc.T("Other"));
 
         return didChange;
     }
@@ -131,21 +131,21 @@ public class ModelShaderEditor()
 
         bool didChange = false;
 
-        if(AppearanceEditorCommon.DrawExtendedColor(ref original.HairColor, "hairColor", "Hair Color"))
+        if(AppearanceEditorCommon.DrawExtendedColor(ref original.HairColor, "hairColor", Loc.T("Hair Color")))
         {
             apply.HairColor = original.HairColor;
             didChange |= true;
         }
         ImGui.SameLine();
 
-        if(AppearanceEditorCommon.DrawExtendedColor(ref original.HairHighlight, "hairHighlight", "Hair Highlight"))
+        if(AppearanceEditorCommon.DrawExtendedColor(ref original.HairHighlight, "hairHighlight", Loc.T("Hair Highlight")))
         {
             apply.HairHighlight = original.HairHighlight;
             didChange |= true;
         }
         ImGui.SameLine();
 
-        if(AppearanceEditorCommon.DrawExtendedColor(ref original.HairGloss, "hairGloss", "Hair Gloss"))
+        if(AppearanceEditorCommon.DrawExtendedColor(ref original.HairGloss, "hairGloss", Loc.T("Hair Gloss")))
         {
             apply.HairGloss = original.HairGloss;
             didChange |= true;
@@ -154,7 +154,7 @@ public class ModelShaderEditor()
 
         ImGui.SameLine();
         ImGui.SetCursorPosX(LabelStart);
-        ImGui.Text("Hair");
+        ImGui.Text(Loc.T("Hair"));
 
         return didChange;
     }

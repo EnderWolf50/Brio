@@ -17,7 +17,7 @@ namespace Brio.UI.Widgets.Actor;
 
 public class ActorAppearanceWidget(ActorAppearanceCapability capability) : Widget<ActorAppearanceCapability>(capability)
 {
-    public override string HeaderName => Capability.Actor.IsProp ? "Change Prop" : "Appearance";
+    public override string HeaderName => Capability.Actor.IsProp ? Loc.T("Change Prop") : Loc.T("Appearance");
 
     public override WidgetFlags Flags => Capability.Actor.IsProp ? WidgetFlags.DefaultOpen | WidgetFlags.DrawBody | WidgetFlags.DrawPopup | WidgetFlags.DrawQuickIcons
         : WidgetFlags.DefaultOpen | WidgetFlags.DrawBody | WidgetFlags.DrawQuickIcons | WidgetFlags.DrawPopup | WidgetFlags.HasAdvanced;
@@ -63,7 +63,7 @@ public class ActorAppearanceWidget(ActorAppearanceCapability capability) : Widge
         var currentAppearance = Capability.CurrentAppearance;
         var originalAppearance = Capability.OriginalAppearance;
 
-        if(ImBrio.FontIconButton("attachweapon", FontAwesomeIcon.Retweet, "Reload Prop"))
+        if(ImBrio.FontIconButton("attachweapon", FontAwesomeIcon.Retweet, Loc.T("Reload Prop")))
         {
             Capability.AttachWeapon();
             Capability.Actor.GetCapability<PosingCapability>().LoadResourcesPose("Data.BrioPropPose.pose");
@@ -85,7 +85,7 @@ public class ActorAppearanceWidget(ActorAppearanceCapability capability) : Widge
         bool didChange = false;
 
         bool equipChanged = !currentAppearance.Equipment.Equals(originalAppearance.Equipment) || !currentAppearance.Weapons.Equals(originalAppearance.Weapons) || !currentAppearance.Runtime.Equals(originalAppearance.Runtime);
-        if(ImBrio.FontIconButtonRight("reset_equipment", FontAwesomeIcon.Undo, 1, "Reset Equipment", equipChanged))
+        if(ImBrio.FontIconButtonRight("reset_equipment", FontAwesomeIcon.Undo, 1, Loc.T("Reset Equipment"), equipChanged))
         {
             currentAppearance.Equipment = originalAppearance.Equipment;
             currentAppearance.Weapons = originalAppearance.Weapons;
@@ -122,7 +122,7 @@ public class ActorAppearanceWidget(ActorAppearanceCapability capability) : Widge
             {
                 if(group.Success)
                 {
-                    string description = $"{model?.Name ?? "Unknown"}";
+                    string description = $"{model?.Name ?? Loc.T("Unknown")}";
 
                     ImGui.Text(description);
 
@@ -176,7 +176,7 @@ public class ActorAppearanceWidget(ActorAppearanceCapability capability) : Widge
 
     private void DrawLoadAppearance()
     {
-        if(ImBrio.FontIconButton("load_npc", FontAwesomeIcon.PersonArrowDownToLine, "Load NPC Appearance"))
+        if(ImBrio.FontIconButton("load_npc", FontAwesomeIcon.PersonArrowDownToLine, Loc.T("Load NPC Appearance")))
         {
             AppearanceEditorCommon.ResetNPCSelector();
             ImGui.OpenPopup("widget_npc_selector");
@@ -184,12 +184,12 @@ public class ActorAppearanceWidget(ActorAppearanceCapability capability) : Widge
 
         ImGui.SameLine();
 
-        if(ImBrio.FontIconButton("import_charafile", FontAwesomeIcon.FileDownload, "Import Character"))
+        if(ImBrio.FontIconButton("import_charafile", FontAwesomeIcon.FileDownload, Loc.T("Import Character")))
             FileUIHelpers.ShowImportCharacterModal(Capability, AppearanceImportOptions.Default);
 
         ImGui.SameLine();
 
-        if(ImBrio.FontIconButton("export_charafile", FontAwesomeIcon.Save, "Save Character File"))
+        if(ImBrio.FontIconButton("export_charafile", FontAwesomeIcon.Save, Loc.T("Save Character File")))
             FileUIHelpers.ShowExportCharacterModal(Capability);
 
         ImGui.SameLine();
@@ -198,35 +198,35 @@ public class ActorAppearanceWidget(ActorAppearanceCapability capability) : Widge
         {
             using(ImRaii.Disabled(Capability.IsSelf || Capability.IsAnyMCDFLoading))
             {
-                if(ImBrio.FontIconButton("load_mcdf", FontAwesomeIcon.CloudDownloadAlt, "Load MCDF"))
+                if(ImBrio.FontIconButton("load_mcdf", FontAwesomeIcon.CloudDownloadAlt, Loc.T("Load MCDF")))
                 {
                     FileUIHelpers.ShowImportMCDFModal(Capability);
                 }
                 ImGui.SameLine();
             }
             if(Capability.IsSelf)
-                ImBrio.AttachToolTip("Can not load a MCDF on your Player Character. Spawn an Actor to load a MCDF.");
+                ImBrio.AttachToolTip(Loc.T("Can not load a MCDF on your Player Character. Spawn an Actor to load a MCDF."));
             if(Capability.IsAnyMCDFLoading)
-                ImBrio.AttachToolTip("Another MCDF is loading, Please wait for it to finish.");
+                ImBrio.AttachToolTip(Loc.T("Another MCDF is loading, Please wait for it to finish."));
 
             using(ImRaii.Disabled(Capability.HasMCDF))
             {
-                if(ImBrio.FontIconButton("save_mcdf", FontAwesomeIcon.CloudUploadAlt, "Save MCDF"))
+                if(ImBrio.FontIconButton("save_mcdf", FontAwesomeIcon.CloudUploadAlt, Loc.T("Save MCDF")))
                 {
                     FileUIHelpers.ShowExportMCDFModal(Capability);
                 }
                 ImGui.SameLine();
             }
             if(Capability.HasMCDF)
-                ImBrio.AttachToolTip("Can not save a MCDF of a Actor that has a MCDF loaded. Reset this Actor to save a MCDF.");
+                ImBrio.AttachToolTip(Loc.T("Can not save a MCDF of a Actor that has a MCDF loaded. Reset this Actor to save a MCDF."));
         }
 
-        if(ImBrio.FontIconButton("advanced_appearance", FontAwesomeIcon.UserEdit, "Advanced"))
+        if(ImBrio.FontIconButton("advanced_appearance", FontAwesomeIcon.UserEdit, Loc.T("Advanced")))
             ToggleAdvancedWindow();
 
         ImGui.SameLine();
 
-        if(ImBrio.FontIconButtonRight("reset_appearance", FontAwesomeIcon.Undo, 1, "Reset", Capability.IsAppearanceOverridden))
+        if(ImBrio.FontIconButtonRight("reset_appearance", FontAwesomeIcon.Undo, 1, Loc.T("Reset"), Capability.IsAppearanceOverridden))
             _ = Capability.ResetAppearance();
 
         using(var popup = ImRaii.Popup("widget_npc_selector"))
@@ -241,14 +241,14 @@ public class ActorAppearanceWidget(ActorAppearanceCapability capability) : Widge
 
     public override void DrawPopup()
     {
-        var toggele = Capability.IsHidden ? "Show" : "Hide";
+        var toggele = Capability.IsHidden ? Loc.T("Show") : Loc.T("Hide");
         if(ImGui.MenuItem($"{toggele} {Capability.Actor.FriendlyName}###Appearance_popup_toggle"))
             Capability.ToggleHide();
     }
 
     public override void DrawQuickIcons()
     {
-        if(ImBrio.FontIconButton("redrawwidget_redraw", FontAwesomeIcon.PaintBrush, "Redraw"))
+        if(ImBrio.FontIconButton("redrawwidget_redraw", FontAwesomeIcon.PaintBrush, Loc.T("Redraw")))
         {
             _ = Capability.Redraw();
         }

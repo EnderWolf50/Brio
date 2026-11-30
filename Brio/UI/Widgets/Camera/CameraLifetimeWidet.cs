@@ -11,7 +11,7 @@ namespace Brio.UI.Widgets.Camera;
 
 public class CameraLifetimeWidget(CameraLifetimeCapability capability) : Widget<CameraLifetimeCapability>(capability)
 {
-    public override string HeaderName => "Lifetime";
+    public override string HeaderName => Loc.T("Lifetime");
 
     public override WidgetFlags Flags => WidgetFlags.DrawPopup | WidgetFlags.DrawQuickIcons;
 
@@ -19,7 +19,7 @@ public class CameraLifetimeWidget(CameraLifetimeCapability capability) : Widget<
     {
         using(ImRaii.Disabled(Capability.IsAllowed == false))
         {
-            if(ImBrio.FontIconButton("CameraLifetime_spawnnew", FontAwesomeIcon.Plus, "New Camera"))
+            if(ImBrio.FontIconButton("CameraLifetime_spawnnew", FontAwesomeIcon.Plus, Loc.T("New Camera")))
             {
                 ImGui.OpenPopup("DrawSpawnMenuPopup");
             }
@@ -27,7 +27,7 @@ public class CameraLifetimeWidget(CameraLifetimeCapability capability) : Widget<
 
             ImGui.SameLine();
 
-            if(ImBrio.FontIconButton("CameraLifetime_clone", FontAwesomeIcon.Clone, "Clone Camera"))
+            if(ImBrio.FontIconButton("CameraLifetime_clone", FontAwesomeIcon.Clone, Loc.T("Clone Camera")))
             {
                 Capability.VirtualCameraManager.CloneCamera(Capability.CameraEntity.CameraID);
             }
@@ -36,14 +36,14 @@ public class CameraLifetimeWidget(CameraLifetimeCapability capability) : Widget<
 
             using(ImRaii.Disabled(Capability.CameraEntity.CameraID == 0))
             {
-                if(ImBrio.FontIconButton("CameraLifetime_destroy", FontAwesomeIcon.Trash, "Destroy Camera", Capability.CanDestroy))
+                if(ImBrio.FontIconButton("CameraLifetime_destroy", FontAwesomeIcon.Trash, Loc.T("Destroy Camera"), Capability.CanDestroy))
                 {
                     Capability.VirtualCameraManager.DestroyCamera(Capability.CameraEntity.CameraID);
                 }
 
                 ImGui.SameLine();
 
-                if(ImBrio.FontIconButton("CameraLifetime_rename", FontAwesomeIcon.Signature, "Rename"))
+                if(ImBrio.FontIconButton("CameraLifetime_rename", FontAwesomeIcon.Signature, Loc.T("Rename")))
                 {
                     RenameActorModal.Open(Capability.Entity);
                 }
@@ -51,7 +51,7 @@ public class CameraLifetimeWidget(CameraLifetimeCapability capability) : Widget<
 
             ImGui.SameLine();
 
-            if(ImBrio.FontIconButton("CameraLifetime_target", FontAwesomeIcon.Bullseye, "Target Camera"))
+            if(ImBrio.FontIconButton("CameraLifetime_target", FontAwesomeIcon.Bullseye, Loc.T("Target Camera")))
             {
                 Capability.VirtualCameraManager.SelectCamera(Capability.VirtualCamera);
             }
@@ -64,21 +64,21 @@ public class CameraLifetimeWidget(CameraLifetimeCapability capability) : Widget<
         if(Capability.IsAllowed == false)
             return;
 
-        if(ImGui.MenuItem("Target###CameraLifetime_target"))
+        if(ImGui.MenuItem(Loc.T("Target###CameraLifetime_target")))
         {
             Capability.VirtualCameraManager.SelectCamera(Capability.VirtualCamera);
         }
 
-        if(ImGui.MenuItem("Clone###CameraLifetime_clone"))
+        if(ImGui.MenuItem(Loc.T("Clone###CameraLifetime_clone")))
         {
             Capability.VirtualCameraManager.CloneCamera(Capability.CameraEntity.CameraID);
         }
 
         if(Capability.CanDestroy)
         {
-            if(ImGui.BeginMenu("Destroy###actorlifetime_destroy"))
+            if(ImGui.BeginMenu(Loc.T("Destroy###actorlifetime_destroy")))
             {
-                if(ImGui.MenuItem("Confirm Destruction###CameraLifetime_destroy_confirm"))
+                if(ImGui.MenuItem(Loc.T("Confirm Destruction###CameraLifetime_destroy_confirm")))
                 {
                     Capability.VirtualCameraManager.DestroyCamera(Capability.CameraEntity.CameraID);
                 }
@@ -87,7 +87,7 @@ public class CameraLifetimeWidget(CameraLifetimeCapability capability) : Widget<
             }
 
 
-            if(ImGui.MenuItem($"Rename {Capability.CameraEntity.FriendlyName}###CameraLifetime_rename"))
+            if(ImGui.MenuItem(Loc.F("Rename {0}###CameraLifetime_rename", Capability.CameraEntity.FriendlyName)))
             {
                 ImGui.CloseCurrentPopup();
 

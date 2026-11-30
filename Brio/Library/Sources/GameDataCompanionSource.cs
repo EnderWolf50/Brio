@@ -10,8 +10,8 @@ public class GameDataCompanionSource : GameDataAppearanceSourceBase
     {
     }
 
-    public override string Name => "Minions";
-    public override string Description => "Minions from FFXIV";
+    public override string Name => Loc.T("Minions");
+    public override string Description => Loc.T("Minions from FFXIV");
 
     public override void Scan()
     {

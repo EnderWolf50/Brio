@@ -15,7 +15,7 @@ public class TimeWeatherWidget(TimeWeatherCapability weatherCapability) : Widget
 {
     public const int DayTime = 86400 / 60;
 
-    public override string HeaderName => "Time & Weather";
+    public override string HeaderName => Loc.T("Time & Weather");
     public override WidgetFlags Flags => WidgetFlags.DefaultOpen | WidgetFlags.DrawBody;
 
 
@@ -39,30 +39,30 @@ public class TimeWeatherWidget(TimeWeatherCapability weatherCapability) : Widget
         var dateTime = new DateTime().AddMinutes(minuteOfDay);
 
         ImBrio.VerticalPadding(5);
-        ImGui.Text("Time of Day"u8);
+        ImGui.Text(Loc.T("Time of Day"));
         ImBrio.VerticalPadding(5);
 
         var preservePostime = ImGui.GetCursorPos();
         ImGui.SetCursorPos(unlockPos);
-        if(ImBrio.FontIconButtonRight("timeLock", isTimeFrozen ? FontAwesomeIcon.Unlock : FontAwesomeIcon.Lock, 1, isTimeFrozen ? "Unlock Time" : "Lock Time", bordered: false))
+        if(ImBrio.FontIconButtonRight("timeLock", isTimeFrozen ? FontAwesomeIcon.Unlock : FontAwesomeIcon.Lock, 1, isTimeFrozen ? Loc.T("Unlock Time") : Loc.T("Lock Time"), bordered: false))
             isTimeFrozen = !isTimeFrozen;
         ImGui.SetCursorPos(preservePostime);
 
         ImBrio.CenterNextElementWithPadding(15);
         var realTime = ImGui.SliderInt("##time_real"u8, ref minuteOfDay, 0, DayTime - 1, dateTime.ToShortTimeString(), ImGuiSliderFlags.NoInput);
-        ImBrio.AttachToolTip("Time of Day");
+        ImBrio.AttachToolTip(Loc.T("Time of Day"));
 
         var time = false;
         var dragday = false;
         using(ImRaii.ItemWidth((ImBrio.GetRemainingWidth() / 2) - ImGui.GetStyle().ItemInnerSpacing.X))
         {
             time = ImGui.SliderInt("##time_set"u8, ref minuteOfDay, 0, DayTime - 1, "%.0f"u8);
-            ImBrio.AttachToolTip("Time of Day (In Minutes)");
+            ImBrio.AttachToolTip(Loc.T("Time of Day (In Minutes)"));
 
             ImGui.SameLine();
 
             dragday = ImGui.SliderInt("##day_set"u8, ref dayOfMonth, 1, 31);
-            ImBrio.AttachToolTip("Day of Month");
+            ImBrio.AttachToolTip(Loc.T("Day of Month"));
         }
 
         if(realTime || time || dragday)
@@ -108,7 +108,7 @@ public class TimeWeatherWidget(TimeWeatherCapability weatherCapability) : Widget
 
         ImBrio.CenterNextElementWithPadding(10);
         ImGui.InputInt("###current_weather_input", ref currentWeather, 0, 0, default, ImGuiInputTextFlags.EnterReturnsTrue);
-        ImBrio.AttachToolTip("Weather ID");
+        ImBrio.AttachToolTip(Loc.T("Weather ID"));
 
         ImBrio.VerticalPadding(5);
 
@@ -135,12 +135,12 @@ public class TimeWeatherWidget(TimeWeatherCapability weatherCapability) : Widget
         ImGui.SetCursorPos(unlockPos);
         if(isWeatherOverrideEnabledLocked)
         {
-            if(ImBrio.FontIconButtonRight("lock", FontAwesomeIcon.Unlock, 1, "Unlock Weather", bordered: false))
+            if(ImBrio.FontIconButtonRight("lock", FontAwesomeIcon.Unlock, 1, Loc.T("Unlock Weather"), bordered: false))
                 isWeatherOverrideEnabledLocked = false;
         }
         else
         {
-            if(ImBrio.FontIconButtonRight("lock", FontAwesomeIcon.Lock, 1, "Lock Weather", bordered: false))
+            if(ImBrio.FontIconButtonRight("lock", FontAwesomeIcon.Lock, 1, Loc.T("Lock Weather"), bordered: false))
                 isWeatherOverrideEnabledLocked = true;
         }
         ImGui.SetCursorPos(preservePos);

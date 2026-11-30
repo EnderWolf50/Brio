@@ -63,7 +63,7 @@ public class ActionTimelineSelector(string id) : Selector<ActionTimelineSelector
 
         ImGui.SetNextWindowSize(new Vector2(400, 500), ImGuiCond.FirstUseEver);
 
-        if(ImGui.Begin($"Animation Search Selector ###{_id}_window", ref _isWindowOpen, ImGuiWindowFlags.None))
+        if(ImGui.Begin(Loc.F("Animation Search Selector ###{0}_window", _id), ref _isWindowOpen, ImGuiWindowFlags.None))
         {
             if(!_isWindowOpen)
             {
@@ -87,7 +87,7 @@ public class ActionTimelineSelector(string id) : Selector<ActionTimelineSelector
         var pinIcon = _isPinned ? FontAwesomeIcon.Thumbtack : FontAwesomeIcon.Thumbtack;
         var pinColor = _isPinned ? UIConstants.GizmoRed : UIConstants.ToggleButtonInactive;
 
-        var tooltip = _isPinned ? "Unpin (close window)" : "Pin to keep open";
+        var tooltip = _isPinned ? Loc.T("Unpin (close window)") : Loc.T("Pin to keep open");
 
         if(ImBrio.FontIconButton($"pin_toggle_{_id}", pinIcon, tooltip, true, true, pinColor))
         {
@@ -101,7 +101,7 @@ public class ActionTimelineSelector(string id) : Selector<ActionTimelineSelector
     {
         if(_isPinned)
         {
-            ImGui.TextDisabled("(Selector is pinned as separate window)");
+            ImGui.TextDisabled(Loc.T("(Selector is pinned as separate window)"));
             return;
         }
 
@@ -248,7 +248,7 @@ public class ActionTimelineSelector(string id) : Selector<ActionTimelineSelector
     {
         bool[] items = [_showEmotes, _showActions, _showRaw];
 
-        var changed = ImBrio.ToggleSelecterStrip("actiontimeline_filters_selector", Vector2.Zero, ref items, ["Emotes", "Actions", "Timelines"]);
+        var changed = ImBrio.ToggleSelecterStrip("actiontimeline_filters_selector", Vector2.Zero, ref items, [Loc.T("Emotes"), Loc.T("Actions"), Loc.T("Timelines")]);
 
         if(changed)
         {
@@ -263,7 +263,7 @@ public class ActionTimelineSelector(string id) : Selector<ActionTimelineSelector
 
         if(_showBlendable)
         {
-            if(ImGui.Checkbox("Show Non-Blend Animations", ref _showNonBlendInBlendMode))
+            if(ImGui.Checkbox(Loc.T("Show Non-Blend Animations"), ref _showNonBlendInBlendMode))
                 UpdateList();
 
             ImBrio.VerticalPadding(2);
@@ -271,12 +271,12 @@ public class ActionTimelineSelector(string id) : Selector<ActionTimelineSelector
 
         if(!_showBlendable)
         {
-            ImGui.Text("Draws Weapon");
+            ImGui.Text(Loc.T("Draws Weapon"));
             ImBrio.VerticalPadding(1);
 
             int drawsWeaponSelection = !_filterByDrawsWeapon ? 0 : (_drawsWeaponValue ? 2 : 1);
 
-            if(ImBrio.ButtonSelectorStrip("draws_weapon_filter", Vector2.Zero, ref drawsWeaponSelection, ["All", "Sheathed", "Drawn"]))
+            if(ImBrio.ButtonSelectorStrip("draws_weapon_filter", Vector2.Zero, ref drawsWeaponSelection, [Loc.T("All"), Loc.T("Sheathed"), Loc.T("Drawn")]))
             {
                 switch(drawsWeaponSelection)
                 {
@@ -300,12 +300,12 @@ public class ActionTimelineSelector(string id) : Selector<ActionTimelineSelector
             ImBrio.VerticalPadding(4);
         }
 
-        ImGui.Text("Emote Category");
+        ImGui.Text(Loc.T("Emote Category"));
         ImBrio.VerticalPadding(1);
 
         int emoteCategorySelection = _emoteCategoryValue;
 
-        if(ImBrio.ButtonSelectorStrip("emote_category_filter", Vector2.Zero, ref emoteCategorySelection, ["All", "General", "Special", "Expressions"]))
+        if(ImBrio.ButtonSelectorStrip("emote_category_filter", Vector2.Zero, ref emoteCategorySelection, [Loc.T("All"), Loc.T("General"), Loc.T("Special"), Loc.T("Expressions")]))
         {
             _emoteCategoryValue = emoteCategorySelection;
             _filterByEmoteCategory = _emoteCategoryValue != 0;

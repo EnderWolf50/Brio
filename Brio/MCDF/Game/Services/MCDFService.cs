@@ -153,7 +153,7 @@ public class MCDFService : IDisposable
                 long expectedExtractedSize = LoadedMcdfHeader.Result.ExpectedLength;
                 var charaFile = LoadedMcdfHeader.Result.LoadedFile;
 
-                DataApplicationProgress = "Extracting MCDF data";
+                DataApplicationProgress = Loc.T("Extracting MCDF data");
                 Brio.Log.Debug($"{DataApplicationProgress}");
 
                 var extractedFiles = McdfExtractFiles(charaFile, expectedExtractedSize, actuallyExtractedFiles);
@@ -163,7 +163,7 @@ public class MCDFService : IDisposable
                     extractedFiles[entry.Key] = entry.Value;
                 }
 
-                DataApplicationProgress = "Applying MCDF data";
+                DataApplicationProgress = Loc.T("Applying MCDF data");
                 Brio.Log.Debug($"{DataApplicationProgress}");
 
                 await ApplyDataAsync(applicationId, (name, gameObject), isSelf, charaFile.FilePath,
@@ -265,7 +265,7 @@ public class MCDFService : IDisposable
         Guid penumbraCollection;
         try
         {
-            DataApplicationProgress = "Reverting previous Application";
+            DataApplicationProgress = Loc.T("Reverting previous Application");
 
             await _penumbraService.Redraw(tempHandler.GameObject);
             await _actorRedrawService.RedrawAndWait(tempHandler.GameObject);
@@ -277,7 +277,7 @@ public class MCDFService : IDisposable
 
             await Task.Delay(TimeSpan.FromSeconds(3), token).ConfigureAwait(false);
 
-            DataApplicationProgress = "Applying Penumbra information";
+            DataApplicationProgress = Loc.T("Applying Penumbra information");
 
             var idx = await _framework.RunOnFrameworkThread(() => tempHandler.GameObject?.ObjectIndex).ConfigureAwait(false) ?? 0;
             Brio.Log.Debug($"{DataApplicationProgress} idx:{idx}");
@@ -288,7 +288,7 @@ public class MCDFService : IDisposable
             await _penumbraService.SetTemporaryModsAsync(applicationId, penumbraCollection, modPaths).ConfigureAwait(false);
             await _penumbraService.SetManipulationDataAsync(applicationId, penumbraCollection, manipData ?? string.Empty).ConfigureAwait(false);
 
-            DataApplicationProgress = "Applying Glamourer and redrawing Character";
+            DataApplicationProgress = Loc.T("Applying Glamourer and redrawing Character");
             Brio.Log.Debug($"{DataApplicationProgress}");
 
             _glamourerService.ApplyAllAsync(tempHandler.GameObject, glamourerData, applicationId);
@@ -297,7 +297,7 @@ public class MCDFService : IDisposable
 
             await _penumbraService.RemoveTemporaryCollectionAsync(applicationId, penumbraCollection).ConfigureAwait(false);
 
-            DataApplicationProgress = "Applying Customize+ data";
+            DataApplicationProgress = Loc.T("Applying Customize+ data");
 
             if(!string.IsNullOrEmpty(customizeData))
             {
@@ -318,7 +318,7 @@ public class MCDFService : IDisposable
         {
             if(token.IsCancellationRequested)
             {
-                DataApplicationProgress = "Application aborted. Reverting Character...";
+                DataApplicationProgress = Loc.T("Application aborted. Reverting Character...");
                 await _characterHandlerService.RevertMCDF(new CharacterHolder(tempHandler.GameObject, cPlusId, tempHandler.Name)).ConfigureAwait(false);
             }
 
@@ -515,7 +515,7 @@ public class MCDFService : IDisposable
         if(_glamourerService.CheckForLock(playerRelatedObject))
         {
             Brio.Log.Information("Unable to apply MCDF, Actor is Locked by Glamourer");
-            Brio.NotifyError("Unable to apply MCDF! Actor is Locked! Are you using a sync service?!");
+            Brio.NotifyError(Loc.T("Unable to apply MCDF! Actor is Locked! Are you using a sync service?!"));
 
             throw new Exception("Glamourer has Lock");
         }

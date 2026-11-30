@@ -67,7 +67,7 @@ public static class KeybindEditor
 
             if(ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             {
-                ImGui.SetTooltip("Control");
+                ImGui.SetTooltip(Loc.T("Control"));
             }
         }
 
@@ -84,7 +84,7 @@ public static class KeybindEditor
 
             if(ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             {
-                ImGui.SetTooltip("Alt");
+                ImGui.SetTooltip(Loc.T("Alt"));
             }
         }
 
@@ -101,13 +101,13 @@ public static class KeybindEditor
 
             if(ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             {
-                ImGui.SetTooltip("Shift");
+                ImGui.SetTooltip(Loc.T("Shift"));
             }
         }
 
         // Reset to Default Button
         ImGui.SameLine();
-        if(ImGui.Button($"Reset##{label}"))
+        if(ImGui.Button(Loc.F("Reset##{0}", label)))
         {
             keyBind = config.GetDefaultKey(evt);
             changed = true;
@@ -115,7 +115,7 @@ public static class KeybindEditor
 
         if(ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip("Reset Key to Default");
+            ImGui.SetTooltip(Loc.T("Reset Key to Default"));
         }
 
         // Key

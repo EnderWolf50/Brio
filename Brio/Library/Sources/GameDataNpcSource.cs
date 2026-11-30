@@ -11,8 +11,8 @@ public class GameDataNpcSource : GameDataAppearanceSourceBase
     {
     }
 
-    public override string Name => "NPCs";
-    public override string Description => "Non Player Characters from FFXIV";
+    public override string Name => Loc.T("NPCs");
+    public override string Description => Loc.T("Non Player Characters from FFXIV");
 
     public override void Scan()
     {

@@ -76,7 +76,7 @@ public static class ClipboardServices
         if(popup.Success)
         {
             ImBrio.VerticalPadding(1);
-            if(ImGui.Button("Copy", new Vector2(85, 0)))
+            if(ImGui.Button(Loc.T("Copy"), new Vector2(85, 0)))
             {
                 var baseData = ToCompressedBase64(data, version);
 
@@ -84,7 +84,7 @@ public static class ClipboardServices
                     ImGui.SetClipboardText(baseData);
             }
             ImBrio.VerticalPadding(1);
-            if(ImGui.Button("Paste", new Vector2(85, 0)))
+            if(ImGui.Button(Loc.T("Paste"), new Vector2(85, 0)))
             {
                 if(FromCompressedBase64(ImGui.GetClipboardText(), out T? pastedData) == 1)
                 {

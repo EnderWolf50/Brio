@@ -30,9 +30,9 @@ public static class AppearanceEditorCommon
 
     private static readonly NpcSelector _globalNpcSelector = new("global_npc_selector");
 
-    private const string _collectionLabel = "Collection";
-    private const string _collectionLabelDesign = "Design";
-    private const string _collectionLabelProfile = "Profile";
+    private static readonly string _collectionLabel = Loc.T("Collection");
+    private static readonly string _collectionLabelDesign = Loc.T("Design");
+    private static readonly string _collectionLabelProfile = Loc.T("Profile");
 
     private static float _lableWidth => ImGui.CalcTextSize(_collectionLabel).X - (44 * ImGuiHelpers.GlobalScale) + 125;
 
@@ -57,7 +57,7 @@ public static class AppearanceEditorCommon
             capability.PenumbraService.OpenPenumbra();
         }
 
-        ImBrio.AttachToolTip("Open Penumbra");
+        ImBrio.AttachToolTip(Loc.T("Open Penumbra"));
         ImGui.SameLine();
 
         var currentCollection = capability.CurrentCollection;
@@ -74,7 +74,7 @@ public static class AppearanceEditorCommon
                     _collections = capability.PenumbraService.GetCollections();
                 }
 
-                if(ImGui.InputTextWithHint($"###search", "Search", ref _search, 256))
+                if(ImGui.InputTextWithHint($"###search", Loc.T("Search"), ref _search, 256))
                 {
                     _collections = capability.PenumbraService.GetCollections();
 
@@ -98,11 +98,11 @@ public static class AppearanceEditorCommon
             }
         }
 
-        ImBrio.AttachToolTip("Apply Penumbra Collection.");
+        ImBrio.AttachToolTip(Loc.T("Apply Penumbra Collection."));
 
         ImGui.SameLine();
 
-        if(ImBrio.FontIconButtonRight("actorappearancewidget_reset", FontAwesomeIcon.Undo, 1, "Reset Collection", capability.IsCollectionOverridden))
+        if(ImBrio.FontIconButtonRight("actorappearancewidget_reset", FontAwesomeIcon.Undo, 1, Loc.T("Reset Collection"), capability.IsCollectionOverridden))
             capability.ResetCollection();
     }
 
@@ -117,7 +117,7 @@ public static class AppearanceEditorCommon
             capability.GlamourerService.OpenGlamourer();
         }
 
-        ImBrio.AttachToolTip("Open Glamourer");
+        ImBrio.AttachToolTip(Loc.T("Open Glamourer"));
         ImGui.SameLine();
 
         var currentDesign = capability.CurrentDesign;
@@ -125,7 +125,7 @@ public static class AppearanceEditorCommon
         ImGui.SetNextItemWidth(_lableWidth * ImGuiHelpers.GlobalScale);
 
         using(ImRaii.Disabled(capability.HasMCDF))
-        using(var combo = ImRaii.Combo(_collectionLabelDesign, "Apply Design"))
+        using(var combo = ImRaii.Combo(_collectionLabelDesign, Loc.T("Apply Design")))
         {
             if(combo.Success)
             {
@@ -135,7 +135,7 @@ public static class AppearanceEditorCommon
                     _collections = capability.GlamourerService.GetDesignList();
                 }
 
-                if(ImGui.InputTextWithHint($"###search", "Search", ref _search, 256))
+                if(ImGui.InputTextWithHint($"###search", Loc.T("Search"), ref _search, 256))
                 {
                     _collections = capability.GlamourerService.GetDesignList();
 
@@ -166,14 +166,14 @@ public static class AppearanceEditorCommon
         }
 
         if(capability.HasMCDF)
-            ImBrio.AttachToolTip("Unable to apply Glamourer Design while a MCDF is applied!");
+            ImBrio.AttachToolTip(Loc.T("Unable to apply Glamourer Design while a MCDF is applied!"));
         else
-            ImBrio.AttachToolTip("Apply Glamourer Design.");
+            ImBrio.AttachToolTip(Loc.T("Apply Glamourer Design."));
 
         ImGui.SameLine();
 
         using(ImRaii.Disabled(capability.HasMCDF))
-            if(ImBrio.FontIconButtonRight("actorappearancewidget_DesignReset", FontAwesomeIcon.Undo, 1, "Reset Design"))
+            if(ImBrio.FontIconButtonRight("actorappearancewidget_DesignReset", FontAwesomeIcon.Undo, 1, Loc.T("Reset Design")))
                 capability.ResetDesign();
 
     }
@@ -191,7 +191,7 @@ public static class AppearanceEditorCommon
             capability.CustomizePlusService.OpenCustomizePlus();
         }
 
-        ImBrio.AttachToolTip("Open Customize+");
+        ImBrio.AttachToolTip(Loc.T("Open Customize+"));
         ImGui.SameLine();
 
         ImGui.SetNextItemWidth(_lableWidth * ImGuiHelpers.GlobalScale);
@@ -217,7 +217,7 @@ public static class AppearanceEditorCommon
                         capability.SetSelectedProfile();
                 }
 
-                if(ImGui.InputTextWithHint($"###search", "Search", ref _search, 256))
+                if(ImGui.InputTextWithHint($"###search", Loc.T("Search"), ref _search, 256))
                 {
                     _profiles = [.. capability.CustomizePlusService.GetProfiles()];
                     _profiles.Add(new IPCProfileDataTuple { Name = "None", UniqueId = Guid.Empty });
@@ -261,14 +261,14 @@ public static class AppearanceEditorCommon
         }
 
         if(capability.HasMCDF)
-            ImBrio.AttachToolTip("Unable to apply Customize+ profile while a MCDF is applied!");
+            ImBrio.AttachToolTip(Loc.T("Unable to apply Customize+ profile while a MCDF is applied!"));
         else
-            ImBrio.AttachToolTip("Apply Customize+ profile.");
+            ImBrio.AttachToolTip(Loc.T("Apply Customize+ profile."));
 
         ImGui.SameLine();
 
         using(ImRaii.Disabled(capability.HasMCDF))
-            if(ImBrio.FontIconButtonRight("actorappearancewidget_ProfileReset", FontAwesomeIcon.Undo, 1, "Reset C+ Profile"))
+            if(ImBrio.FontIconButtonRight("actorappearancewidget_ProfileReset", FontAwesomeIcon.Undo, 1, Loc.T("Reset C+ Profile")))
                 capability.ResetProfile();
     }
 

@@ -37,7 +37,7 @@ public class StatusEffectSelector(string id) : Selector<StatusEffectSelectorHold
         if(ImGui.Checkbox("###status_vfx_filter", ref this._VFXLockEnabled))
             UpdateList();
         ImGui.SameLine();
-        ImGui.Text("Remove Status Effects that do not have a VFX.");
+        ImGui.Text(Loc.T("Remove Status Effects that do not have a VFX."));
 
     }
 
@@ -56,7 +56,7 @@ public class StatusEffectSelector(string id) : Selector<StatusEffectSelectorHold
 
         ImGui.Image(tex.Handle, iconSize);
         ImGui.SameLine();
-        ImGui.Text($"{item.Name.ExtractText()}\n{item.RowId}\nVFX: {item.VFX.RowId} / Hit: {item.HitEffect.RowId}");
+        ImGui.Text(Loc.F("{0}\n{1}\nVFX: {2} / Hit: {3}", item.Name.ExtractText(), item.RowId, item.VFX.RowId, item.HitEffect.RowId));
     }
 
     protected override int Compare(StatusEffectSelectorHolder sesh1, StatusEffectSelectorHolder sesh2)

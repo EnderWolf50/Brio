@@ -54,7 +54,7 @@ public class CustomizeEditor()
                 }
                 else
                 {
-                    if(ImGui.Button("Make Human"))
+                    if(ImGui.Button(Loc.T("Make Human")))
                         _ = _capability.MakeHuman();
                 }
             }
@@ -69,7 +69,7 @@ public class CustomizeEditor()
 
         var resetTo = ImGui.GetCursorPos();
         bool customizeChanged = !currentAppearance.Customize.Equals(originalAppearance.Customize) || currentAppearance.ModelCharaId != originalAppearance.ModelCharaId;
-        if(ImBrio.FontIconButtonRight("reset_customize", FontAwesomeIcon.Undo, 1, "Reset Customize", customizeChanged))
+        if(ImBrio.FontIconButtonRight("reset_customize", FontAwesomeIcon.Undo, 1, Loc.T("Reset Customize"), customizeChanged))
         {
             currentAppearance.ModelCharaId = originalAppearance.ModelCharaId;
             currentAppearance.Customize = originalAppearance.Customize;
@@ -187,7 +187,7 @@ public class CustomizeEditor()
     {
         bool madeChange = false;
 
-        const string modelIdLabel = "Model";
+        string modelIdLabel = Loc.T("Model");
         ImGui.SetNextItemWidth(MaxItemWidth);
         if(ImGui.InputInt("###model_id", ref modelId, 1, 1, default, ImGuiInputTextFlags.EnterReturnsTrue))
             madeChange |= true;
@@ -201,10 +201,10 @@ public class CustomizeEditor()
     {
         bool madeChange = false;
 
-        const string raceLabel = "Race";
+        string raceLabel = Loc.T("Race");
         float width = MaxItemWidth / 2f - ImGui.GetStyle().FramePadding.X;
 
-        var racePreview = Enum.GetName(customize.Race) ?? "Unknown";
+        var racePreview = Enum.GetName(customize.Race) ?? Loc.T("Unknown");
         ImGui.SetNextItemWidth(width);
         using(var raceDrop = ImRaii.Combo("###race_combo", racePreview))
         {
@@ -226,7 +226,7 @@ public class CustomizeEditor()
         ImGui.SameLine();
 
         var existingTribe = customize.Tribe;
-        var tribePreview = Enum.GetName(existingTribe) ?? "Unknown";
+        var tribePreview = Enum.GetName(existingTribe) ?? Loc.T("Unknown");
         ImGui.SetNextItemWidth(width);
         using(var tribeDrop = ImRaii.Combo("###tribe_combo", tribePreview))
         {
@@ -245,7 +245,7 @@ public class CustomizeEditor()
         }
 
         var existingGender = customize.Gender;
-        var genderPreview = Enum.GetName(existingGender) ?? "Unknown";
+        var genderPreview = Enum.GetName(existingGender) ?? Loc.T("Unknown");
         ImGui.SetNextItemWidth(width);
         using(var genderDrop = ImRaii.Combo("###gender_combo", genderPreview))
         {
@@ -266,7 +266,7 @@ public class CustomizeEditor()
         ImGui.SameLine();
 
         var existingType = customize.BodyType;
-        var typePreview = Enum.GetName(existingType) ?? "Unknown";
+        var typePreview = Enum.GetName(existingType) ?? Loc.T("Unknown");
         ImGui.SetNextItemWidth(width);
         using(var typeDrop = ImRaii.Combo("###type_combo", typePreview))
         {
@@ -340,13 +340,13 @@ public class CustomizeEditor()
                     customize.HairStyle = (byte)currentHairIdx;
                 }
 
-                madeChange |= DrawColorSelector(ref customize, CustomizeIndex.HairColor, "Hair Color");
+                madeChange |= DrawColorSelector(ref customize, CustomizeIndex.HairColor, Loc.T("Hair Color"));
 
                 ImGui.SameLine();
 
                 using(ImRaii.Disabled(!highlightEnabled))
                 {
-                    madeChange |= DrawColorSelector(ref customize, CustomizeIndex.HairColor2, "Highlight Color");
+                    madeChange |= DrawColorSelector(ref customize, CustomizeIndex.HairColor2, Loc.T("Highlight Color"));
                 }
 
                 ImGui.SameLine();
@@ -357,7 +357,7 @@ public class CustomizeEditor()
                     madeChange |= true;
                 }
                 if(ImGui.IsItemHovered())
-                    ImGui.SetTooltip("Enable Hair Highlights");
+                    ImGui.SetTooltip(Loc.T("Enable Hair Highlights"));
 
             }
         }
@@ -389,15 +389,15 @@ public class CustomizeEditor()
             madeChange |= true;
         }
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Eye Shape");
+            ImGui.SetTooltip(Loc.T("Eye Shape"));
 
         ImGui.SameLine();
 
-        madeChange |= DrawColorSelector(ref customize, CustomizeIndex.EyeColor2, "Left Eye Color");
+        madeChange |= DrawColorSelector(ref customize, CustomizeIndex.EyeColor2, Loc.T("Left Eye Color"));
 
         ImGui.SameLine();
 
-        madeChange |= DrawColorSelector(ref customize, CustomizeIndex.EyeColor, "Right Eye Color");
+        madeChange |= DrawColorSelector(ref customize, CustomizeIndex.EyeColor, Loc.T("Right Eye Color"));
 
         ImGui.SameLine();
 
@@ -408,11 +408,11 @@ public class CustomizeEditor()
             madeChange |= true;
         }
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Small Iris");
+            ImGui.SetTooltip(Loc.T("Small Iris"));
 
         ImGui.SameLine();
         ImGui.SetCursorPosX(LabelStart);
-        ImGui.Text("Eyes");
+        ImGui.Text(Loc.T("Eyes"));
 
         return madeChange;
     }
@@ -450,13 +450,13 @@ public class CustomizeEditor()
             }
 
             if(ImGui.IsItemHovered())
-                ImGui.SetTooltip("Enable Lip Color");
+                ImGui.SetTooltip(Loc.T("Enable Lip Color"));
 
             ImGui.SameLine();
 
             using(ImRaii.Disabled(!lipColorEnabled))
             {
-                madeChange |= DrawColorSelector(ref customize, CustomizeIndex.LipColor, "Lip Color");
+                madeChange |= DrawColorSelector(ref customize, CustomizeIndex.LipColor, Loc.T("Lip Color"));
             }
         }
 
@@ -513,7 +513,7 @@ public class CustomizeEditor()
                     customize.RealFacepaint = (byte)currentFacepaintIdx;
                 }
 
-                madeChange |= DrawColorSelector(ref customize, CustomizeIndex.FacepaintColor, "Color");
+                madeChange |= DrawColorSelector(ref customize, CustomizeIndex.FacepaintColor, Loc.T("Color"));
 
                 ImGui.SameLine();
 
@@ -523,7 +523,7 @@ public class CustomizeEditor()
                     madeChange |= true;
                 }
                 if(ImGui.IsItemHovered())
-                    ImGui.SetTooltip("Flipped");
+                    ImGui.SetTooltip(Loc.T("Flipped"));
             }
         }
 
@@ -586,7 +586,7 @@ public class CustomizeEditor()
 
             ImGui.SameLine();
             ImGui.SetCursorPos(new Vector2(LabelStart, ImGui.GetCursorPosY() + ImGui.GetTextLineHeight()));
-            ImGui.Text("Features");
+            ImGui.Text(Loc.T("Features"));
             ImGui.SetCursorPos(whenDone);
 
             if(ImBrio.DrawIconSelectorPopup("face_feature_popup", [.. entries], ref currentFeatures, columns: 4, iconSize: IconSize, fallbackImage: "Images.Head.png", bitField: true))

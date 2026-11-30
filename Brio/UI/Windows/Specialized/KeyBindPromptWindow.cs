@@ -16,7 +16,7 @@ public class KeyBindPromptWindow : Window, IDisposable
     public KeyBindPromptWindow(
         ConfigurationService configurationService,
         GPoseService gPoseService)
-        : base("Key Bind Prompt Window", ImGuiWindowFlags.NoInputs | ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoBackground)
+        : base(Loc.T("Key Bind Prompt Window"), ImGuiWindowFlags.NoInputs | ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoBackground)
     {
         _configurationService = configurationService;
         _gPoseService = gPoseService;

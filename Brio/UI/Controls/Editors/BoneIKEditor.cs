@@ -12,7 +12,7 @@ public class BoneIKEditor
 
         var ik = poseInfo.DefaultIK;
 
-        if(ImGui.Checkbox("Enabled", ref ik.Enabled))
+        if(ImGui.Checkbox(Loc.T("Enabled"), ref ik.Enabled))
         {
             didChange |= true;
         }
@@ -20,14 +20,14 @@ public class BoneIKEditor
         using(ImRaii.Disabled(!ik.Enabled))
         {
 
-            if(ImGui.Checkbox("Enforce Constraints", ref ik.EnforceConstraints))
+            if(ImGui.Checkbox(Loc.T("Enforce Constraints"), ref ik.EnforceConstraints))
             {
                 didChange |= true;
             }
 
 
-            string solverType = ik.SolverOptions.Match(_ => "CCD", _ => "Two Joint");
-            using(var combo = ImRaii.Combo("Solver", solverType))
+            string solverType = ik.SolverOptions.Match(_ => "CCD", _ => Loc.T("Two Joint"));
+            using(var combo = ImRaii.Combo(Loc.T("Solver"), solverType))
             {
                 if(combo.Success)
                 {
@@ -39,7 +39,7 @@ public class BoneIKEditor
 
                     if(BoneIKInfo.CanUseJoint(poseInfo.Name))
                     {
-                        if(ImGui.Selectable("Two Joint"))
+                        if(ImGui.Selectable(Loc.T("Two Joint")))
                         {
                             ik.SolverOptions = BoneIKInfo.CalculateDefault(poseInfo.Name, true).SolverOptions;
                             didChange |= true;
@@ -51,13 +51,13 @@ public class BoneIKEditor
             ik.SolverOptions.Switch(
                 ccd =>
                 {
-                    if(ImGui.SliderInt("Depth", ref ccd.Depth, 1, 20))
+                    if(ImGui.SliderInt(Loc.T("Depth"), ref ccd.Depth, 1, 20))
                     {
                         ik.SolverOptions = ccd;
                         didChange |= true;
                     }
 
-                    if(ImGui.SliderInt("Iterations", ref ccd.Iterations, 1, 20))
+                    if(ImGui.SliderInt(Loc.T("Iterations"), ref ccd.Iterations, 1, 20))
                     {
                         ik.SolverOptions = ccd;
                         didChange |= true;

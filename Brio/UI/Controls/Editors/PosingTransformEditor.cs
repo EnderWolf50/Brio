@@ -49,11 +49,11 @@ public class PosingTransformEditor
 
                 ImBrio.VerticalPadding(3);
 
-                if(ImBrio.FontIconButton("transformOffset", FontAwesomeIcon.GaugeSimpleHigh, "Transform Movement Speed"))
+                if(ImBrio.FontIconButton("transformOffset", FontAwesomeIcon.GaugeSimpleHigh, Loc.T("Transform Movement Speed")))
                 {
                     ImGui.OpenPopup("transformOffset");
                 }
-                ImBrio.AttachToolTip("Adjusts the speed of the transform controls");
+                ImBrio.AttachToolTip(Loc.T("Adjusts the speed of the transform controls"));
 
                 DrawTransformOffset(posingCapability);
 
@@ -68,7 +68,7 @@ public class PosingTransformEditor
 
                     //ImGui.SameLine();
 
-                    if(ImBrio.FontIconButton("propagate", FontAwesomeIcon.Compress, "Propagate", realBone?.EligibleForIK == true))
+                    if(ImBrio.FontIconButton("propagate", FontAwesomeIcon.Compress, Loc.T("Propagate"), realBone?.EligibleForIK == true))
                         ImGui.OpenPopup("transform_propagate_popup");
 
                     if(compactMode)
@@ -81,7 +81,7 @@ public class PosingTransformEditor
 
                         using(ImRaii.Disabled(posingCapability.Selected.Value is None))
                         {
-                            if(ImBrio.FontIconButton("clear_selection", FontAwesomeIcon.MinusSquare, "Clear Selection"))
+                            if(ImBrio.FontIconButton("clear_selection", FontAwesomeIcon.MinusSquare, Loc.T("Clear Selection")))
                                 posingCapability.ClearSelection();
                         }
 
@@ -99,22 +99,22 @@ public class PosingTransformEditor
                             if(ImBrio.FontIconButton(FontAwesomeIcon.LevelUpAlt))
                                 posingCapability.Selected = new BonePoseInfoId(parentBone!.Name, parentBone!.PartialId, PoseInfoSlot.Character);
                         }
-                        ImBrio.AttachToolTip("Select Parent");
+                        ImBrio.AttachToolTip(Loc.T("Select Parent"));
                     }
                 }
                 ImGui.SameLine();
 
                 using(ImRaii.Disabled(selectedIsBone.HasValue)) // This is borken to all hell
-                    if(ImBrio.FontIconButton("copypaste", FontAwesomeIcon.Clipboard, "Copy & Paste Transform"))
+                    if(ImBrio.FontIconButton("copypaste", FontAwesomeIcon.Clipboard, Loc.T("Copy & Paste Transform")))
                         ImGui.OpenPopup("CopyPastePopup");
                 if(selectedIsBone.HasValue)
-                    ImBrio.AttachToolTip("Copy & Paste is currently only available for Model Transform");
+                    ImBrio.AttachToolTip(Loc.T("Copy & Paste is currently only available for Model Transform"));
 
                 using(ImRaii.Disabled(!posingCapability.CanResetBone(realBone)))
                 {
                     ImGui.SameLine();
 
-                    if(ImBrio.FontIconButtonRight("resetTransform", FontAwesomeIcon.Recycle, 1, tooltip: "Reset Bone"))
+                    if(ImBrio.FontIconButtonRight("resetTransform", FontAwesomeIcon.Recycle, 1, tooltip: Loc.T("Reset Bone")))
                     {
                         posingCapability.ResetSelectedBone();
                     }
@@ -172,11 +172,11 @@ public class PosingTransformEditor
                 }
             }
 
-            (var pdidChange, var panyActive) = ImBrio.DragFloat3($"###_transformPosition_0", ref realTransform.Position, offset, FontAwesomeIcon.ArrowsUpDownLeftRight, "Position", enableExpanded: compactMode);
+            (var pdidChange, var panyActive) = ImBrio.DragFloat3($"###_transformPosition_0", ref realTransform.Position, offset, FontAwesomeIcon.ArrowsUpDownLeftRight, Loc.T("Position"), enableExpanded: compactMode);
             ImBrio.VerticalPadding(2);
-            (var rdidChange, var ranyActive) = ImBrio.DragFloat3($"###_transformRotation_0", ref realEuler, offset * 100, FontAwesomeIcon.ArrowsSpin, "Rotation", enableExpanded: compactMode);
+            (var rdidChange, var ranyActive) = ImBrio.DragFloat3($"###_transformRotation_0", ref realEuler, offset * 100, FontAwesomeIcon.ArrowsSpin, Loc.T("Rotation"), enableExpanded: compactMode);
             ImBrio.VerticalPadding(2);
-            (var sdidChange, var sanyActive) = ImBrio.DragFloat3($"###_transformScale_0", ref realTransform.Scale, offset, FontAwesomeIcon.ExpandAlt, "Scale", enableExpanded: compactMode);
+            (var sdidChange, var sanyActive) = ImBrio.DragFloat3($"###_transformScale_0", ref realTransform.Scale, offset, FontAwesomeIcon.ExpandAlt, Loc.T("Scale"), enableExpanded: compactMode);
             ImBrio.VerticalPadding(2);
 
             didChange |= pdidChange |= rdidChange |= sdidChange;
@@ -222,9 +222,9 @@ public class PosingTransformEditor
             bool didChange = false;
             bool anyActive = false;
 
-            (var pdidChange, var panyActive) = ImBrio.DragFloat3($"###_transformPosition_1", ref realTransform.Position, offset, FontAwesomeIcon.ArrowsUpDownLeftRight, "Position", enableExpanded: compactMode);
+            (var pdidChange, var panyActive) = ImBrio.DragFloat3($"###_transformPosition_1", ref realTransform.Position, offset, FontAwesomeIcon.ArrowsUpDownLeftRight, Loc.T("Position"), enableExpanded: compactMode);
             ImBrio.VerticalPadding(2);
-            (var rdidChange, var ranyActive) = ImBrio.DragFloat3($"###_transformRotation_1", ref realEuler, offset * 100, FontAwesomeIcon.ArrowsSpin, "Rotation", enableExpanded: compactMode);
+            (var rdidChange, var ranyActive) = ImBrio.DragFloat3($"###_transformRotation_1", ref realEuler, offset * 100, FontAwesomeIcon.ArrowsSpin, Loc.T("Rotation"), enableExpanded: compactMode);
             ImBrio.VerticalPadding(2);
 
             bool sdidChange = false;
@@ -247,7 +247,7 @@ public class PosingTransformEditor
                 (sanyActive, sdidChange) = ImBrio.DragFloat($"##transformScale", ref realTransform.Scale.X, offset / 10);
             }
             else
-                (sdidChange, sanyActive) = ImBrio.DragFloat3($"###_transformScale_1", ref realTransform.Scale, offset, FontAwesomeIcon.ExpandAlt, "Scale", enableExpanded: compactMode);
+                (sdidChange, sanyActive) = ImBrio.DragFloat3($"###_transformScale_1", ref realTransform.Scale, offset, FontAwesomeIcon.ExpandAlt, Loc.T("Scale"), enableExpanded: compactMode);
 
             ImBrio.VerticalPadding(2);
 
@@ -297,9 +297,9 @@ public class PosingTransformEditor
                         bone.IsBoneAdjustmentSet = true;
                     }
 
-                    ImBrio.DragFloat($"##transformSpeed_1", ref bone.BoneAdjustmentOffset, 0.001f, 10f, 0.01f, "Offset", 50);
+                    ImBrio.DragFloat($"##transformSpeed_1", ref bone.BoneAdjustmentOffset, 0.001f, 10f, 0.01f, Loc.T("Offset"), 50);
                     bool freezeTransforms = bone.Freeze;
-                    if(ImGui.Checkbox("Freeze Transforms", ref freezeTransforms))
+                    if(ImGui.Checkbox(Loc.T("Freeze Transforms"), ref freezeTransforms))
                     {
                         bone.Freeze = freezeTransforms;
                     }
@@ -307,9 +307,9 @@ public class PosingTransformEditor
             }
             else
             {
-                ImBrio.DragFloat($"##transformSpeed_1", ref posingCapability.ModelPosing.TransformOffset, 0.001f, 10f, 0.01f, "Offset", 50);
+                ImBrio.DragFloat($"##transformSpeed_1", ref posingCapability.ModelPosing.TransformOffset, 0.001f, 10f, 0.01f, Loc.T("Offset"), 50);
                 bool freezeTransforms = posingCapability.ModelPosing.Freeze;
-                if(ImGui.Checkbox("Freeze Transforms", ref freezeTransforms))
+                if(ImGui.Checkbox(Loc.T("Freeze Transforms"), ref freezeTransforms))
                 {
                     posingCapability.ModelPosing.Freeze = freezeTransforms;
                 }
@@ -328,7 +328,7 @@ public class PosingTransformEditor
             propagate = propBool ? propagate | TransformComponents.Position : propagate & ~TransformComponents.Position;
         }
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Propagate Positions");
+            ImGui.SetTooltip(Loc.T("Propagate Positions"));
 
         ImGui.SameLine();
         propBool = propagate.HasFlag(TransformComponents.Rotation);
@@ -338,7 +338,7 @@ public class PosingTransformEditor
             propagate = propBool ? propagate | TransformComponents.Rotation : propagate & ~TransformComponents.Rotation;
         }
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Propagate Rotations");
+            ImGui.SetTooltip(Loc.T("Propagate Rotations"));
 
         ImGui.SameLine();
 
@@ -349,7 +349,7 @@ public class PosingTransformEditor
             propagate = propBool ? propagate | TransformComponents.Scale : propagate & ~TransformComponents.Scale;
         }
         if(ImGui.IsItemHovered())
-            ImGui.SetTooltip("Propagate Scales");
+            ImGui.SetTooltip(Loc.T("Propagate Scales"));
 
         return didChange;
     }

@@ -24,12 +24,12 @@ public static class CameraEditor
         {
             using(ImRaii.PushColor(ImGuiCol.Button, UIConstants.Transparent))
             {
-                if(ImGui.Button("New Brio Camera"u8, new(155 * ImGuiHelpers.GlobalScale, 0)))
+                if(ImGui.Button(Loc.T("New Brio Camera"), new(155 * ImGuiHelpers.GlobalScale, 0)))
                 {
                     virtualCameraManager.CreateCamera(CameraType.Game);
                 }
 
-                if(ImGui.Button("New Free-Cam"u8, new(155 * ImGuiHelpers.GlobalScale, 0)))
+                if(ImGui.Button(Loc.T("New Free-Cam"), new(155 * ImGuiHelpers.GlobalScale, 0)))
                 {
                     virtualCameraManager.CreateCamera(CameraType.Free);
                 }
@@ -54,8 +54,8 @@ public static class CameraEditor
             {
                 var width = -ImGui.CalcTextSize("XXXXXXXx").X;
 
-                if(ImBrio.ToggelButton("Enable Movement", new Vector2(135, 25), camera.FreeCamValues.IsMovementEnabled, hoverText: camera.FreeCamValues.IsMovementEnabled ?
-                    "Disable Free-Cam Movement" : "Enabled Free-Cam Movement"))
+                if(ImBrio.ToggelButton(Loc.T("Enable Movement"), new Vector2(135, 25), camera.FreeCamValues.IsMovementEnabled, hoverText: camera.FreeCamValues.IsMovementEnabled ?
+                    Loc.T("Disable Free-Cam Movement") : Loc.T("Enabled Free-Cam Movement")))
                 {
                     camera.FreeCamValues.IsMovementEnabled = !camera.FreeCamValues.IsMovementEnabled;
                 }
@@ -64,7 +64,7 @@ public static class CameraEditor
 
                 using(ImRaii.Disabled(camera.FreeCamValues.IsMovementEnabled == false))
                 {
-                    if(ImBrio.ToggelFontIconButton("LateralMovement", FontAwesomeIcon.SolarPanel, new Vector2(25, 0), camera.FreeCamValues.Move2D, hoverText: "Lateral Movement"))
+                    if(ImBrio.ToggelFontIconButton("LateralMovement", FontAwesomeIcon.SolarPanel, new Vector2(25, 0), camera.FreeCamValues.Move2D, hoverText: Loc.T("Lateral Movement")))
                     {
                         camera.FreeCamValues.Move2D = !camera.FreeCamValues.Move2D;
                     }
@@ -72,7 +72,7 @@ public static class CameraEditor
 
                 ImGui.SameLine();
 
-                if(ImBrio.FontIconButtonRight("reset", FontAwesomeIcon.Undo, 1f, "Reset Camera", camera.IsOverridden))
+                if(ImBrio.FontIconButtonRight("reset", FontAwesomeIcon.Undo, 1f, Loc.T("Reset Camera"), camera.IsOverridden))
                     camera.ResetCamera();
 
                 //
@@ -86,7 +86,7 @@ public static class CameraEditor
 
                     ImGui.SetNextItemWidth(width);
                     var position = camera.Position;
-                    if(ImGui.DragFloat3("Position", ref position, 0.001f))
+                    if(ImGui.DragFloat3(Loc.T("Position"), ref position, 0.001f))
                         camera.Position = position;
                 }
 
@@ -97,7 +97,7 @@ public static class CameraEditor
 
                     ImGui.SetNextItemWidth(width);
                     var rotation = camera.Rotation;
-                    if(ImBrio.DragFloat2V3("Pan", ref rotation, -360, 360, "%.3f", true, ImGuiSliderFlags.AlwaysClamp))
+                    if(ImBrio.DragFloat2V3(Loc.T("Pan"), ref rotation, -360, 360, "%.3f", true, ImGuiSliderFlags.AlwaysClamp))
                         camera.Rotation = rotation;
                 }
 
@@ -122,7 +122,7 @@ public static class CameraEditor
 
                     ImGui.SameLine();
 
-                    if(ImBrio.FontIconButtonRight("resetPivotRotation", FontAwesomeIcon.Undo, 1f, "Reset Pivot", camera.PivotRotation != 0))
+                    if(ImBrio.FontIconButtonRight("resetPivotRotation", FontAwesomeIcon.Undo, 1f, Loc.T("Reset Pivot"), camera.PivotRotation != 0))
                         camera.PivotRotation = 0;
                 }
 
@@ -139,7 +139,7 @@ public static class CameraEditor
 
                     ImGui.SameLine();
 
-                    if(ImBrio.FontIconButtonRight("resetMovementSpeed", FontAwesomeIcon.Undo, 1f, "Reset Movement Speed", moveSpeed != capability.configurationService.Configuration.Interface.DefaultFreeCameraMovementSpeed))
+                    if(ImBrio.FontIconButtonRight("resetMovementSpeed", FontAwesomeIcon.Undo, 1f, Loc.T("Reset Movement Speed"), moveSpeed != capability.configurationService.Configuration.Interface.DefaultFreeCameraMovementSpeed))
                         camera.FreeCamValues.MovementSpeed = capability.configurationService.Configuration.Interface.DefaultFreeCameraMovementSpeed;
                 }
 
@@ -154,14 +154,14 @@ public static class CameraEditor
 
                     ImGui.SameLine();
 
-                    if(ImBrio.FontIconButtonRight("resetMouseSensitivity", FontAwesomeIcon.Undo, 1f, "Reset MouseSensitivity", mouseSpeed != capability.configurationService.Configuration.Interface.DefaultFreeCameraMouseSensitivity))
+                    if(ImBrio.FontIconButtonRight("resetMouseSensitivity", FontAwesomeIcon.Undo, 1f, Loc.T("Reset MouseSensitivity"), mouseSpeed != capability.configurationService.Configuration.Interface.DefaultFreeCameraMouseSensitivity))
                         camera.FreeCamValues.MouseSensitivity = capability.configurationService.Configuration.Interface.DefaultFreeCameraMouseSensitivity;
                 }
 
                 ImGui.Separator();
 
                 var delimit = camera.FreeCamValues.DelimitAngle;
-                if(ImGui.Checkbox("Delimit Camera Angle", ref delimit))
+                if(ImGui.Checkbox(Loc.T("Delimit Camera Angle"), ref delimit))
                     camera.FreeCamValues.DelimitAngle = delimit;
             }
         }
@@ -179,7 +179,7 @@ public static class CameraEditor
                 {
                     var width = -ImGui.CalcTextSize("XXXXXXXXXx").X;
 
-                    if(ImBrio.FontIconButtonRight("reset", FontAwesomeIcon.Undo, 1f, "Reset", camera.IsOverridden))
+                    if(ImBrio.FontIconButtonRight("reset", FontAwesomeIcon.Undo, 1f, Loc.T("Reset"), camera.IsOverridden))
                         camera.ResetCamera();
 
                     //
@@ -187,7 +187,7 @@ public static class CameraEditor
                     //
 
                     {
-                        const string offsetText = "Position";
+                        string offsetText = Loc.T("Position");
 
                         ImBrio.Icon(FontAwesomeIcon.ArrowsToCircle);
 
@@ -202,7 +202,7 @@ public static class CameraEditor
                     }
 
                     {
-                        const string offsetText = "Offset";
+                        string offsetText = Loc.T("Offset");
 
                         ImBrio.Icon(FontAwesomeIcon.ArrowsUpDownLeftRight);
 
@@ -215,13 +215,13 @@ public static class CameraEditor
 
                         ImGui.SameLine();
 
-                        if(ImBrio.FontIconButtonRight("resetPosition", FontAwesomeIcon.Undo, 1f, "Reset Position-Offset", camera.PositionOffset != Vector3.Zero))
+                        if(ImBrio.FontIconButtonRight("resetPosition", FontAwesomeIcon.Undo, 1f, Loc.T("Reset Position-Offset"), camera.PositionOffset != Vector3.Zero))
                             camera.PositionOffset = Vector3.Zero;
                     }
 
                     ImGui.Separator();
 
-                    const string rotationText = "Rotation";
+                    string rotationText = Loc.T("Rotation");
                     float rotation = camera.PivotRotation;
                     ImGui.SetNextItemWidth(width);
                     if(ImBrio.SliderAngle(rotationText, ref rotation, -180, 180, "%.2f"))
@@ -229,10 +229,10 @@ public static class CameraEditor
 
                     ImGui.SameLine();
 
-                    if(ImBrio.FontIconButtonRight("resetRotation", FontAwesomeIcon.Undo, 1f, "Reset", rotation != 0))
+                    if(ImBrio.FontIconButtonRight("resetRotation", FontAwesomeIcon.Undo, 1f, Loc.T("Reset"), rotation != 0))
                         camera.PivotRotation = 0;
 
-                    const string zoomText = "Zoom";
+                    string zoomText = Loc.T("Zoom");
                     float zoom = camera.Zoom;
                     ImGui.SetNextItemWidth(width);
                     if(ImBrio.SliderFloat(zoomText, ref zoom, camera.BrioCamera->Camera.MaxDistance, camera.BrioCamera->Camera.MinDistance, "%.2f", ImGuiSliderFlags.AlwaysClamp))
@@ -240,7 +240,7 @@ public static class CameraEditor
 
                     ImGui.SameLine();
 
-                    if(ImBrio.FontIconButtonRight("resetZoom", FontAwesomeIcon.Undo, 1f, "Reset", zoom != 2.5))
+                    if(ImBrio.FontIconButtonRight("resetZoom", FontAwesomeIcon.Undo, 1f, Loc.T("Reset"), zoom != 2.5))
                         camera.Zoom = 2.5f;
 
                     const string fovText = "FoV";
@@ -251,12 +251,12 @@ public static class CameraEditor
 
                     ImGui.SameLine();
 
-                    if(ImBrio.FontIconButtonRight("resetFoV", FontAwesomeIcon.Undo, 1f, "Reset", fov != 0))
+                    if(ImBrio.FontIconButtonRight("resetFoV", FontAwesomeIcon.Undo, 1f, Loc.T("Reset"), fov != 0))
                         camera.FoV = 0f;
 
                     ImGui.Separator();
 
-                    const string panText = "Pan";
+                    string panText = Loc.T("Pan");
                     Vector2 pan = camera.Pan;
                     ImGui.SetNextItemWidth(width);
                     if(ImGui.DragFloat2(panText, ref pan, 0.001f))
@@ -264,10 +264,10 @@ public static class CameraEditor
 
                     ImGui.SameLine();
 
-                    if(ImBrio.FontIconButtonRight("resetPan", FontAwesomeIcon.Undo, 1f, "Reset", pan != Vector2.Zero))
+                    if(ImBrio.FontIconButtonRight("resetPan", FontAwesomeIcon.Undo, 1f, Loc.T("Reset"), pan != Vector2.Zero))
                         camera.Pan = Vector2.Zero;
 
-                    const string angleText = "Angle";
+                    string angleText = Loc.T("Angle");
                     Vector2 angle = camera.Angle;
                     ImGui.SetNextItemWidth(width);
                     if(ImGui.DragFloat2(angleText, ref angle, 0.001f))
@@ -276,13 +276,13 @@ public static class CameraEditor
                     ImGui.Separator();
 
                     var disable = camera.DisableCollision;
-                    if(ImGui.Checkbox("Disable Collision", ref disable))
+                    if(ImGui.Checkbox(Loc.T("Disable Collision"), ref disable))
                         camera.DisableCollision = disable;
 
                     ImGui.SameLine();
 
                     var delimit = camera.DelimitCamera;
-                    if(ImGui.Checkbox("Delimit Camera", ref delimit))
+                    if(ImGui.Checkbox(Loc.T("Delimit Camera"), ref delimit))
                         camera.DelimitCamera = delimit;
                 }
             }
@@ -297,15 +297,15 @@ public static class CameraEditor
     {
         var cameraValues = _cameraCapability.CameraEntity.VirtualCamera.CutsceneCamValues;
 
-        ImGui.Text("Camera Path ");
+        ImGui.Text(Loc.T("Camera Path "));
 
         ImGui.InputText(string.Empty, ref cameraValues.CameraPath, 0, ImGuiInputTextFlags.ReadOnly);
 
         ImGui.SameLine();
 
-        if(ImGui.Button("Browse"))
+        if(ImGui.Button(Loc.T("Browse")))
         {
-            UIManager.Instance.FileDialogManager.OpenFileDialog("Browse for XAT Camera File", "XAT Camera File {.xcp}",
+            UIManager.Instance.FileDialogManager.OpenFileDialog(Loc.T("Browse for XAT Camera File"), "XAT Camera File {.xcp}",
                 (success, path) =>
                 {
                     if(success)
@@ -333,28 +333,28 @@ public static class CameraEditor
 
         using(ImRaii.Disabled(string.IsNullOrEmpty(cameraValues.CameraPath)))
         {
-            ImGui.Checkbox("Enable FOV", ref _cutsceneManager.CameraSettings.EnableFOV);
+            ImGui.Checkbox(Loc.T("Enable FOV"), ref _cutsceneManager.CameraSettings.EnableFOV);
 
             ImGui.Separator();
 
-            ImGui.Text("Disabling FOV will make for a less accurate Camera, but might");
-            ImGui.Text("provide for an easer way to support more character sizes without");
-            ImGui.Text("changing the Camera's Scale & Offset!");
+            ImGui.Text(Loc.T("Disabling FOV will make for a less accurate Camera, but might"));
+            ImGui.Text(Loc.T("provide for an easer way to support more character sizes without"));
+            ImGui.Text(Loc.T("changing the Camera's Scale & Offset!"));
 
             ImGui.Separator();
 
-            ImGui.InputFloat3("Camera Scale", ref _cutsceneManager.CameraSettings.Scale);
-            ImGui.InputFloat3("Camera Offset", ref _cutsceneManager.CameraSettings.Offset);
+            ImGui.InputFloat3(Loc.T("Camera Scale"), ref _cutsceneManager.CameraSettings.Scale);
+            ImGui.InputFloat3(Loc.T("Camera Offset"), ref _cutsceneManager.CameraSettings.Offset);
 
             ImGui.Separator();
 
-            ImGui.Checkbox("Loop", ref _cutsceneManager.CameraSettings.Loop);
+            ImGui.Checkbox(Loc.T("Loop"), ref _cutsceneManager.CameraSettings.Loop);
 
-            ImGui.Checkbox("Hide Brio On Play  (Press 'Shift + B' to Stop Cutscene)", ref _cutsceneManager.CloseWindowsOnPlay);
+            ImGui.Checkbox(Loc.T("Hide Brio On Play  (Press 'Shift + B' to Stop Cutscene)"), ref _cutsceneManager.CloseWindowsOnPlay);
 
             ImGui.Checkbox("###delay_Start", ref _cutsceneManager.DelayStart);
             if(ImGui.IsItemHovered())
-                ImGui.SetTooltip("Start Delay");
+                ImGui.SetTooltip(Loc.T("Start Delay"));
 
             ImGui.SameLine();
             ImGui.SetNextItemWidth(MaxItemWidth);
@@ -366,17 +366,17 @@ public static class CameraEditor
 
             ImGui.SameLine();
             ImGui.SetCursorPosX(LabelStart);
-            ImGui.Text("Start Delay");
+            ImGui.Text(Loc.T("Start Delay"));
 
             ImGui.Separator();
 
-            ImGui.Checkbox("Start All Actors Animations On Play", ref _cutsceneManager.StartAllActorAnimationsOnPlay);
+            ImGui.Checkbox(Loc.T("Start All Actors Animations On Play"), ref _cutsceneManager.StartAllActorAnimationsOnPlay);
 
             using(ImRaii.Disabled(_cutsceneManager.StartAllActorAnimationsOnPlay == false))
             {
                 ImGui.Checkbox("###animation_delay_Start", ref _cutsceneManager.DelayAnimationStart);
                 if(ImGui.IsItemHovered())
-                    ImGui.SetTooltip("Animation Start Delay");
+                    ImGui.SetTooltip(Loc.T("Animation Start Delay"));
 
                 ImGui.SameLine();
                 ImGui.SetNextItemWidth(MaxItemWidth);
@@ -388,20 +388,20 @@ public static class CameraEditor
 
                 ImGui.SameLine();
                 ImGui.SetCursorPosX(LabelStart);
-                ImGui.Text("Animation Delay");
+                ImGui.Text(Loc.T("Animation Delay"));
             }
 
             ImGui.Separator();
 
-            ImGui.Text("The time-scale for the delay functions are in Milliseconds!");
-            ImGui.Text("1000 Milliseconds = 1 Second");
+            ImGui.Text(Loc.T("The time-scale for the delay functions are in Milliseconds!"));
+            ImGui.Text(Loc.T("1000 Milliseconds = 1 Second"));
 
             ImGui.Separator();
 
             var isrunning = _cutsceneManager.IsRunning;
             using(ImRaii.Disabled(isrunning))
             {
-                if(ImGui.Button("Play"))
+                if(ImGui.Button(Loc.T("Play")))
                 {
                     _cutsceneManager.StartPlayback();
                 }
@@ -411,7 +411,7 @@ public static class CameraEditor
 
             using(ImRaii.Disabled(!isrunning))
             {
-                if(ImGui.Button("Stop"))
+                if(ImGui.Button(Loc.T("Stop")))
                 {
                     _cutsceneManager.StopPlayback();
                 }

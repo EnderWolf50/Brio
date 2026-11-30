@@ -8,10 +8,10 @@ public static partial class ImBrio
     public static bool BorderedGameIcon(string id, CompanionRowUnion union, bool showText = true, ImGuiButtonFlags flags = ImGuiButtonFlags.MouseButtonLeft, Vector2? size = null)
     {
         var (description, icon) = union.Match(
-           companion => ($"{companion.Singular}\n{companion.RowId}\nModel: {companion.Model.RowId}", companion.Icon),
-           mount => ($"{mount.Singular}\n{mount.RowId}\nModel: {mount.ModelChara.RowId}", mount.Icon),
-           ornament => ($"{ornament.Singular}\n{ornament.RowId}\nModel: {ornament.Model}", ornament.Icon),
-           none => ("None", (uint)0)
+           companion => (Loc.F("{0}\n{1}\nModel: {2}", companion.Singular, companion.RowId, companion.Model.RowId), companion.Icon),
+           mount => (Loc.F("{0}\n{1}\nModel: {2}", mount.Singular, mount.RowId, mount.ModelChara.RowId), mount.Icon),
+           ornament => (Loc.F("{0}\n{1}\nModel: {2}", ornament.Singular, ornament.RowId, ornament.Model), ornament.Icon),
+           none => (Loc.T("None"), (uint)0)
        );
 
         bool wasClicked = false;
