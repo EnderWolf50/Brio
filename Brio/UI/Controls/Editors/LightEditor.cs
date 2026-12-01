@@ -60,9 +60,9 @@ public class LightEditor
 
     private static string GetFalloffTypeName(FalloffType falloffType) => falloffType switch
     {
-        FalloffType.Linear => Loc.T("Linear"),
-        FalloffType.Quadratic => Loc.T("Quadratic"),
-        FalloffType.Cubic => Loc.T("Cubic"),
+        FalloffType.Linear => "Linear",
+        FalloffType.Quadratic => "Quadratic",
+        FalloffType.Cubic => "Cubic",
         _ => falloffType.ToString(),
     };
 
@@ -76,11 +76,11 @@ public class LightEditor
 
         // Falloff Mode
         ImBrio.CenterNextElementWithPadding(15);
-        if(ImGui.BeginCombo("###falloffMode"u8, GetFalloffTypeName(light->FalloffType)))
+        if(ImGui.BeginCombo("###falloffMode"u8, Loc.T(GetFalloffTypeName(light->FalloffType))))
         {
             foreach(var value in Enum.GetValues<FalloffType>())
             {
-                if(ImGui.Selectable(GetFalloffTypeName(value), light->FalloffType == value))
+                if(ImGui.Selectable(Loc.Label(GetFalloffTypeName(value)), light->FalloffType == value))
                 {
                     light->FalloffType = value;
                 }

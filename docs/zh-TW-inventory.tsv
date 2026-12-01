@@ -1422,39 +1422,39 @@ eaacc51498	Brio/UI/Controls/Editors/CustomizeEditor.cs	72	preserve	-	reset_custo
 6280528277	Brio/UI/Controls/Editors/CustomizeEditor.cs	72	translate	P1	Reset Customize		重置外貌	
 6edd5ae9c5	Brio/UI/Controls/Editors/CustomizeEditor.cs	190	translate	P1	Model	model=模型#glossary	模型	
 06f4989989	Brio/UI/Controls/Editors/CustomizeEditor.cs	192	internal-id	-				
-e9ce402d89	Brio/UI/Controls/Editors/CustomizeEditor.cs	202	translate	P1	Hyur	Hyur=人族#Race:1:0	人族	
-1a47b186f0	Brio/UI/Controls/Editors/CustomizeEditor.cs	203	translate	P1	Elezen	Elezen=精靈族#Race:2:0	精靈族	
-5816473dbd	Brio/UI/Controls/Editors/CustomizeEditor.cs	204	translate	P1	Lalafell	Lalafell=拉拉菲爾族#Race:3:0	拉拉菲爾族	
-9ee1f4e05d	Brio/UI/Controls/Editors/CustomizeEditor.cs	205	translate	P1	Miqo'te	Miqo'te=貓魅族#Race:4:0	貓魅族	
-db7fda0365	Brio/UI/Controls/Editors/CustomizeEditor.cs	206	translate	P1	Roegadyn	Roegadyn=魯加族#Race:5:0	魯加族	
-ac4776f615	Brio/UI/Controls/Editors/CustomizeEditor.cs	207	translate	P1	Au Ra	Au Ra=敖龍族#Race:6:0	敖龍族	
-f533a57495	Brio/UI/Controls/Editors/CustomizeEditor.cs	208	translate	P1	Hrothgar	Hrothgar=硌獅族#Race:7:0	硌獅族	
-389eab78db	Brio/UI/Controls/Editors/CustomizeEditor.cs	209	translate	P1	Viera	Viera=維艾拉族#Race:8:0	維艾拉族	
-246b19d59c	Brio/UI/Controls/Editors/CustomizeEditor.cs	210	translate	P1	Unknown		未知	
-3a83d79c60	Brio/UI/Controls/Editors/CustomizeEditor.cs	215	translate	P1	Midlander	Midlander=中原之民#Tribe:1:0	中原之民	
-4bcb6b52c2	Brio/UI/Controls/Editors/CustomizeEditor.cs	216	translate	P1	Highlander	Highlander=高地之民#Tribe:2:0	高地之民	
-4bfcfebb49	Brio/UI/Controls/Editors/CustomizeEditor.cs	217	translate	P1	Wildwood	Wildwood=森林之民#Tribe:3:0	森林之民	
-6d301be5e4	Brio/UI/Controls/Editors/CustomizeEditor.cs	218	translate	P1	Duskwight	Duskwight=黑影之民#Tribe:4:0	黑影之民	
-7427eff518	Brio/UI/Controls/Editors/CustomizeEditor.cs	219	translate	P1	Plainsfolk	Plainsfolk=平原之民#Tribe:5:0	平原之民	
-05f82a9a99	Brio/UI/Controls/Editors/CustomizeEditor.cs	220	translate	P1	Dunesfolk	Dunesfolk=沙漠之民#Tribe:6:0	沙漠之民	
-632d20c35b	Brio/UI/Controls/Editors/CustomizeEditor.cs	221	translate	P1	Seeker of the Sun	Seeker of the Sun=逐日之民#Tribe:7:0	逐日之民	
-d8a9461749	Brio/UI/Controls/Editors/CustomizeEditor.cs	222	translate	P1	Keeper of the Moon	Keeper of the Moon=護月之民#Tribe:8:0	護月之民	
-3cb67f7980	Brio/UI/Controls/Editors/CustomizeEditor.cs	223	translate	P1	Sea Wolf	Sea Wolf=北洋之民#Tribe:9:0	北洋之民	
-3ffae29cfd	Brio/UI/Controls/Editors/CustomizeEditor.cs	224	translate	P1	Hellsguard	Hellsguard=紅焰之民#Tribe:10:0	紅焰之民	
-2241ffedb6	Brio/UI/Controls/Editors/CustomizeEditor.cs	225	translate	P1	Raen	Raen=晨曦之民#Tribe:11:0	晨曦之民	
-b3bfe12474	Brio/UI/Controls/Editors/CustomizeEditor.cs	226	translate	P1	Xaela	Xaela=暮暉之民#Tribe:12:0	暮暉之民	
-7b19928fe4	Brio/UI/Controls/Editors/CustomizeEditor.cs	227	translate	P1	Helions	Helions=掠日之民#Tribe:13:0	掠日之民	
-e72d9724dc	Brio/UI/Controls/Editors/CustomizeEditor.cs	228	translate	P1	The Lost	The Lost=迷蹤之民#Tribe:14:0	迷蹤之民	
-3195438263	Brio/UI/Controls/Editors/CustomizeEditor.cs	229	translate	P1	Rava	Rava=密林之民#Tribe:15:0	密林之民	
-ec0ecf5954	Brio/UI/Controls/Editors/CustomizeEditor.cs	230	translate	P1	Veena	Veena=山林之民#Tribe:16:0	山林之民	
-7f733aa090	Brio/UI/Controls/Editors/CustomizeEditor.cs	231	translate	P1	Unknown		未知	
-3cf8332009	Brio/UI/Controls/Editors/CustomizeEditor.cs	236	translate	P1	Masculine		男性	
-237052c182	Brio/UI/Controls/Editors/CustomizeEditor.cs	237	translate	P1	Feminine		女性	
-93fc471e81	Brio/UI/Controls/Editors/CustomizeEditor.cs	238	translate	P1	Unknown		未知	
-fd5e70093e	Brio/UI/Controls/Editors/CustomizeEditor.cs	243	translate	P1	Normal		一般	
-48a53c1b03	Brio/UI/Controls/Editors/CustomizeEditor.cs	244	translate	P1	Old		年長	
-7dc809408c	Brio/UI/Controls/Editors/CustomizeEditor.cs	245	translate	P1	Young		幼年	
-7abe4d9778	Brio/UI/Controls/Editors/CustomizeEditor.cs	246	translate	P1	Unknown		未知	
+e9ce402d89	Brio/UI/Controls/Editors/CustomizeEditor.cs	202	translate	P1	Hyur	Hyur=人族#Race:1:0	人族	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
+1a47b186f0	Brio/UI/Controls/Editors/CustomizeEditor.cs	203	translate	P1	Elezen	Elezen=精靈族#Race:2:0	精靈族	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
+ed3a3a797a	Brio/UI/Controls/Editors/CustomizeEditor.cs	204	translate	P1	Lalafel		拉拉菲爾族	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
+4a28a8aa21	Brio/UI/Controls/Editors/CustomizeEditor.cs	205	translate	P1	Miqote		貓魅族	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
+db7fda0365	Brio/UI/Controls/Editors/CustomizeEditor.cs	206	translate	P1	Roegadyn	Roegadyn=魯加族#Race:5:0	魯加族	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
+e09773c5d9	Brio/UI/Controls/Editors/CustomizeEditor.cs	207	translate	P1	AuRa		敖龍族	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
+f533a57495	Brio/UI/Controls/Editors/CustomizeEditor.cs	208	translate	P1	Hrothgar	Hrothgar=硌獅族#Race:7:0	硌獅族	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
+389eab78db	Brio/UI/Controls/Editors/CustomizeEditor.cs	209	translate	P1	Viera	Viera=維艾拉族#Race:8:0	維艾拉族	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
+246b19d59c	Brio/UI/Controls/Editors/CustomizeEditor.cs	210	translate	P1	Unknown		未知	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
+3a83d79c60	Brio/UI/Controls/Editors/CustomizeEditor.cs	215	translate	P1	Midlander	Midlander=中原之民#Tribe:1:0	中原之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+4bcb6b52c2	Brio/UI/Controls/Editors/CustomizeEditor.cs	216	translate	P1	Highlander	Highlander=高地之民#Tribe:2:0	高地之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+4bfcfebb49	Brio/UI/Controls/Editors/CustomizeEditor.cs	217	translate	P1	Wildwood	Wildwood=森林之民#Tribe:3:0	森林之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+6d301be5e4	Brio/UI/Controls/Editors/CustomizeEditor.cs	218	translate	P1	Duskwight	Duskwight=黑影之民#Tribe:4:0	黑影之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+7427eff518	Brio/UI/Controls/Editors/CustomizeEditor.cs	219	translate	P1	Plainsfolk	Plainsfolk=平原之民#Tribe:5:0	平原之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+05f82a9a99	Brio/UI/Controls/Editors/CustomizeEditor.cs	220	translate	P1	Dunesfolk	Dunesfolk=沙漠之民#Tribe:6:0	沙漠之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+d01fbacefb	Brio/UI/Controls/Editors/CustomizeEditor.cs	221	translate	P1	SeekerOfTheSun		逐日之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+dbbd6e6a32	Brio/UI/Controls/Editors/CustomizeEditor.cs	222	translate	P1	KeeperOfTheMoon		護月之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+1b003e4477	Brio/UI/Controls/Editors/CustomizeEditor.cs	223	translate	P1	SeaWolf		北洋之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+3ffae29cfd	Brio/UI/Controls/Editors/CustomizeEditor.cs	224	translate	P1	Hellsguard	Hellsguard=紅焰之民#Tribe:10:0	紅焰之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+2241ffedb6	Brio/UI/Controls/Editors/CustomizeEditor.cs	225	translate	P1	Raen	Raen=晨曦之民#Tribe:11:0	晨曦之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+b3bfe12474	Brio/UI/Controls/Editors/CustomizeEditor.cs	226	translate	P1	Xaela	Xaela=暮暉之民#Tribe:12:0	暮暉之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+7b19928fe4	Brio/UI/Controls/Editors/CustomizeEditor.cs	227	translate	P1	Helions	Helions=掠日之民#Tribe:13:0	掠日之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+4d8893257b	Brio/UI/Controls/Editors/CustomizeEditor.cs	228	translate	P1	TheLost		迷蹤之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+3195438263	Brio/UI/Controls/Editors/CustomizeEditor.cs	229	translate	P1	Rava	Rava=密林之民#Tribe:15:0	密林之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+ec0ecf5954	Brio/UI/Controls/Editors/CustomizeEditor.cs	230	translate	P1	Veena	Veena=山林之民#Tribe:16:0	山林之民	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:276
+7f733aa090	Brio/UI/Controls/Editors/CustomizeEditor.cs	231	translate	P1	Unknown		未知	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
+3cf8332009	Brio/UI/Controls/Editors/CustomizeEditor.cs	236	translate	P1	Masculine		男性	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:295
+237052c182	Brio/UI/Controls/Editors/CustomizeEditor.cs	237	translate	P1	Feminine		女性	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:295
+93fc471e81	Brio/UI/Controls/Editors/CustomizeEditor.cs	238	translate	P1	Unknown		未知	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
+fd5e70093e	Brio/UI/Controls/Editors/CustomizeEditor.cs	243	translate	P1	Normal		一般	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:316
+48a53c1b03	Brio/UI/Controls/Editors/CustomizeEditor.cs	244	translate	P1	Old		年長	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:316
+7dc809408c	Brio/UI/Controls/Editors/CustomizeEditor.cs	245	translate	P1	Young		幼年	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:316
+7abe4d9778	Brio/UI/Controls/Editors/CustomizeEditor.cs	246	translate	P1	Unknown		未知	wrapped at use: Brio/UI/Controls/Editors/CustomizeEditor.cs:256
 db35102d0b	Brio/UI/Controls/Editors/CustomizeEditor.cs	253	translate	P1	Race	!Race=出賽#Addon:9133:0	種族	
 bc8a1640da	Brio/UI/Controls/Editors/CustomizeEditor.cs	258	internal-id	-				
 c0d2858f90	Brio/UI/Controls/Editors/CustomizeEditor.cs	278	internal-id	-				
@@ -1664,9 +1664,9 @@ fe8f614c4e	Brio/UI/Controls/Editors/LightEditor.cs	25	translate	P1	Spawn Spot Li
 02e47c5905	Brio/UI/Controls/Editors/LightEditor.cs	54	internal-id	-				
 395adbfc14	Brio/UI/Controls/Editors/LightEditor.cs	56	translate	P1	Shadow Plane Far:		陰影遠平面：	
 13301c4c7b	Brio/UI/Controls/Editors/LightEditor.cs	58	internal-id	-				
-222034f816	Brio/UI/Controls/Editors/LightEditor.cs	63	translate	P1	Linear		線性	
-60aed9e2f0	Brio/UI/Controls/Editors/LightEditor.cs	64	translate	P1	Quadratic		二次方	
-c405a495c8	Brio/UI/Controls/Editors/LightEditor.cs	65	translate	P1	Cubic		三次方	
+222034f816	Brio/UI/Controls/Editors/LightEditor.cs	63	translate	P1	Linear		線性	wrapped at use: Brio/UI/Controls/Editors/LightEditor.cs:79
+60aed9e2f0	Brio/UI/Controls/Editors/LightEditor.cs	64	translate	P1	Quadratic		二次方	wrapped at use: Brio/UI/Controls/Editors/LightEditor.cs:79
+c405a495c8	Brio/UI/Controls/Editors/LightEditor.cs	65	translate	P1	Cubic		三次方	wrapped at use: Brio/UI/Controls/Editors/LightEditor.cs:79
 f5c14efb72	Brio/UI/Controls/Editors/LightEditor.cs	75	translate	P1	Falloff Mode / Power & Light Range		衰減模式／強度與光源範圍	
 437311d8cb	Brio/UI/Controls/Editors/LightEditor.cs	79	internal-id	-				
 2790a916d2	Brio/UI/Controls/Editors/LightEditor.cs	90	translate	P1	Light Falloff Type		光源衰減類型	
@@ -2563,12 +2563,12 @@ dc9a9a40e0	Brio/UI/Windows/SettingsWindow.cs	93	translate	P1	Auto-Save		自動�
 6be1468632	Brio/UI/Windows/SettingsWindow.cs	152	translate	P1	Use the Character Filename as the Actor Name	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	使用角色檔名作為角色名稱	
 4b1a191e0c	Brio/UI/Windows/SettingsWindow.cs	161	translate	P1	Display		顯示	
 689ea0c68c	Brio/UI/Windows/SettingsWindow.cs	166	translate	P1	Transform Slider Speed		變換滑桿速度	
-785ad576e9	Brio/UI/Windows/SettingsWindow.cs	174	translate	P1	Manual		手動	
-7c78959f74	Brio/UI/Windows/SettingsWindow.cs	175	translate	P1	On GPose Enter		進入 GPose 時	
-ca358a5037	Brio/UI/Windows/SettingsWindow.cs	176	translate	P1	On Plugin Startup	plugin=插件#glossary	啟動插件時	
-7a790bfbab	Brio/UI/Windows/SettingsWindow.cs	182	translate	P1	Disabled		停用	
-4ed54ab22f	Brio/UI/Windows/SettingsWindow.cs	183	translate	P1	In GPose		在 GPose 中	
-f415b96417	Brio/UI/Windows/SettingsWindow.cs	184	translate	P1	Always		一律	
+785ad576e9	Brio/UI/Windows/SettingsWindow.cs	174	translate	P1	Manual		手動	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:193
+2d54770374	Brio/UI/Windows/SettingsWindow.cs	175	translate	P1	OnGPoseEnter		進入 GPose 時	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:193
+96e2b13e91	Brio/UI/Windows/SettingsWindow.cs	176	translate	P1	OnPluginStartup		啟動插件時	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:193
+7a790bfbab	Brio/UI/Windows/SettingsWindow.cs	182	translate	P1	Disabled		停用	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:414
+04feb6c735	Brio/UI/Windows/SettingsWindow.cs	183	translate	P1	InGPose		在 GPose 中	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:414
+f415b96417	Brio/UI/Windows/SettingsWindow.cs	184	translate	P1	Always		一律	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:414
 f5de538164	Brio/UI/Windows/SettingsWindow.cs	191	translate	P1	Open Brio		開啟 Brio	
 35dfeb8b07	Brio/UI/Windows/SettingsWindow.cs	212	translate	P1	Show in GPose		在集體動作中顯示	
 f2ccb73bc1	Brio/UI/Windows/SettingsWindow.cs	219	translate	P1	Show in Cutscenes		在過場動畫中顯示	
@@ -2934,7 +2934,7 @@ a53cf0be9f	Brio/UI/Windows/UpdateWindow.cs	148	translate	P1	More Links		更多�
 dfe58c26eb	Brio/UI/Windows/UpdateWindow.cs	149	preserve	-	https://etheirystools.carrd.co			
 5fc1376597	Brio/UI/Windows/UpdateWindow.cs	155	preserve	-	  -  {0}			
 5a6562b8eb	Brio/UI/Windows/UpdateWindow.cs	159	preserve	-	brio_changelog_selector			
-0c23df3425	Brio/UI/Windows/UpdateWindow.cs	159	translate	P1	 Changelog 		 更新記錄 	
+0c23df3425	Brio/UI/Windows/UpdateWindow.cs	159	translate	P1	 Changelog 		 更新紀錄 	
 341c78a347	Brio/UI/Windows/UpdateWindow.cs	159	translate	P1	Supporters & Contributors		贊助者與貢獻者	
 613240eb06	Brio/UI/Windows/UpdateWindow.cs	164	internal-id	-				
 2ea19aa10a	Brio/UI/Windows/UpdateWindow.cs	191	translate	P1	Maintained & Developed by: Minmoose. Originally Developed by: Asgard. Happy Posing!		維護與開發：Minmoose。原始開發：Asgard。祝你擺姿勢愉快！	
