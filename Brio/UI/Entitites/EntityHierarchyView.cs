@@ -196,7 +196,7 @@ public class EntityHierarchyView(EntityManager entityManager, GPoseService gPose
         }
 
         ImGui.SameLine();
-        ImGui.Text(entity.FriendlyName);
+        ImGui.Text(entity.DisplayName);
 
         ImGui.SetCursorPos(nodeStartPos);
     }

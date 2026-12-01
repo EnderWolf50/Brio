@@ -139,7 +139,7 @@ public static class LibrarySourcesEditor
 
                 selectedItem = new FileSourceConfig
                 {
-                    Name = Loc.T("New Source")
+                    Name = "New Source"
                 };
 
                 ImGui.OpenPopup("###settings_edit_source");

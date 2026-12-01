@@ -106,9 +106,9 @@ f015b1abf2	Brio/Core/WelcomeService.cs	37	log	-	Library sources need to be re-es
 00df0b0528	Brio/Entities/Actor/ActorContainerEntity.cs	41	internal-id	-	###{0}_actors_contextButton			
 e8974241ad	Brio/Entities/Actor/ActorContainerEntity.cs	43	internal-id	-	ActorEditorDrawSpawnMenuPopup			
 69373ea5ba	Brio/Entities/Actor/ActorEntity.cs	25	preserve	-				
-d4dcc34226	Brio/Entities/Actor/ActorEntity.cs	76	translate	P1	Show {0}		顯示 {0}	
-a07fb19d18	Brio/Entities/Actor/ActorEntity.cs	76	translate	P1	Hide {0}		隱藏 {0}	
-e435f3bf3d	Brio/Entities/Actor/ActorEntity.cs	77	internal-id	-	###{0}_hideActor			
+d4dcc34226	Brio/Entities/Actor/ActorEntity.cs	78	translate	P1	Show {0}		顯示 {0}	
+a07fb19d18	Brio/Entities/Actor/ActorEntity.cs	78	translate	P1	Hide {0}		隱藏 {0}	
+e435f3bf3d	Brio/Entities/Actor/ActorEntity.cs	79	internal-id	-	###{0}_hideActor			
 55233fb474	Brio/Entities/Camera/CameraContainerEntity.cs	16	internal-id	-	cameras			
 93da50e314	Brio/Entities/Camera/CameraContainerEntity.cs	21	translate	P1	Cameras		鏡頭	
 317396bc9c	Brio/Entities/Camera/CameraContainerEntity.cs	33	translate	P1	New Camera	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	新鏡頭	
@@ -124,8 +124,8 @@ e9580e5140	Brio/Entities/Camera/CameraEntity.cs	105	internal-id	-	###{0}_camera_
 91d780ac51	Brio/Entities/Camera/CameraEntity.cs	113	translate	P1	Set as Active Camera	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	設為使用中的鏡頭	
 81571107d4	Brio/Entities/Camera/CameraEntity.cs	117	internal-id	-	###{0}_camera_contextButton			
 63f7d7a3be	Brio/Entities/Core/Entity.cs	23	preserve	-				
-8d4e337f6c	Brio/Entities/Core/Entity.cs	165	log	-	Entity {0} does not have capability {1}			
-dcd55096e5	Brio/Entities/Core/Entity.cs	230	preserve	-	{0}			
+8d4e337f6c	Brio/Entities/Core/Entity.cs	168	log	-	Entity {0} does not have capability {1}			
+dcd55096e5	Brio/Entities/Core/Entity.cs	233	preserve	-	{0}			
 1998373ee7	Brio/Entities/Core/EntityId.cs	11	internal-id	-	actor_{0}			
 2ecf24fa0d	Brio/Entities/Core/EntityId.cs	14	internal-id	-	camera_{0}			
 7944da3faa	Brio/Entities/Core/EntityId.cs	17	internal-id	-	light_{0}			
@@ -578,11 +578,13 @@ a89c6238ba	Brio/Game/Actor/Appearance/AppearanceExtensions.cs	147	preserve	-	Ima
 8862dcf936	Brio/Game/Actor/Appearance/AppearanceExtensions.cs	158	preserve	-	Images.UnknownIcon.png			
 d4f2ab2d57	Brio/Game/Actor/Extensions/CharacterExtensions.cs	92	log	-	Invalid weapon slot			
 1646411617	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	28	preserve	-	{0} ({1})			
-5d683605d4	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	36	translate	P1	Ornament ({0})		時尚配件（{0}）	
-40f100780c	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	38	translate	P1	Mount ({0})	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0	坐騎（{0}）	
+5d683605d4	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	36	translate	P1	Ornament ({0})		時尚配件（{0}）	breakage item 19: the friendly name stays English (scene files, autosave file names); wrapped at use: Brio/Game/Actor/Extensions/GameObjectExtensions.cs:51 (GetFriendlyDisplayName, drawn through Entity.DisplayName)
+40f100780c	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	38	translate	P1	Mount ({0})	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0	坐騎（{0}）	breakage item 19: the friendly name stays English (scene files, autosave file names); wrapped at use: Brio/Game/Actor/Extensions/GameObjectExtensions.cs:53 (GetFriendlyDisplayName, drawn through Entity.DisplayName)
 4f986c0d08	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	40	preserve	-	{0} ({1})			
-2b6b5da7e3	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	47	preserve	-	{0} ({1})			
-9ff28dea07	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	49	preserve	-	{0} ({1})			
+24bc34fb69	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	51	translate	P1	Ornament ({0})		時尚配件（{0}）	
+beaa23bab7	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	53	translate	P1	Mount ({0})	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0	坐騎（{0}）	
+2b6b5da7e3	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	62	preserve	-	{0} ({1})			
+9ff28dea07	Brio/Game/Actor/Extensions/GameObjectExtensions.cs	64	preserve	-	{0} ({1})			
 6f5d45241e	Brio/Game/Camera/BrioCamera.cs	53	log	-	Distance is zero. Camera might be borked. Defaulting to 2.5f.			
 4b9854bf69	Brio/Game/Camera/BrioCamera.cs	90	log	-	rotY: {0}			
 c314b6329a	Brio/Game/Camera/BrioCamera.cs	95	log	-	rotY returned 0, applying offset as rotation.Y			
@@ -931,17 +933,19 @@ e4e16c6e4c	Brio/Library/Sources/FileSource.cs	61	translate	P1	Brio Characters	Ch
 fd2aee1295	Brio/Library/Sources/FileSource.cs	62	translate	P1	Anamnesis Poses		Anamnesis 姿勢	default library source name shown in place of the saved English name
 ae2c5ead00	Brio/Library/Sources/FileSource.cs	63	parser	-	Anamnesis Characters			switch pattern matching the saved default source name; display goes through Loc.T on the same line
 f0fb94474a	Brio/Library/Sources/FileSource.cs	63	translate	P1	Anamnesis Characters	Characters=角色#Addon:9874:0	Anamnesis 角色	default library source name shown in place of the saved English name
-7f74e2d0d0	Brio/Library/Sources/FileSource.cs	66	preserve	-	Images.ProviderIcon_Directory.png			
-39ba5c31ae	Brio/Library/Sources/FileSource.cs	73	preserve	-	File			
-c7c6e73fd7	Brio/Library/Sources/FileSource.cs	98	preserve	-	*.*			
-494b4c2a12	Brio/Library/Sources/FileSource.cs	133	preserve	-	...			
-259bf225f9	Brio/Library/Sources/FileSource.cs	136	preserve	-	Images.FileIcon_Directory.png			
-b605284e33	Brio/Library/Sources/FileSource.cs	155	preserve	-	explorer.exe			
-9be424664b	Brio/Library/Sources/FileSource.cs	159	translate	P1	Open folder	folder=資料夾#glossary	開啟資料夾	
-50f12ccb1f	Brio/Library/Sources/FileSource.cs	188	preserve	-	...			
-4e3a87d187	Brio/Library/Sources/FileSource.cs	247	preserve	-	Images.FileIcon_Unknown.png			
-b468cb8a74	Brio/Library/Sources/FileSource.cs	313	preserve	-	explorer.exe			
-6963dc6e13	Brio/Library/Sources/FileSource.cs	317	translate	P1	Open containing folder	folder=資料夾#glossary	開啟所在資料夾	
+782d46ab11	Brio/Library/Sources/FileSource.cs	64	parser	-	New Source			
+9a141b21e1	Brio/Library/Sources/FileSource.cs	64	translate	P1	New Source		新來源	
+7f74e2d0d0	Brio/Library/Sources/FileSource.cs	67	preserve	-	Images.ProviderIcon_Directory.png			
+39ba5c31ae	Brio/Library/Sources/FileSource.cs	74	preserve	-	File			
+c7c6e73fd7	Brio/Library/Sources/FileSource.cs	99	preserve	-	*.*			
+494b4c2a12	Brio/Library/Sources/FileSource.cs	134	preserve	-	...			
+259bf225f9	Brio/Library/Sources/FileSource.cs	137	preserve	-	Images.FileIcon_Directory.png			
+b605284e33	Brio/Library/Sources/FileSource.cs	156	preserve	-	explorer.exe			
+9be424664b	Brio/Library/Sources/FileSource.cs	160	translate	P1	Open folder	folder=資料夾#glossary	開啟資料夾	
+50f12ccb1f	Brio/Library/Sources/FileSource.cs	189	preserve	-	...			
+4e3a87d187	Brio/Library/Sources/FileSource.cs	248	preserve	-	Images.FileIcon_Unknown.png			
+b468cb8a74	Brio/Library/Sources/FileSource.cs	314	preserve	-	explorer.exe			
+6963dc6e13	Brio/Library/Sources/FileSource.cs	318	translate	P1	Open containing folder	folder=資料夾#glossary	開啟所在資料夾	
 8203d20bd3	Brio/Library/Sources/GameDataAppearanceEntry.cs	37	translate	P1	Human		人類	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21
 8372bc52fa	Brio/Library/Sources/GameDataAppearanceEntry.cs	49	translate	P1	Inhuman		非人類	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21
 2b417e64ad	Brio/Library/Sources/GameDataAppearanceEntry.cs	55	preserve	-	Square Enix			
@@ -1646,7 +1650,7 @@ a1d790013e	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	85	translate	P1	Remo
 2f555c44dc	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	106	translate	P1	Toggle the selected source on or off		開啟或關閉選取的來源	
 b1c5ffda1d	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	119	internal-id	-				
 a2615368fb	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	123	translate	P1	Edit the selected source		編輯選取的來源	
-0392ec3a41	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	142	translate	P1	New Source		新來源	
+0392ec3a41	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	142	translate	P1	New Source		新來源	breakage item 18: the default source name is saved in English; wrapped at use: Brio/Library/Sources/FileSource.cs:64 (FileSource.DisplayName)
 9f62857716	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	145	internal-id	-				
 7a83dd1884	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	149	translate	P1	Add a new source		新增來源	
 ae527ff79b	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	162	internal-id	-				

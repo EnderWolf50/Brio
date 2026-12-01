@@ -61,6 +61,7 @@ public class FileSource : SourceBase
         "Brio Characters" => Loc.T("Brio Characters"),
         "Anamnesis Poses" => Loc.T("Anamnesis Poses"),
         "Anamnesis Characters" => Loc.T("Anamnesis Characters"),
+        "New Source" => Loc.T("New Source"),
         _ => name,
     };
     public override IDalamudTextureWrap? Icon => ResourceProvider.Instance.GetResourceImage("Images.ProviderIcon_Directory.png");

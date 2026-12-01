@@ -27,7 +27,7 @@ public partial class ImBrio
         }
         else
         {
-            if(ImGui.Button(Loc.F("Apply To {0}", selectedActor.FriendlyName)))
+            if(ImGui.Button(Loc.F("Apply To {0}", selectedActor.DisplayName)))
             {
                 callback?.Invoke(selectedActor);
             }

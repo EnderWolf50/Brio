@@ -54,7 +54,7 @@ public class RenameActorModal
             {
                 if(currentActorEntity is not null && currentActorEntity.IsAttached == true)
                 {
-                    ImGui.Text(Loc.F("Renaming:  [ {0} ]", currentActorEntity.FriendlyName));
+                    ImGui.Text(Loc.F("Renaming:  [ {0} ]", currentActorEntity.DisplayName));
 
                     ImGui.InputText(Loc.T("Actor Name###brio_renamemodal_popup_name"), ref currentActorName, 20);
 

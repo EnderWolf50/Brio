@@ -33,11 +33,26 @@ public static class GameObjectExtensions
         switch(go.ObjectKind)
         {
             case ObjectKind.Ornament:
+                return $"Ornament ({go.ObjectIndex})";
+            case ObjectKind.MountType:
+                return $"Mount ({go.ObjectIndex})";
+            default:
+                return $"{go.Name} ({go.ObjectIndex})";
+        }
+    }
+
+    // The friendly name stays English, since scene files and autosave file names carry it; this is the
+    // same name translated, for where it is drawn.
+    public static string GetFriendlyDisplayName(this IGameObject go)
+    {
+        switch(go.ObjectKind)
+        {
+            case ObjectKind.Ornament:
                 return Loc.F("Ornament ({0})", go.ObjectIndex);
             case ObjectKind.MountType:
                 return Loc.F("Mount ({0})", go.ObjectIndex);
             default:
-                return $"{go.Name} ({go.ObjectIndex})";
+                return go.GetFriendlyName();
         }
     }
 

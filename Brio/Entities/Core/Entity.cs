@@ -38,6 +38,9 @@ public abstract class Entity : IDisposable
         }
     }
 
+    // FriendlyName as drawn; an entity whose name is saved in English translates it here.
+    public virtual string DisplayName => FriendlyName;
+
 
     public virtual FontAwesomeIcon Icon => FontAwesomeIcon.Question;
     public virtual bool IsVisible => true;
