@@ -1,4 +1,5 @@
 ﻿using Brio.Config;
+using Brio.Library.Sources;
 using Brio.UI.Controls.Stateless;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
@@ -285,7 +286,7 @@ public static class LibrarySourcesEditor
 
         ImBrio.FontIcon(sourceConfig.Enabled ? FontAwesomeIcon.Check : FontAwesomeIcon.Times);
         ImGui.SameLine();
-        ImGui.Text(sourceConfig.Name is null ? Loc.T("Unnamed Source") : Loc.T(sourceConfig.Name));
+        ImGui.Text(sourceConfig.Name is null ? Loc.T("Unnamed Source") : FileSource.DisplayName(sourceConfig.Name));
 
         if(sourceConfig is FileSourceConfig fileSource)
         {

@@ -49,13 +49,13 @@ defed68c6f	Brio/Capabilities/Posing/PosingCapability.cs	175	translate	P0	Invalid
 1fd39b4b81	Brio/Config/ConfigurationService.cs	57	preserve	-	(Unknown Version)			
 1f858baf69	Brio/Config/ConfigurationService.cs	60	preserve	-	(Debug)			
 40e9b46f56	Brio/Config/ConfigurationService.cs	60	preserve	-	v{0}			
-cc9eb4ef06	Brio/Config/LibraryConfiguration.cs	22	translate	P1	Brio Poses		Brio 姿勢	kept decision 562; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs:56, Brio/UI/Controls/Editors/LibrarySourcesEditor.cs:288
+cc9eb4ef06	Brio/Config/LibraryConfiguration.cs	22	translate	P1	Brio Poses		Brio 姿勢	kept decision 562; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs DisplayName
 a1cb16e829	Brio/Config/LibraryConfiguration.cs	22	preserve	-	/Brio/Poses/			
-e6ccf0366b	Brio/Config/LibraryConfiguration.cs	23	translate	P1	Brio Characters	Characters=角色#Addon:9874:0	Brio 角色	kept decision 561; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs:56, Brio/UI/Controls/Editors/LibrarySourcesEditor.cs:288
+e6ccf0366b	Brio/Config/LibraryConfiguration.cs	23	translate	P1	Brio Characters	Characters=角色#Addon:9874:0	Brio 角色	kept decision 561; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs DisplayName
 27dc3ba421	Brio/Config/LibraryConfiguration.cs	23	preserve	-	/Brio/Characters/			
-2cb3cd648d	Brio/Config/LibraryConfiguration.cs	24	translate	P1	Anamnesis Poses		Anamnesis 姿勢	kept decision 559; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs:56, Brio/UI/Controls/Editors/LibrarySourcesEditor.cs:288
+2cb3cd648d	Brio/Config/LibraryConfiguration.cs	24	translate	P1	Anamnesis Poses		Anamnesis 姿勢	kept decision 559; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs DisplayName
 660fae69e0	Brio/Config/LibraryConfiguration.cs	24	preserve	-	/Anamnesis/Poses/			
-e0fd6f72e5	Brio/Config/LibraryConfiguration.cs	25	translate	P1	Anamnesis Characters	Characters=角色#Addon:9874:0	Anamnesis 角色	kept decision 558; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs:56, Brio/UI/Controls/Editors/LibrarySourcesEditor.cs:288
+e0fd6f72e5	Brio/Config/LibraryConfiguration.cs	25	translate	P1	Anamnesis Characters	Characters=角色#Addon:9874:0	Anamnesis 角色	kept decision 558; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs DisplayName
 5ec0601063	Brio/Config/LibraryConfiguration.cs	25	preserve	-	/Anamnesis/Characters/			
 e83ba2f6fd	Brio/Core/ComponentSet.cs	82	log	-	(ComponentSet::ReplaceItem) [{0}] Address is out of range.			
 190d26ebc2	Brio/Core/ComponentSet.cs	90	log	-	(ComponentSet::Remove) [{0}] Address is out of range.			
@@ -923,17 +923,25 @@ ad160d2a36	Brio/Library/LibraryManager.cs	141	preserve	-	,
 9355cbdde4	Brio/Library/SearchUtility.cs	24	parser	-	[^\\w\\d\\s]			
 03a9f91701	Brio/Library/SearchUtility.cs	32	parser	-	the			
 21d7b6d4fe	Brio/Library/SearchUtility.cs	36	parser	-	[^\\w\\d\\s]			
-7f74e2d0d0	Brio/Library/Sources/FileSource.cs	57	preserve	-	Images.ProviderIcon_Directory.png			
-39ba5c31ae	Brio/Library/Sources/FileSource.cs	64	preserve	-	File			
-c7c6e73fd7	Brio/Library/Sources/FileSource.cs	89	preserve	-	*.*			
-494b4c2a12	Brio/Library/Sources/FileSource.cs	124	preserve	-	...			
-259bf225f9	Brio/Library/Sources/FileSource.cs	127	preserve	-	Images.FileIcon_Directory.png			
-b605284e33	Brio/Library/Sources/FileSource.cs	146	preserve	-	explorer.exe			
-9be424664b	Brio/Library/Sources/FileSource.cs	150	translate	P1	Open folder	folder=資料夾#glossary	開啟資料夾	
-50f12ccb1f	Brio/Library/Sources/FileSource.cs	179	preserve	-	...			
-4e3a87d187	Brio/Library/Sources/FileSource.cs	238	preserve	-	Images.FileIcon_Unknown.png			
-b468cb8a74	Brio/Library/Sources/FileSource.cs	304	preserve	-	explorer.exe			
-6963dc6e13	Brio/Library/Sources/FileSource.cs	308	translate	P1	Open containing folder	folder=資料夾#glossary	開啟所在資料夾	
+8e617229b7	Brio/Library/Sources/FileSource.cs	60	parser	-	Brio Poses			switch pattern matching the saved default source name; display goes through Loc.T on the same line
+8a6b07c955	Brio/Library/Sources/FileSource.cs	60	translate	P1	Brio Poses		Brio 姿勢	default library source name shown in place of the saved English name
+319ef47369	Brio/Library/Sources/FileSource.cs	61	parser	-	Brio Characters			switch pattern matching the saved default source name; display goes through Loc.T on the same line
+e4e16c6e4c	Brio/Library/Sources/FileSource.cs	61	translate	P1	Brio Characters	Characters=角色#Addon:9874:0	Brio 角色	default library source name shown in place of the saved English name
+46c7adf8ae	Brio/Library/Sources/FileSource.cs	62	parser	-	Anamnesis Poses			switch pattern matching the saved default source name; display goes through Loc.T on the same line
+fd2aee1295	Brio/Library/Sources/FileSource.cs	62	translate	P1	Anamnesis Poses		Anamnesis 姿勢	default library source name shown in place of the saved English name
+ae2c5ead00	Brio/Library/Sources/FileSource.cs	63	parser	-	Anamnesis Characters			switch pattern matching the saved default source name; display goes through Loc.T on the same line
+f0fb94474a	Brio/Library/Sources/FileSource.cs	63	translate	P1	Anamnesis Characters	Characters=角色#Addon:9874:0	Anamnesis 角色	default library source name shown in place of the saved English name
+7f74e2d0d0	Brio/Library/Sources/FileSource.cs	66	preserve	-	Images.ProviderIcon_Directory.png			
+39ba5c31ae	Brio/Library/Sources/FileSource.cs	73	preserve	-	File			
+c7c6e73fd7	Brio/Library/Sources/FileSource.cs	98	preserve	-	*.*			
+494b4c2a12	Brio/Library/Sources/FileSource.cs	133	preserve	-	...			
+259bf225f9	Brio/Library/Sources/FileSource.cs	136	preserve	-	Images.FileIcon_Directory.png			
+b605284e33	Brio/Library/Sources/FileSource.cs	155	preserve	-	explorer.exe			
+9be424664b	Brio/Library/Sources/FileSource.cs	159	translate	P1	Open folder	folder=資料夾#glossary	開啟資料夾	
+50f12ccb1f	Brio/Library/Sources/FileSource.cs	188	preserve	-	...			
+4e3a87d187	Brio/Library/Sources/FileSource.cs	247	preserve	-	Images.FileIcon_Unknown.png			
+b468cb8a74	Brio/Library/Sources/FileSource.cs	313	preserve	-	explorer.exe			
+6963dc6e13	Brio/Library/Sources/FileSource.cs	317	translate	P1	Open containing folder	folder=資料夾#glossary	開啟所在資料夾	
 8203d20bd3	Brio/Library/Sources/GameDataAppearanceEntry.cs	37	translate	P1	Human		人類	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21
 8372bc52fa	Brio/Library/Sources/GameDataAppearanceEntry.cs	49	translate	P1	Inhuman		非人類	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21
 2b417e64ad	Brio/Library/Sources/GameDataAppearanceEntry.cs	55	preserve	-	Square Enix			
@@ -1633,27 +1641,27 @@ d4a2d65db3	Brio/UI/Controls/Editors/GearEditor.cs	612	preserve	-	Images.Facewear
 3b23e279f0	Brio/UI/Controls/Editors/GearEditor.cs	627	preserve	-	XXXXX			
 d19e06492d	Brio/UI/Controls/Editors/GearEditor.cs	629	internal-id	-				
 f955f84f5b	Brio/UI/Controls/Editors/GearEditor.cs	637	preserve	-	facewear_popup			
-e7eb508e0f	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	38	internal-id	-	library_sources_pane			
-a1d790013e	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	84	translate	P1	Remove the selected source		移除選取的來源	
-2f555c44dc	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	105	translate	P1	Toggle the selected source on or off		開啟或關閉選取的來源	
-b1c5ffda1d	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	118	internal-id	-				
-a2615368fb	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	122	translate	P1	Edit the selected source		編輯選取的來源	
-0392ec3a41	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	141	translate	P1	New Source		新來源	
-9f62857716	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	144	internal-id	-				
-7a83dd1884	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	148	translate	P1	Add a new source		新增來源	
-ae527ff79b	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	161	internal-id	-				
-f2e06ce1a4	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	167	internal-id	-				
-24e680d947	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	173	translate	P1	Name		名稱	
-013840f132	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	184	translate	P1	Path		路徑	
-625aca8b19	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	189	translate	P1	Browse for Folder	folder=資料夾#glossary	瀏覽資料夾	
-3f57bcbbed	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	195	translate	P0	Browse for Folder	folder=資料夾#glossary	瀏覽資料夾	
-cd86cc3095	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	221	translate	P1	Save		儲存	
-f8053033f7	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	237	translate	P1	Cancel		取消	
-aa6f09f746	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	246	translate	P1	OK		確定	
-fb7d90ff7e	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	280	internal-id	-				
-773a9f9e9f	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	288	translate	P1	Unnamed Source		未命名來源	
-76b4679576	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	311	translate	P1	This directory does not exist		此目錄不存在	
-a72926aaa5	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	315	preserve	-	{0}{1}			
+e7eb508e0f	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	39	internal-id	-	library_sources_pane			
+a1d790013e	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	85	translate	P1	Remove the selected source		移除選取的來源	
+2f555c44dc	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	106	translate	P1	Toggle the selected source on or off		開啟或關閉選取的來源	
+b1c5ffda1d	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	119	internal-id	-				
+a2615368fb	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	123	translate	P1	Edit the selected source		編輯選取的來源	
+0392ec3a41	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	142	translate	P1	New Source		新來源	
+9f62857716	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	145	internal-id	-				
+7a83dd1884	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	149	translate	P1	Add a new source		新增來源	
+ae527ff79b	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	162	internal-id	-				
+f2e06ce1a4	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	168	internal-id	-				
+24e680d947	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	174	translate	P1	Name		名稱	
+013840f132	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	185	translate	P1	Path		路徑	
+625aca8b19	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	190	translate	P1	Browse for Folder	folder=資料夾#glossary	瀏覽資料夾	
+3f57bcbbed	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	196	translate	P0	Browse for Folder	folder=資料夾#glossary	瀏覽資料夾	
+cd86cc3095	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	222	translate	P1	Save		儲存	
+f8053033f7	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	238	translate	P1	Cancel		取消	
+aa6f09f746	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	247	translate	P1	OK		確定	
+fb7d90ff7e	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	281	internal-id	-				
+773a9f9e9f	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	289	translate	P1	Unnamed Source		未命名來源	
+76b4679576	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	312	translate	P1	This directory does not exist		此目錄不存在	
+a72926aaa5	Brio/UI/Controls/Editors/LibrarySourcesEditor.cs	316	preserve	-	{0}{1}			
 14a308a3c7	Brio/UI/Controls/Editors/LightEditor.cs	20	preserve	-	DrawLightSpawnMenuPopup			
 fe8f614c4e	Brio/UI/Controls/Editors/LightEditor.cs	25	translate	P1	Spawn Spot Light	spawn=生成#glossary	生成聚光燈	
 3463170818	Brio/UI/Controls/Editors/LightEditor.cs	30	translate	P1	Spawn Point Light	spawn=生成#glossary	生成點光源	
