@@ -156,7 +156,7 @@ public class UpdateWindow : Window
         ImBrio.VerticalPadding(10);
 
         // Selector
-        ImBrio.ButtonSelectorStrip("brio_changelog_selector", new Vector2(ImBrio.GetRemainingWidth(), ImBrio.GetLineHeight()), ref selected, [" Changelog ", "Supporters & Contributors"]);
+        ImBrio.ButtonSelectorStrip("brio_changelog_selector", new Vector2(ImBrio.GetRemainingWidth(), ImBrio.GetLineHeight()), ref selected, [Loc.T(" Changelog "), Loc.T("Supporters & Contributors")]);
 
         if(selected == 0)
         {
@@ -195,7 +195,7 @@ public class UpdateWindow : Window
         }
 
         ImGui.SetCursorPosX((ImGui.GetWindowSize().Y - _closeButtonWidth) / 2);
-        if(ImBrio.Button("Close", FontAwesomeIcon.SquareXmark, new Vector2(_closeButtonWidth, 0), centerTest: true, tooltip: "To open this window again click the `Information` button on the Brio Scene Manager!"))
+        if(ImBrio.Button(Loc.T("Close"), FontAwesomeIcon.SquareXmark, new Vector2(_closeButtonWidth, 0), centerTest: true, tooltip: Loc.T("To open this window again click the `Information` button on the Brio Scene Manager!")))
         {
             IsOpen = false;
         }

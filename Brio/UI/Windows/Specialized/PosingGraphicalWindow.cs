@@ -178,7 +178,7 @@ public class PosingGraphicalWindow : Window, IDisposable
         posing.LastHover = posing.Hover;
     }
 
-    private readonly string[] _bonePages = [Loc.T("Body Page"), Loc.T("Face Page")];
+    private static string[] BonePages => [Loc.T("Body Page"), Loc.T("Face Page")];
     private void DrawGlobalButtons(PosingCapability posing)
     {
         const float buttonWidth = 28;
@@ -203,7 +203,7 @@ public class PosingGraphicalWindow : Window, IDisposable
 
         ImGui.SameLine();
 
-        ImBrio.ButtonSelectorStrip("posing_page_selector", new(ImBrio.GetRemainingWidth() - RightPanelWidth - 10, ImBrio.GetLineHeight()), ref _selectedPane, _bonePages);
+        ImBrio.ButtonSelectorStrip("posing_page_selector", new(ImBrio.GetRemainingWidth() - RightPanelWidth - 10, ImBrio.GetLineHeight()), ref _selectedPane, BonePages);
 
         ImGui.SameLine();
 

@@ -45,6 +45,15 @@ public class CameraWindow : Window, IDisposable
         _gPoseService.OnGPoseStateChange += OnGPoseStateChange;
     }
 
+    private static string GetCameraTypeName(CameraType type) => type switch
+    {
+        CameraType.Default => Loc.T("DEFAULT"),
+        CameraType.Game => Loc.T("GAME"),
+        CameraType.Free => Loc.T("FREE"),
+        CameraType.Cutscene => Loc.T("CUTSCENE"),
+        _ => type.ToString().ToUpper(),
+    };
+
     public override void Draw()
     {
         ImBrio.VerticalPadding(2);
@@ -58,7 +67,7 @@ public class CameraWindow : Window, IDisposable
                 list.Add(_virtualCameraService.GetDefaultCamera()!);
                 foreach(var value in list)
                 {
-                    if(ImGui.Selectable(Loc.F("Camera: [ {0} ] [ {1} ]", value.FriendlyName, value.CameraType.ToString().ToUpper())))
+                    if(ImGui.Selectable(Loc.F("Camera: [ {0} ] [ {1} ]", value.FriendlyName, GetCameraTypeName(value.CameraType))))
                     {
                         _virtualCameraService.SelectedCameraEntity = value;
                     }

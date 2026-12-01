@@ -577,7 +577,7 @@ public class PosingOverlayToolbarWindow : Window
                         posing?.ClearSelection();
                 }
             }
-            ImBrio.AttachToolTip("Clear Selection");
+            ImBrio.AttachToolTip(Loc.T("Clear Selection"));
 
             ImGui.SameLine();
 
@@ -594,7 +594,7 @@ public class PosingOverlayToolbarWindow : Window
                         timelineCapability?.SetOverallSpeedOverride(0f);
                 }
             }
-            ImBrio.AttachToolTip($"{(timelineCapability?.SpeedMultiplierOverride == 0 ? "Un-" : "")}Freeze Character");
+            ImBrio.AttachToolTip(timelineCapability?.SpeedMultiplierOverride == 0 ? Loc.T("Un-Freeze Character") : Loc.T("Freeze Character"));
 
         }
 
@@ -618,7 +618,7 @@ public class PosingOverlayToolbarWindow : Window
                 }
             }
         }
-        ImBrio.AttachToolTip("Undo");
+        ImBrio.AttachToolTip(Loc.T("Undo"));
 
         ImGui.SameLine();
 
@@ -634,7 +634,7 @@ public class PosingOverlayToolbarWindow : Window
                 }
             }
         }
-        ImBrio.AttachToolTip("Redo");
+        ImBrio.AttachToolTip(Loc.T("Redo"));
 
         ImGui.SameLine();
 
@@ -648,7 +648,7 @@ public class PosingOverlayToolbarWindow : Window
                     posing?.ResetSelectedBone();
             }
         }
-        ImBrio.AttachToolTip("Reset Bone");
+        ImBrio.AttachToolTip(Loc.T("Reset Bone"));
 
         ImGui.SameLine();
 
@@ -662,7 +662,7 @@ public class PosingOverlayToolbarWindow : Window
                     posing?.Reset(false, false);
             }
         }
-        ImBrio.AttachToolTip("Reset Pose");
+        ImBrio.AttachToolTip(Loc.T("Reset Pose"));
 
         //
         // -------------
@@ -679,7 +679,7 @@ public class PosingOverlayToolbarWindow : Window
             if(ImGui.Button($"{FontAwesomeIcon.FileDownload.ToIconString()}###import_pose", button2XSizeVevtor2))
                 ImGui.OpenPopup("DrawImportPoseMenuPopup");
         }
-        ImBrio.AttachToolTip("Import Pose");
+        ImBrio.AttachToolTip(Loc.T("Import Pose"));
 
         ImGui.SameLine();
 
@@ -690,7 +690,7 @@ public class PosingOverlayToolbarWindow : Window
             if(ImGui.Button($"{FontAwesomeIcon.Save.ToIconString()}###export_pose", button2XSizeVevtor2))
                 FileUIHelpers.ShowExportPoseModal(posing);
         }
-        ImBrio.AttachToolTip("Save Pose");
+        ImBrio.AttachToolTip(Loc.T("Save Pose"));
 
         ImGui.PopStyleColor();
 

@@ -58,6 +58,14 @@ public class LightEditor
         ImGui.DragFloat("###shadowFar"u8, ref light->ShadowPlaneFar, 0.01f, 0.001f, 1000.0f);
     }
 
+    private static string GetFalloffTypeName(FalloffType falloffType) => falloffType switch
+    {
+        FalloffType.Linear => Loc.T("Linear"),
+        FalloffType.Quadratic => Loc.T("Quadratic"),
+        FalloffType.Cubic => Loc.T("Cubic"),
+        _ => falloffType.ToString(),
+    };
+
     public static unsafe void DrawAdvancedSettings(LightRenderingCapability Capability)
     {
         var light = Capability.GameLight.GameLight != null ? Capability.GameLight.GameLight->LightRenderObject : null;
@@ -68,11 +76,11 @@ public class LightEditor
 
         // Falloff Mode
         ImBrio.CenterNextElementWithPadding(15);
-        if(ImGui.BeginCombo("###falloffMode"u8, $"{light->FalloffType.ToString()}"))
+        if(ImGui.BeginCombo("###falloffMode"u8, GetFalloffTypeName(light->FalloffType)))
         {
             foreach(var value in Enum.GetValues<FalloffType>())
             {
-                if(ImGui.Selectable(value.ToString(), light->FalloffType == value))
+                if(ImGui.Selectable(GetFalloffTypeName(value), light->FalloffType == value))
                 {
                     light->FalloffType = value;
                 }

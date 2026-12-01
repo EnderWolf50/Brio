@@ -169,18 +169,34 @@ public class SettingsWindow : Window
         }
     }
 
+    private static string GetOpenBrioBehaviorName(OpenBrioBehavior behavior) => behavior switch
+    {
+        OpenBrioBehavior.Manual => Loc.T("Manual"),
+        OpenBrioBehavior.OnGPoseEnter => Loc.T("On GPose Enter"),
+        OpenBrioBehavior.OnPluginStartup => Loc.T("On Plugin Startup"),
+        _ => behavior.ToString(),
+    };
+
+    private static string GetApplyNPCHackName(ApplyNPCHack hack) => hack switch
+    {
+        ApplyNPCHack.Disabled => Loc.T("Disabled"),
+        ApplyNPCHack.InGPose => Loc.T("In GPose"),
+        ApplyNPCHack.Always => Loc.T("Always"),
+        _ => hack.ToString(),
+    };
+
     private void DrawOpenBrioSetting()
     {
         var selectedBrioOpenBehavior = _configurationService.Configuration.Interface.OpenBrioBehavior;
         string label = Loc.T("Open Brio");
         ImGui.SetNextItemWidth(-ImGui.CalcTextSize(label).X - 20);
-        using(var combo = ImRaii.Combo(label, selectedBrioOpenBehavior.ToString()))
+        using(var combo = ImRaii.Combo(label, GetOpenBrioBehaviorName(selectedBrioOpenBehavior)))
         {
             if(combo.Success)
             {
                 foreach(var openBrioBehavior in Enum.GetValues<OpenBrioBehavior>())
                 {
-                    if(ImGui.Selectable($"{openBrioBehavior}", openBrioBehavior == selectedBrioOpenBehavior))
+                    if(ImGui.Selectable(GetOpenBrioBehaviorName(openBrioBehavior), openBrioBehavior == selectedBrioOpenBehavior))
                     {
                         _configurationService.Configuration.Interface.OpenBrioBehavior = openBrioBehavior;
                         _configurationService.ApplyChange();
@@ -395,13 +411,13 @@ public class SettingsWindow : Window
             var allowNPCHackBehavior = _configurationService.Configuration.Appearance.ApplyNPCHack;
             string label = Loc.T("Allow NPC Appearance on Players");
             ImGui.SetNextItemWidth(-ImGui.CalcTextSize(label).X - 15);
-            using(var combo = ImRaii.Combo(label, allowNPCHackBehavior.ToString()))
+            using(var combo = ImRaii.Combo(label, GetApplyNPCHackName(allowNPCHackBehavior)))
             {
                 if(combo.Success)
                 {
                     foreach(var npcHack in Enum.GetValues<ApplyNPCHack>())
                     {
-                        if(ImGui.Selectable($"{npcHack}", npcHack == allowNPCHackBehavior))
+                        if(ImGui.Selectable(GetApplyNPCHackName(npcHack), npcHack == allowNPCHackBehavior))
                         {
                             _configurationService.Configuration.Appearance.ApplyNPCHack = npcHack;
                             _configurationService.ApplyChange();

@@ -197,6 +197,55 @@ public class CustomizeEditor()
         return madeChange;
     }
 
+    private static string GetRaceName(Races race) => race switch
+    {
+        Races.Hyur => Loc.T("Hyur"),
+        Races.Elezen => Loc.T("Elezen"),
+        Races.Lalafel => Loc.T("Lalafell"),
+        Races.Miqote => Loc.T("Miqo'te"),
+        Races.Roegadyn => Loc.T("Roegadyn"),
+        Races.AuRa => Loc.T("Au Ra"),
+        Races.Hrothgar => Loc.T("Hrothgar"),
+        Races.Viera => Loc.T("Viera"),
+        _ => Loc.T("Unknown"),
+    };
+
+    private static string GetTribeName(Tribes tribe) => tribe switch
+    {
+        Tribes.Midlander => Loc.T("Midlander"),
+        Tribes.Highlander => Loc.T("Highlander"),
+        Tribes.Wildwood => Loc.T("Wildwood"),
+        Tribes.Duskwight => Loc.T("Duskwight"),
+        Tribes.Plainsfolk => Loc.T("Plainsfolk"),
+        Tribes.Dunesfolk => Loc.T("Dunesfolk"),
+        Tribes.SeekerOfTheSun => Loc.T("Seeker of the Sun"),
+        Tribes.KeeperOfTheMoon => Loc.T("Keeper of the Moon"),
+        Tribes.SeaWolf => Loc.T("Sea Wolf"),
+        Tribes.Hellsguard => Loc.T("Hellsguard"),
+        Tribes.Raen => Loc.T("Raen"),
+        Tribes.Xaela => Loc.T("Xaela"),
+        Tribes.Helions => Loc.T("Helions"),
+        Tribes.TheLost => Loc.T("The Lost"),
+        Tribes.Rava => Loc.T("Rava"),
+        Tribes.Veena => Loc.T("Veena"),
+        _ => Loc.T("Unknown"),
+    };
+
+    private static string GetGenderName(Genders gender) => gender switch
+    {
+        Genders.Masculine => Loc.T("Masculine"),
+        Genders.Feminine => Loc.T("Feminine"),
+        _ => Loc.T("Unknown"),
+    };
+
+    private static string GetBodyTypeName(BodyTypes bodyType) => bodyType switch
+    {
+        BodyTypes.Normal => Loc.T("Normal"),
+        BodyTypes.Old => Loc.T("Old"),
+        BodyTypes.Young => Loc.T("Young"),
+        _ => Loc.T("Unknown"),
+    };
+
     private bool DrawRaceSelector(ref ActorCustomize customize)
     {
         bool madeChange = false;
@@ -204,19 +253,17 @@ public class CustomizeEditor()
         string raceLabel = Loc.T("Race");
         float width = MaxItemWidth / 2f - ImGui.GetStyle().FramePadding.X;
 
-        var racePreview = Enum.GetName(customize.Race) ?? Loc.T("Unknown");
+        var racePreview = GetRaceName(customize.Race);
         ImGui.SetNextItemWidth(width);
         using(var raceDrop = ImRaii.Combo("###race_combo", racePreview))
         {
             if(raceDrop.Success)
             {
-                var races = Enum.GetNames<Races>();
-                foreach(var raceName in races)
+                foreach(var race in Enum.GetValues<Races>())
                 {
-                    if(ImGui.Selectable(raceName, raceName == racePreview))
+                    if(ImGui.Selectable(GetRaceName(race), race == customize.Race))
                     {
-                        var newRace = Enum.Parse<Races>(raceName);
-                        customize.Race = newRace;
+                        customize.Race = race;
                         madeChange |= true;
                     }
                 }
@@ -226,7 +273,7 @@ public class CustomizeEditor()
         ImGui.SameLine();
 
         var existingTribe = customize.Tribe;
-        var tribePreview = Enum.GetName(existingTribe) ?? Loc.T("Unknown");
+        var tribePreview = GetTribeName(existingTribe);
         ImGui.SetNextItemWidth(width);
         using(var tribeDrop = ImRaii.Combo("###tribe_combo", tribePreview))
         {
@@ -235,7 +282,7 @@ public class CustomizeEditor()
                 var tribes = customize.Race.GetValidTribes();
                 foreach(var tribe in tribes)
                 {
-                    if(ImGui.Selectable(tribe.ToString(), tribe == existingTribe))
+                    if(ImGui.Selectable(GetTribeName(tribe), tribe == existingTribe))
                     {
                         customize.Tribe = tribe;
                         madeChange |= true;
@@ -245,7 +292,7 @@ public class CustomizeEditor()
         }
 
         var existingGender = customize.Gender;
-        var genderPreview = Enum.GetName(existingGender) ?? Loc.T("Unknown");
+        var genderPreview = GetGenderName(existingGender);
         ImGui.SetNextItemWidth(width);
         using(var genderDrop = ImRaii.Combo("###gender_combo", genderPreview))
         {
@@ -254,7 +301,7 @@ public class CustomizeEditor()
                 var genders = customize.Race.GetAllowedGenders();
                 foreach(var gender in genders)
                 {
-                    if(ImGui.Selectable(gender.ToString(), gender == existingGender))
+                    if(ImGui.Selectable(GetGenderName(gender), gender == existingGender))
                     {
                         customize.Gender = gender;
                         madeChange |= true;
@@ -266,7 +313,7 @@ public class CustomizeEditor()
         ImGui.SameLine();
 
         var existingType = customize.BodyType;
-        var typePreview = Enum.GetName(existingType) ?? Loc.T("Unknown");
+        var typePreview = GetBodyTypeName(existingType);
         ImGui.SetNextItemWidth(width);
         using(var typeDrop = ImRaii.Combo("###type_combo", typePreview))
         {
@@ -275,7 +322,7 @@ public class CustomizeEditor()
                 var types = customize.Tribe.GetAllowedBodyTypes(existingGender);
                 foreach(var bodyType in types)
                 {
-                    if(ImGui.Selectable(bodyType.ToString(), bodyType == existingType))
+                    if(ImGui.Selectable(GetBodyTypeName(bodyType), bodyType == existingType))
                     {
                         customize.BodyType = bodyType;
                         madeChange |= true;

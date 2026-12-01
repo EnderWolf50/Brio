@@ -535,11 +535,11 @@ public class LibraryWindow : Window
 
         if(_isModal && _modalFilter != null)
         {
-            ops.Add(_favoritesFilter.Name);
+            ops.Add(Loc.T(_favoritesFilter.Name));
             if(_favoritesFilter == _selectedFilter)
                 selected = 0;
 
-            ops.Add(_modalFilter.Name);
+            ops.Add(Loc.T(_modalFilter.Name));
             if(_modalFilter == _selectedFilter)
                 selected = 1;
 
@@ -562,15 +562,15 @@ public class LibraryWindow : Window
         }
         else
         {
-            ops.Add(_favoritesFilter.Name);
+            ops.Add(Loc.T(_favoritesFilter.Name));
             if(_favoritesFilter == _selectedFilter)
                 selected = 0;
 
-            ops.Add(_charactersFilter.Name);
+            ops.Add(Loc.T(_charactersFilter.Name));
             if(_charactersFilter == _selectedFilter)
                 selected = 1;
 
-            ops.Add(_posesFilter.Name);
+            ops.Add(Loc.T(_posesFilter.Name));
             if(_posesFilter == _selectedFilter)
                 selected = 2;
 
