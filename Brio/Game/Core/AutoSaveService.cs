@@ -179,6 +179,9 @@ public class AutoSaveService : IDisposable
 
     public void CleanOldSaves()
     {
+        if(!Directory.Exists(AutoSaveFolder))
+            return;
+
         try
         {
             var saveFolders = Directory.EnumerateDirectories(AutoSaveFolder)
@@ -207,6 +210,9 @@ public class AutoSaveService : IDisposable
 
     public void CleanAllSaves()
     {
+        if(!Directory.Exists(AutoSaveFolder))
+            return;
+
         try
         {
             var saveFolders = Directory.EnumerateDirectories(AutoSaveFolder)
