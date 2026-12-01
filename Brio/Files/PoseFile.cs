@@ -24,7 +24,7 @@ public class PoseFileInfo : AppliableActorFileInfoBase<PoseFile>
 {
     private PosingService _posingService;
 
-    public override string Name => "Pose File";
+    public override string Name => Loc.T("Pose File");
     public override IDalamudTextureWrap Icon => ResourceProvider.Instance.GetResourceImage("Images.FileIcon_Pose.png");
     public override string Extension => ".pose";
 

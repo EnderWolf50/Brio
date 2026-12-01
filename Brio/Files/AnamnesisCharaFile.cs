@@ -15,7 +15,7 @@ using System.Numerics;
 namespace Brio.Files;
 public class AnamnesisCharaFileInfo(EntityManager entityManager, ConfigurationService configurationService) : AppliableActorFileInfoBase<AnamnesisCharaFile>(entityManager, configurationService)
 {
-    public override string Name => "Character File";
+    public override string Name => Loc.T("Character File");
     public override IDalamudTextureWrap Icon => ResourceProvider.Instance.GetResourceImage("Images.FileIcon_Chara.png");
     public override string Extension => ".chara";
 

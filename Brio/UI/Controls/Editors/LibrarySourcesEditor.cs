@@ -285,7 +285,7 @@ public static class LibrarySourcesEditor
 
         ImBrio.FontIcon(sourceConfig.Enabled ? FontAwesomeIcon.Check : FontAwesomeIcon.Times);
         ImGui.SameLine();
-        ImGui.Text(sourceConfig.Name ?? Loc.T("Unnamed Source"));
+        ImGui.Text(sourceConfig.Name is null ? Loc.T("Unnamed Source") : Loc.T(sourceConfig.Name));
 
         if(sourceConfig is FileSourceConfig fileSource)
         {

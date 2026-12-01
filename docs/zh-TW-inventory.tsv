@@ -11,7 +11,7 @@ c46c9d6061	Brio/Brio.json	6	hardcoded	P0	Brio is suite of tools that gives you a
 80b450a048	Brio/Capabilities/Actor/ActionTimelineCapability.cs	112	log	-	StopSpeedAndResetTimeline {0} {1}			
 54b947deba	Brio/Capabilities/Actor/ActionTimelineCapability.cs	118	log	-	SetOverallSpeedOverride {0} {1}			
 5e085249f0	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	49	preserve	-	None			
-872524ce90	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	53	preserve	-	None			
+872524ce90	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	53	translate	P1	None		無	kept decision 566; selected profile name; wrapped at use: Brio/UI/Controls/Editors/AppearanceEditorCommon.cs:205
 2a99ef21c3	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	112	translate	P0	Another MCDF is loading, Please wait for it to finish.		另一個 MCDF 正在載入，請等待載入完成。	
 4e8a0a2015	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	116	translate	P1	Loading MCDF...		正在載入 MCDF...	
 e02c78808a	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	126	log	-	Exception while Loading MCDF			
@@ -19,7 +19,7 @@ ff942e12eb	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	127	translate	P0
 41fa213c56	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	139	translate	P1	Saving MCDF...		正在儲存 MCDF...	
 8005603a97	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	145	log	-	Exception while Loading MCDF			
 e7775dd483	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	146	translate	P0	MCDF Export failed! Try again!		MCDF 匯出失敗！請再試一次！	
-06b62ec49e	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	242	preserve	-	None			
+06b62ec49e	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	242	translate	P1	None		無	kept decision 566; selected profile name; wrapped at use: Brio/UI/Controls/Editors/AppearanceEditorCommon.cs:205
 be13047346	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	255	preserve	-	{}			
 96c82fc163	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	264	log	-	Setting appearance for gameobject {0}...			
 2c66439bfd	Brio/Capabilities/Actor/ActorAppearanceCapability.cs	284	log	-	Appearance set for gameobject {0}.			
@@ -49,13 +49,13 @@ defed68c6f	Brio/Capabilities/Posing/PosingCapability.cs	175	translate	P0	Invalid
 1fd39b4b81	Brio/Config/ConfigurationService.cs	57	preserve	-	(Unknown Version)			
 1f858baf69	Brio/Config/ConfigurationService.cs	60	preserve	-	(Debug)			
 40e9b46f56	Brio/Config/ConfigurationService.cs	60	preserve	-	v{0}			
-cc9eb4ef06	Brio/Config/LibraryConfiguration.cs	22	preserve	-	Brio Poses			
+cc9eb4ef06	Brio/Config/LibraryConfiguration.cs	22	translate	P1	Brio Poses		Brio 姿勢	kept decision 562; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs:56, Brio/UI/Controls/Editors/LibrarySourcesEditor.cs:288
 a1cb16e829	Brio/Config/LibraryConfiguration.cs	22	preserve	-	/Brio/Poses/			
-e6ccf0366b	Brio/Config/LibraryConfiguration.cs	23	preserve	-	Brio Characters	Characters=角色#Addon:9874:0		
+e6ccf0366b	Brio/Config/LibraryConfiguration.cs	23	translate	P1	Brio Characters	Characters=角色#Addon:9874:0	Brio 角色	kept decision 561; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs:56, Brio/UI/Controls/Editors/LibrarySourcesEditor.cs:288
 27dc3ba421	Brio/Config/LibraryConfiguration.cs	23	preserve	-	/Brio/Characters/			
-2cb3cd648d	Brio/Config/LibraryConfiguration.cs	24	preserve	-	Anamnesis Poses			
+2cb3cd648d	Brio/Config/LibraryConfiguration.cs	24	translate	P1	Anamnesis Poses		Anamnesis 姿勢	kept decision 559; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs:56, Brio/UI/Controls/Editors/LibrarySourcesEditor.cs:288
 660fae69e0	Brio/Config/LibraryConfiguration.cs	24	preserve	-	/Anamnesis/Poses/			
-e0fd6f72e5	Brio/Config/LibraryConfiguration.cs	25	preserve	-	Anamnesis Characters	Characters=角色#Addon:9874:0		
+e0fd6f72e5	Brio/Config/LibraryConfiguration.cs	25	translate	P1	Anamnesis Characters	Characters=角色#Addon:9874:0	Anamnesis 角色	kept decision 558; default library source name saved in configuration; wrapped at use: Brio/Library/Sources/FileSource.cs:56, Brio/UI/Controls/Editors/LibrarySourcesEditor.cs:288
 5ec0601063	Brio/Config/LibraryConfiguration.cs	25	preserve	-	/Anamnesis/Characters/			
 e83ba2f6fd	Brio/Core/ComponentSet.cs	82	log	-	(ComponentSet::ReplaceItem) [{0}] Address is out of range.			
 190d26ebc2	Brio/Core/ComponentSet.cs	90	log	-	(ComponentSet::Remove) [{0}] Address is out of range.			
@@ -151,11 +151,11 @@ e5cdc6a07d	Brio/Entities/World/LightEntity.cs	28	translate	P1	Light ({0})		光�
 fe2e043d19	Brio/Entities/World/LightEntity.cs	54	internal-id	-	###{0}_hideLight			
 fd33c2c303	Brio/Files/ActorFile.cs	18	preserve	-				
 086c1973f1	Brio/Files/ActorFile.cs	20	preserve	-	Actor			
-8244c0639c	Brio/Files/AnamnesisCharaFile.cs	18	preserve	-	Character File	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0		
+8244c0639c	Brio/Files/AnamnesisCharaFile.cs	18	translate	P1	Character File	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	角色檔	kept decision 563
 7a2bbb75ce	Brio/Files/AnamnesisCharaFile.cs	19	preserve	-	Images.FileIcon_Chara.png			
 6e4f394557	Brio/Files/AnamnesisCharaFile.cs	20	preserve	-	.chara			
 d0412401c1	Brio/Files/AnamnesisCharaFile.cs	24	log	-	Name: {0} | File: {1}			
-f54c9fcb69	Brio/Files/CMToolPoseFile.cs	56	preserve	-	CMTool Pose File	!Pose=動作#Addon:14690:0		
+f54c9fcb69	Brio/Files/CMToolPoseFile.cs	56	translate	P1	CMTool Pose File	!Pose=動作#Addon:14690:0	CMTool 姿勢檔	kept decision 564
 fa1e2163fc	Brio/Files/CMToolPoseFile.cs	57	preserve	-	Images.FileIcon_Pose.png			
 bb424fbc65	Brio/Files/CMToolPoseFile.cs	58	preserve	-	.cmp			
 aabe52ea0c	Brio/Files/CMToolPoseFile.cs	68	internal-id	-	##cmpose_import_options_action			
@@ -519,7 +519,7 @@ fdcd22a074	Brio/Files/FileService.cs	75	log	-	Error loading file: {0}
 a2f2cdc415	Brio/Files/MareCharacterDataFile.cs	20	preserve	-	Images.FileIcon_Mcdf.png			
 7a911ccc3b	Brio/Files/MareCharacterDataFile.cs	21	preserve	-	.mcdf			
 00b1e3f3f2	Brio/Files/MareCharacterDataFile.cs	57	preserve	-	MCDF			
-b25e0266fb	Brio/Files/PoseFile.cs	27	preserve	-	Pose File	!Pose=動作#Addon:14690:0		
+b25e0266fb	Brio/Files/PoseFile.cs	27	translate	P1	Pose File	!Pose=動作#Addon:14690:0	姿勢檔	kept decision 567
 7f40fe38e1	Brio/Files/PoseFile.cs	28	preserve	-	Images.FileIcon_Pose.png			
 4346cb2538	Brio/Files/PoseFile.cs	29	preserve	-	.pose			
 eb4d183f8e	Brio/Files/PoseFile.cs	39	internal-id	-	##pose_import_options_action			
@@ -527,7 +527,7 @@ eb4d183f8e	Brio/Files/PoseFile.cs	39	internal-id	-	##pose_import_options_action
 0026afd4b9	Brio/Files/PoseFile.cs	41	internal-id	-	import_options_popup_lib			
 5c601723dd	Brio/Files/PoseFile.cs	44	preserve	-	import_options_popup_lib			
 5626b98660	Brio/Files/PoseFile.cs	71	preserve	-	Brio Pose	!Pose=動作#Addon:14690:0		
-c92c7a4561	Brio/Files/SceneFile.cs	12	preserve	-	Scene File			
+c92c7a4561	Brio/Files/SceneFile.cs	12	translate	P1	Scene File		場景檔	kept decision 568
 04f90292f8	Brio/Files/SceneFile.cs	14	preserve	-	Images.FileIcon_Unknown.png			
 b4c3aaecaa	Brio/Files/SceneFile.cs	15	preserve	-	.brioscn			
 a8d5f22893	Brio/Files/SceneFile.cs	23	preserve	-	Brio Scene			
@@ -558,8 +558,8 @@ a8deb9b240	Brio/Game/Actor/ActorSpawnService.cs	334	translate	P0	Failed to creat
 c647cfba6a	Brio/Game/Actor/ActorSpawnService.cs	367	log	-	GetSpawnFlagsByIndex {0} {1}			
 fb303062ba	Brio/Game/Actor/ActorVFXService.cs	19	preserve	-	E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 74 ?? 0F B6 57 ?? 48 8B C8 C0 EA			
 89323361da	Brio/Game/Actor/ActorVFXService.cs	22	preserve	-	48 89 5C 24 ?? 57 48 83 EC ?? 48 8D 05 ?? ?? ?? ?? 48 8B D9 48 89 01 8B FA 48 8D 05 ?? ?? ?? ?? 48 89 81 ?? ?? ?? ?? 48 8B 89 ?? ?? ?? ?? 48 85 C9 74 ?? 48 8B 01 48 8B D3			
-6fe229c1f0	Brio/Game/Actor/Appearance/AppearanceExtensions.cs	23	preserve	-	Miqo'te	Miqo'te=貓魅族#Race:4:0		
-36e923b3e9	Brio/Game/Actor/Appearance/AppearanceExtensions.cs	24	preserve	-	Au Ra	Au Ra=敖龍族#Race:6:0		
+6fe229c1f0	Brio/Game/Actor/Appearance/AppearanceExtensions.cs	23	translate	P1	Miqo'te	Miqo'te=貓魅族#Race:4:0	貓魅族	race tag; wrapped at use: Brio/Library/Tags/Tag.cs:21
+36e923b3e9	Brio/Game/Actor/Appearance/AppearanceExtensions.cs	24	translate	P1	Au Ra	Au Ra=敖龍族#Race:6:0	敖龍族	race tag; wrapped at use: Brio/Library/Tags/Tag.cs:21
 244f71f494	Brio/Game/Actor/Appearance/AppearanceExtensions.cs	114	preserve	-	Images.Body.png			
 4d340dfb19	Brio/Game/Actor/Appearance/AppearanceExtensions.cs	117	preserve	-	Images.MainHand.png			
 d4e09bb58d	Brio/Game/Actor/Appearance/AppearanceExtensions.cs	120	preserve	-	Images.Ears.png			
@@ -934,8 +934,8 @@ b605284e33	Brio/Library/Sources/FileSource.cs	146	preserve	-	explorer.exe
 4e3a87d187	Brio/Library/Sources/FileSource.cs	238	preserve	-	Images.FileIcon_Unknown.png			
 b468cb8a74	Brio/Library/Sources/FileSource.cs	304	preserve	-	explorer.exe			
 6963dc6e13	Brio/Library/Sources/FileSource.cs	308	translate	P1	Open containing folder	folder=資料夾#glossary	開啟所在資料夾	
-8203d20bd3	Brio/Library/Sources/GameDataAppearanceEntry.cs	37	preserve	-	Human			
-8372bc52fa	Brio/Library/Sources/GameDataAppearanceEntry.cs	49	preserve	-	Inhuman			
+8203d20bd3	Brio/Library/Sources/GameDataAppearanceEntry.cs	37	translate	P1	Human		人類	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21
+8372bc52fa	Brio/Library/Sources/GameDataAppearanceEntry.cs	49	translate	P1	Inhuman		非人類	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21
 2b417e64ad	Brio/Library/Sources/GameDataAppearanceEntry.cs	55	preserve	-	Square Enix			
 919580c2bc	Brio/Library/Sources/GameDataAppearanceEntry.cs	65	preserve	-	Images.FileIcon_Chara.png			
 aa540fb361	Brio/Library/Sources/GameDataAppearanceSourceBase.cs	19	preserve	-	Images.ProviderIcon_GameData.png			
@@ -943,15 +943,15 @@ aa540fb361	Brio/Library/Sources/GameDataAppearanceSourceBase.cs	19	preserve	-	Im
 e7e316a988	Brio/Library/Sources/GameDataCompanionSource.cs	14	translate	P1	Minions from FFXIV	Minions=寵物指令#Addon:4902:0;Minions=寵物#Addon:7595:0	FFXIV 的寵物	
 8614ce0ebc	Brio/Library/Sources/GameDataCompanionSource.cs	20	preserve	-	Companion {0}	!Companion=搭檔#Addon:3511:0		
 5f18254e2f	Brio/Library/Sources/GameDataCompanionSource.cs	21	preserve	-	{0}			
-16935ce631	Brio/Library/Sources/GameDataCompanionSource.cs	22	preserve	-	Companion	!Companion=搭檔#Addon:3511:0		
+16935ce631	Brio/Library/Sources/GameDataCompanionSource.cs	22	translate	P1	Companion	!Companion=搭檔#Addon:3511:0	同伴	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21; glossary: companion=同伴 as in CompanionWidget
 2a3e960812	Brio/Library/Sources/GameDataCompanionSource.cs	22	preserve	-	Minion	Minion=寵物#Addon:8303:0		
 d0dfc43b57	Brio/Library/Sources/GameDataCompanionSource.cs	30	preserve	-	Companions	!Companions=搭檔指令#Addon:4903:0;!Companions=自己的搭檔#Addon:7701:0;!Companions=搭檔#ContentType:12:0		
 dcb674c6dd	Brio/Library/Sources/GameDataMountSource.cs	13	translate	P1	Mounts	Mounts=坐騎指令#Addon:4901:0;Mounts=坐騎#Addon:13971:0	坐騎	
 05e87076f8	Brio/Library/Sources/GameDataMountSource.cs	14	translate	P1	Mounts from FFXIV	Mounts=坐騎指令#Addon:4901:0;Mounts=坐騎#Addon:13971:0	FFXIV 的坐騎	
 dc11964c3f	Brio/Library/Sources/GameDataMountSource.cs	20	preserve	-	Mount {0}	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0		
 216792b767	Brio/Library/Sources/GameDataMountSource.cs	26	preserve	-	{0}			
-b6520de8b7	Brio/Library/Sources/GameDataMountSource.cs	27	preserve	-	Mount	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0		
-03114a356c	Brio/Library/Sources/GameDataMountSource.cs	30	preserve	-	Named			
+b6520de8b7	Brio/Library/Sources/GameDataMountSource.cs	27	translate	P1	Mount	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0	坐騎	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21
+03114a356c	Brio/Library/Sources/GameDataMountSource.cs	30	translate	P1	Named		具名	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21
 14f46c16c9	Brio/Library/Sources/GameDataMountSource.cs	39	preserve	-	Mounts	Mounts=坐騎指令#Addon:4901:0;Mounts=坐騎#Addon:13971:0		
 24c2a48290	Brio/Library/Sources/GameDataNpcSource.cs	14	translate	P1	NPCs	NPCs=NPC#glossary	NPC	
 aab1b0da9f	Brio/Library/Sources/GameDataNpcSource.cs	15	translate	P1	Non Player Characters from FFXIV	Player=玩家#Addon:973:0;Characters=角色#Addon:9874:0	FFXIV 的非玩家角色	
@@ -959,12 +959,12 @@ aab1b0da9f	Brio/Library/Sources/GameDataNpcSource.cs	15	translate	P1	Non Player 
 518ea48d14	Brio/Library/Sources/GameDataNpcSource.cs	23	preserve	-	B{0}			
 3bacd5af3d	Brio/Library/Sources/GameDataNpcSource.cs	24	preserve	-	BNpc {0}			
 8de0591cc1	Brio/Library/Sources/GameDataNpcSource.cs	25	preserve	-	NPC	NPC=NPC#glossary		
-675073ab57	Brio/Library/Sources/GameDataNpcSource.cs	29	preserve	-	Named			
+675073ab57	Brio/Library/Sources/GameDataNpcSource.cs	29	translate	P1	Named		具名	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21
 43fb394828	Brio/Library/Sources/GameDataNpcSource.cs	36	preserve	-	E:{0:D7}			
 0c30f85f7b	Brio/Library/Sources/GameDataNpcSource.cs	49	preserve	-	E{0}			
 73841ab5dd	Brio/Library/Sources/GameDataNpcSource.cs	50	preserve	-	ENpc {0}			
 1a671fe398	Brio/Library/Sources/GameDataNpcSource.cs	51	preserve	-	NPC	NPC=NPC#glossary		
-58d9756d27	Brio/Library/Sources/GameDataNpcSource.cs	54	preserve	-	Named			
+58d9756d27	Brio/Library/Sources/GameDataNpcSource.cs	54	translate	P1	Named		具名	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21
 795553fec2	Brio/Library/Sources/GameDataNpcSource.cs	62	preserve	-	Data.NpcNames.json			
 7b4a1704b7	Brio/Library/Sources/GameDataNpcSource.cs	67	parser	-	N:			
 8419f0fb5c	Brio/Library/Sources/GameDataNpcSource.cs	84	preserve	-	NPCs	NPCs=NPC#glossary		
@@ -972,7 +972,7 @@ aab1b0da9f	Brio/Library/Sources/GameDataNpcSource.cs	15	translate	P1	Non Player 
 10369a5d94	Brio/Library/Sources/GameDataOrnamentSource.cs	14	translate	P1	Fashion Accessories from FFXIV	Fashion Accessories=時尚配件#Addon:13671:0	FFXIV 的時尚配件	
 cab66c5f66	Brio/Library/Sources/GameDataOrnamentSource.cs	20	preserve	-	Ornament {0}			
 9da917d21c	Brio/Library/Sources/GameDataOrnamentSource.cs	21	preserve	-	{0}			
-1818270ee2	Brio/Library/Sources/GameDataOrnamentSource.cs	22	preserve	-	Ornament			
+1818270ee2	Brio/Library/Sources/GameDataOrnamentSource.cs	22	translate	P1	Ornament		時尚配件	kept decision 565 (library tags); tag name kept for search; wrapped at use: Brio/Library/Tags/Tag.cs:21; Fashion Accessory=時尚配件 (Addon:13675:0), not the candidate 時尚配飾
 b945eab71a	Brio/Library/Sources/GameDataOrnamentSource.cs	22	preserve	-	Fashion Accessory	Fashion Accessory=時尚配件#Addon:13675:0		
 b0536be7e3	Brio/Library/Sources/GameDataOrnamentSource.cs	31	preserve	-	Ornaments			
 37c62512c1	Brio/Library/Tags/TagCollection.cs	146	preserve	-	 			
@@ -1251,8 +1251,8 @@ fbb3854748	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	562	preserve	-	speed
 a38d6b8291	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	583	translate	P1	Browse		瀏覽	
 a3eaa219a2	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	585	translate	P0	Browse for XAT Camera File	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	瀏覽 XAT 鏡頭檔案	
 4f37260091	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	585	preserve	-	XAT Camera File {.xcp}	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0		
-35a3d11cc9	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	614	translate	P1	Enable FOV		啟用 FOV	
-807cffe9c7	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	620	translate	P1	Disabling FOV will make for a less accurate Camera, but might provide for an easer way to support more character sizes without changing the Camera's Scale & Offset!	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	停用 FOV 會讓鏡頭較不精確，但可能更容易支援更多角色體型，而不必變更鏡頭的縮放與偏移！	
+35a3d11cc9	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	614	translate	P1	Enable FOV		啟用視野範圍	
+807cffe9c7	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	620	translate	P1	Disabling FOV will make for a less accurate Camera, but might provide for an easer way to support more character sizes without changing the Camera's Scale & Offset!	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	停用視野範圍會讓鏡頭較不精確，但可能更容易支援更多角色體型，而不必變更鏡頭的縮放與偏移！	
 b26e9e19d5	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	626	translate	P1	Camera Scale	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	鏡頭縮放	
 ad765b65fb	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	627	translate	P1	Camera Offset	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	鏡頭偏移	
 e642aeb335	Brio/UI/Controls/Editors/ActionTimelineEditor.cs	633	translate	P1	Loop		循環	
@@ -1297,11 +1297,11 @@ cc0772e48d	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	171	translate	P1	A
 dae228d53e	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	176	translate	P1	Reset Design	!Design=肖像設計#Addon:14684:0;!Design=樣式編輯#Addon:15018:0	重置設計	
 b879ca49a1	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	189	preserve	-	C+			
 f7f0c19952	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	194	translate	P1	Open Customize+		開啟 Customize+	
-10209bd4a0	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	214	preserve	-	None			
+10209bd4a0	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	214	translate	P1	None		無	kept decision 566; profile entry name; wrapped at use: Brio/UI/Controls/Editors/AppearanceEditorCommon.cs:236
 13ce88b479	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	220	internal-id	-				
 9c923efe22	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	220	translate	P1	Search		搜尋	
-2a8aa6348f	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	223	preserve	-	None			
-9d9fb055ac	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	243	preserve	-	None			
+2a8aa6348f	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	223	translate	P1	None		無	kept decision 566; profile entry name; wrapped at use: Brio/UI/Controls/Editors/AppearanceEditorCommon.cs:236
+9d9fb055ac	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	243	translate	P1	None		無	kept decision 566; selected profile name; wrapped at use: Brio/UI/Controls/Editors/AppearanceEditorCommon.cs:205
 de5c5990d8	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	259	preserve	-				
 c27273f82c	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	264	translate	P1	Unable to apply Customize+ profile while a MCDF is applied!	profile=設定檔#glossary	已套用 MCDF 時無法套用 Customize+ 設定檔！	
 5056a0d442	Brio/UI/Controls/Editors/AppearanceEditorCommon.cs	266	translate	P1	Apply Customize+ profile.	profile=設定檔#glossary	套用 Customize+ 設定檔。	
@@ -1379,7 +1379,7 @@ db86cebf03	Brio/UI/Controls/Editors/CameraEditor.cs	232	preserve	-	resetRotation
 2d388028e5	Brio/UI/Controls/Editors/CameraEditor.cs	238	preserve	-	%.2f			
 28f1f99be3	Brio/UI/Controls/Editors/CameraEditor.cs	243	preserve	-	resetZoom			
 86d4fb324f	Brio/UI/Controls/Editors/CameraEditor.cs	243	translate	P1	Reset		重置	
-3e7d45d2dc	Brio/UI/Controls/Editors/CameraEditor.cs	246	preserve	-	FoV			
+3e7d45d2dc	Brio/UI/Controls/Editors/CameraEditor.cs	246	translate	P1	FoV		視野範圍	kept decision 263
 1ff3b00598	Brio/UI/Controls/Editors/CameraEditor.cs	249	preserve	-	%.2f			
 90b8b74886	Brio/UI/Controls/Editors/CameraEditor.cs	254	preserve	-	resetFoV			
 cc3d436d03	Brio/UI/Controls/Editors/CameraEditor.cs	254	translate	P1	Reset		重置	
@@ -1394,8 +1394,8 @@ cc3f960ee1	Brio/UI/Controls/Editors/CameraEditor.cs	267	translate	P1	Reset		重�
 4fbbeac6b8	Brio/UI/Controls/Editors/CameraEditor.cs	306	translate	P1	Browse		瀏覽	
 60b68b6c34	Brio/UI/Controls/Editors/CameraEditor.cs	308	translate	P0	Browse for XAT Camera File	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	瀏覽 XAT 鏡頭檔案	
 3eecd650d2	Brio/UI/Controls/Editors/CameraEditor.cs	308	preserve	-	XAT Camera File {.xcp}	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0		
-9ab7fb7466	Brio/UI/Controls/Editors/CameraEditor.cs	336	translate	P1	Enable FOV		啟用 FOV	
-e73287d576	Brio/UI/Controls/Editors/CameraEditor.cs	340	translate	P1	Disabling FOV will make for a less accurate Camera, but might	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	停用 FOV 會讓鏡頭較不精確，但可能	
+9ab7fb7466	Brio/UI/Controls/Editors/CameraEditor.cs	336	translate	P1	Enable FOV		啟用視野範圍	
+e73287d576	Brio/UI/Controls/Editors/CameraEditor.cs	340	translate	P1	Disabling FOV will make for a less accurate Camera, but might	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	停用視野範圍會讓鏡頭較不精確，但可能	
 46e6d6ddbb	Brio/UI/Controls/Editors/CameraEditor.cs	341	translate	P1	provide for an easer way to support more character sizes without		更容易支援更多角色體型，而不必	
 349a8c47b0	Brio/UI/Controls/Editors/CameraEditor.cs	342	translate	P1	changing the Camera's Scale & Offset!	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	變更鏡頭的縮放與偏移！	
 7fce038f22	Brio/UI/Controls/Editors/CameraEditor.cs	346	translate	P1	Camera Scale	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	鏡頭縮放	
@@ -2564,10 +2564,10 @@ dc9a9a40e0	Brio/UI/Windows/SettingsWindow.cs	93	translate	P1	Auto-Save		自動�
 4b1a191e0c	Brio/UI/Windows/SettingsWindow.cs	161	translate	P1	Display		顯示	
 689ea0c68c	Brio/UI/Windows/SettingsWindow.cs	166	translate	P1	Transform Slider Speed		變換滑桿速度	
 785ad576e9	Brio/UI/Windows/SettingsWindow.cs	174	translate	P1	Manual		手動	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:193
-2d54770374	Brio/UI/Windows/SettingsWindow.cs	175	translate	P1	OnGPoseEnter		進入 GPose 時	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:193
+2d54770374	Brio/UI/Windows/SettingsWindow.cs	175	translate	P1	OnGPoseEnter		進入集體動作時	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:193
 96e2b13e91	Brio/UI/Windows/SettingsWindow.cs	176	translate	P1	OnPluginStartup		啟動插件時	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:193
 7a790bfbab	Brio/UI/Windows/SettingsWindow.cs	182	translate	P1	Disabled		停用	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:414
-04feb6c735	Brio/UI/Windows/SettingsWindow.cs	183	translate	P1	InGPose		在 GPose 中	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:414
+04feb6c735	Brio/UI/Windows/SettingsWindow.cs	183	translate	P1	InGPose		在集體動作中	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:414
 f415b96417	Brio/UI/Windows/SettingsWindow.cs	184	translate	P1	Always		一律	wrapped at use: Brio/UI/Windows/SettingsWindow.cs:414
 f5de538164	Brio/UI/Windows/SettingsWindow.cs	191	translate	P1	Open Brio		開啟 Brio	
 35dfeb8b07	Brio/UI/Windows/SettingsWindow.cs	212	translate	P1	Show in GPose		在集體動作中顯示	

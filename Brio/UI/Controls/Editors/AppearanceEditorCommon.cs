@@ -202,7 +202,7 @@ public static class AppearanceEditorCommon
         }
 
         using(ImRaii.Disabled(capability.HasMCDF))
-        using(var combo = ImRaii.Combo(_collectionLabelProfile, capability.SelectedDesign.name!))
+        using(var combo = ImRaii.Combo(_collectionLabelProfile, Loc.T(capability.SelectedDesign.name!)))
         {
             if(combo.Success)
             {
@@ -233,7 +233,7 @@ public static class AppearanceEditorCommon
                     foreach(IPCProfileDataTuple collection in from col in _profiles orderby col.Name ascending select col)
                     {
                         bool isSelected = collection.UniqueId.Equals(capability.CurrentProfile.id);
-                        if(ImGui.Selectable(collection.Name, isSelected))
+                        if(ImGui.Selectable(Loc.Label(collection.Name), isSelected))
                         {
                             capability.ResetProfile();
                             var (_, data) = capability.CustomizePlusService.GetProfile(collection.UniqueId);

@@ -243,7 +243,7 @@ public static class CameraEditor
                     if(ImBrio.FontIconButtonRight("resetZoom", FontAwesomeIcon.Undo, 1f, Loc.T("Reset"), zoom != 2.5))
                         camera.Zoom = 2.5f;
 
-                    const string fovText = "FoV";
+                    string fovText = Loc.T("FoV");
                     float fov = camera.FoV;
                     ImGui.SetNextItemWidth(width);
                     if(ImBrio.SliderAngle(fovText, ref fov, -44, 120, "%.2f", ImGuiSliderFlags.AlwaysClamp))

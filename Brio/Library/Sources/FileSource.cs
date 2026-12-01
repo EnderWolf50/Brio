@@ -53,7 +53,7 @@ public class FileSource : SourceBase
         DirectoryPath = Path.Combine(paths);
     }
 
-    public override string Name => _name;
+    public override string Name => Loc.T(_name);
     public override IDalamudTextureWrap? Icon => ResourceProvider.Instance.GetResourceImage("Images.ProviderIcon_Directory.png");
     public override string Description => DirectoryPath;
 

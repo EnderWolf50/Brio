@@ -53,7 +53,7 @@ public class CMToolPoseFileInfo : AppliableActorFileInfoBase<CMToolPoseFile>
 {
     private PosingService _posingService;
 
-    public override string Name => "CMTool Pose File";
+    public override string Name => Loc.T("CMTool Pose File");
     public override IDalamudTextureWrap Icon => ResourceProvider.Instance.GetResourceImage("Images.FileIcon_Pose.png");
     public override string Extension => ".cmp";
 

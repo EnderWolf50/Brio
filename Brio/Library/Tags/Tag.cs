@@ -18,7 +18,7 @@ public class Tag : IEquatable<Tag?>
     public IReadOnlyCollection<string> Aliases => this.aliases;
 
     // TODO: a lookup in resources for tag name
-    public string DisplayName => this.name;
+    public string DisplayName => Loc.T(this.name);
 
     public static implicit operator Tag(string name)
     {
