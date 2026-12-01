@@ -53,7 +53,7 @@ public class PosingTransformWindow : Window
             return;
         }
 
-        WindowName = Loc.F("TRANSFORM - {0}###brio_transform_window", posing.Entity.FriendlyName);
+        WindowName = Loc.F("TRANSFORM - {0}###brio_transform_window", posing.Entity.DisplayName);
 
         PosingEditorCommon.DrawSelectionName(posing);
 

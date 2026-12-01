@@ -86,7 +86,7 @@ public class ActorLifetimeWidget(ActorLifetimeCapability capability) : Widget<Ac
             }
         }
 
-        if(ImGui.MenuItem(Loc.F("Rename {0}###actorlifetime_rename", Capability.Actor.FriendlyName)))
+        if(ImGui.MenuItem(Loc.F("Rename {0}###actorlifetime_rename", Capability.Actor.DisplayName)))
         {
             ImGui.CloseCurrentPopup();
 
