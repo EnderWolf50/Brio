@@ -304,8 +304,7 @@ public class FileUIHelpers
                 {
                     if(options.HasFlag(AppearanceImportOptions.Shaders))
                     {
-                        BrioHuman.ShaderParams shaderParams = appearanceFile;
-                        BrioUtilities.ImportShadersFromFile(ref capability._modelShaderOverride, shaderParams);
+                        BrioUtilities.ImportShadersFromFile(ref capability._modelShaderOverride, appearanceFile);
                     }
                     _ = capability.SetAppearance(appearanceFile, options);
                 }
@@ -328,8 +327,7 @@ public class FileUIHelpers
                 {
                     if(options.HasFlag(AppearanceImportOptions.Shaders))
                     {
-                        BrioHuman.ShaderParams shaderParams = appearanceFile;
-                        BrioUtilities.ImportShadersFromFile(ref capability._modelShaderOverride, shaderParams);
+                        BrioUtilities.ImportShadersFromFile(ref capability._modelShaderOverride, appearanceFile);
                     }
                     _ = capability.SetAppearance(appearanceFile, options);
                 }

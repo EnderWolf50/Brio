@@ -1,24 +1,25 @@
-﻿using Brio.Game.Actor.Appearance;
-using Brio.Game.Actor.Interop;
+﻿using Brio.Files;
+using Brio.Game.Actor.Appearance;
 
 namespace Brio.Core;
 
 
 public static class BrioUtilities
 {
-    // Imports Custom Colors from Chara files into Brio Shaders
-    public static void ImportShadersFromFile(ref ModelShaderOverride modelShaderOverride, BrioHuman.ShaderParams shaderParams)
+    // A color the file does not record stays null, so the actor keeps its own value.
+    // Brio for game 7.5 no longer saves SkinGloss or HairGloss.
+    public static void ImportShadersFromFile(ref ModelShaderOverride modelShaderOverride, AnamnesisCharaFile chara)
     {
-        modelShaderOverride.SkinColor = shaderParams.SkinColor;
-        modelShaderOverride.SkinGloss = shaderParams.SkinGloss;
-        modelShaderOverride.MuscleTone = shaderParams.MuscleTone;
-        modelShaderOverride.MouthColor = shaderParams.MouthColor;
-        modelShaderOverride.HairColor = shaderParams.HairColor;
-        modelShaderOverride.HairGloss = shaderParams.HairGloss;
-        modelShaderOverride.HairHighlight = shaderParams.HairHighlight;
-        modelShaderOverride.LeftEyeColor = shaderParams.LeftEyeColor;
-        modelShaderOverride.RightEyeColor = shaderParams.RightEyeColor;
-        modelShaderOverride.FeatureColor = shaderParams.FeatureColor;
+        modelShaderOverride.SkinColor = chara.SkinColor;
+        modelShaderOverride.SkinGloss = chara.SkinGloss;
+        modelShaderOverride.MuscleTone = chara.MuscleTone;
+        modelShaderOverride.MouthColor = chara.MouthColor;
+        modelShaderOverride.HairColor = chara.HairColor;
+        modelShaderOverride.HairGloss = chara.HairGloss;
+        modelShaderOverride.HairHighlight = chara.HairHighlight;
+        modelShaderOverride.LeftEyeColor = chara.LeftEyeColor;
+        modelShaderOverride.RightEyeColor = chara.RightEyeColor;
+        modelShaderOverride.FeatureColor = chara.LimbalRingColor;
     }
 
     public static float DegreesToRadians(float degrees)

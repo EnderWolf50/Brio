@@ -159,33 +159,13 @@ public class AnamnesisCharaFile : JsonDocumentBase
         appearance.Equipment.RFinger = chara.RightRing;
 
         // Facewear
-        appearance.Facewear = (byte)(chara.Glasses is not null ? chara.Glasses.Value.GlassesId : 0);
+        appearance.Facewear = (ushort)(chara.Glasses is not null ? chara.Glasses.Value.GlassesId : 0);
 
         // Extended Appearance
         appearance.ExtendedAppearance.Transparency = chara.Transparency;
         appearance.ExtendedAppearance.HeightMultiplier = chara.HeightMultiplier;
 
         return appearance;
-    }
-
-    public static implicit operator BrioHuman.ShaderParams(AnamnesisCharaFile chara)
-    {
-        // More Extended Appearance (Shaders)
-        var shaders = new BrioHuman.ShaderParams
-        {
-            SkinColor = chara.SkinColor ?? Vector3.One,
-            SkinGloss = chara.SkinGloss ?? Vector3.One,
-            LeftEyeColor = chara.LeftEyeColor ?? Vector3.One,
-            RightEyeColor = chara.RightEyeColor ?? Vector3.One,
-            HairColor = chara.HairColor ?? Vector3.One,
-            HairGloss = chara.HairGloss ?? Vector3.One,
-            HairHighlight = chara.HairHighlight ?? Vector3.One,
-            MouthColor = chara.MouthColor ?? Vector4.One,
-            MuscleTone = chara.MuscleTone,
-            FeatureColor = chara.LimbalRingColor ?? Vector3.One,
-        };
-
-        return shaders;
     }
 
     public static implicit operator AnamnesisCharaFile(ActorAppearanceExtended appearanceExt)
