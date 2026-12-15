@@ -12,7 +12,7 @@ public static class BrioUtilities
     {
         modelShaderOverride.SkinColor = chara.SkinColor;
         modelShaderOverride.SkinGloss = chara.SkinGloss;
-        modelShaderOverride.MuscleTone = chara.MuscleTone;
+        modelShaderOverride.MuscleTone = chara.IsExtendedAppearanceValid ? chara.MuscleTone : null;
         modelShaderOverride.MouthColor = chara.MouthColor;
         modelShaderOverride.HairColor = chara.HairColor;
         modelShaderOverride.HairGloss = chara.HairGloss;

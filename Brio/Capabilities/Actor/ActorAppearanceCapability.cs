@@ -318,6 +318,7 @@ public class ActorAppearanceCapability : ActorCharacterCapability
     {
         var appearance = _actorAppearanceService.GetActorAppearance(Character);
         appearance.Equipment = new ActorEquipment();
+        appearance.Facewear = 0;
         appearance.Weapons.MainHand = SpecialAppearances.EmperorsMainHand;
         appearance.Weapons.OffHand = SpecialAppearances.EmperorsOffHand;
         return SetAppearance(appearance, AppearanceImportOptions.Gear);
@@ -327,6 +328,7 @@ public class ActorAppearanceCapability : ActorCharacterCapability
     {
         var appearance = _actorAppearanceService.GetActorAppearance(Character);
         appearance.Equipment = ActorEquipment.Smallclothes();
+        appearance.Facewear = 0;
         appearance.Weapons.MainHand = SpecialAppearances.EmperorsMainHand;
         appearance.Weapons.OffHand = SpecialAppearances.EmperorsOffHand;
         return SetAppearance(appearance, AppearanceImportOptions.Gear);
@@ -336,6 +338,7 @@ public class ActorAppearanceCapability : ActorCharacterCapability
     {
         var appearance = _actorAppearanceService.GetActorAppearance(Character);
         appearance.Equipment = ActorEquipment.Invisible();
+        appearance.Facewear = 0;
         return SetAppearance(appearance, AppearanceImportOptions.Gear);
     }
 
@@ -373,6 +376,7 @@ public class ActorAppearanceCapability : ActorCharacterCapability
     {
         var appearance = _actorAppearanceService.GetActorAppearance(Character);
         appearance.Equipment = ActorEquipment.Emperors();
+        appearance.Facewear = 0;
         appearance.Weapons.MainHand = SpecialAppearances.EmperorsMainHand;
         appearance.Weapons.OffHand = SpecialAppearances.EmperorsOffHand;
         return SetAppearance(appearance, AppearanceImportOptions.Gear);

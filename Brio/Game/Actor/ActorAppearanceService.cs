@@ -203,17 +203,8 @@ public class ActorAppearanceService : IDisposable
                 }
 
                 // Facewear
-                if(existingAppearance.Facewear != appearance.Facewear)
-                {
-                    if(needsRedraw)
-                    {
-                        appearance.Facewear = native->DrawData.GlassesIds[0];
-                    }
-                    else
-                    {
-                        _setFacewear(&native->DrawData, 0, appearance.Facewear);
-                    }
-                }
+                _setFacewear(&native->DrawData, 0, 0);
+                _setFacewear(&native->DrawData, 0, appearance.Facewear);
             }
 
             if(options.HasFlag(AppearanceImportOptions.Weapon))
